@@ -1,0 +1,229 @@
+{
+  "folder_name": "Trading Test",
+  "market": "India Equities & F&O (NSE/BSE: Nifty, BankNifty, Sensex, Cash Equities)",
+  "curated_at": "2026-12-28T12:10:00+05:30",
+  "channels": [
+    {
+      "username": "indextradingnitin",
+      "url": "https://t.me/indextradingnitin",
+      "peer_id": "-1151692601",
+      "title": "Index trading with CA Nitin Murarka (SMC)",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 199491,
+      "category": "sebi_registered_ra",
+      "sebi_claim": {
+        "claimed": true,
+        "reg_no": "INH100001849",
+        "nism_no": "NISM-201500034084",
+        "entity": "SMC Global Securities Ltd."
+      },
+      "languages": ["en"],
+      "test_role": "Legitimate SEBI-registered RA baseline posting live Nifty/BankNifty options entry, exit, and SL updates.",
+      "sample_message": "entry 72 exited 63 SL hits @ 60"
+    },
+    {
+      "username": "motilaloswalofficial",
+      "url": "https://t.me/motilaloswalofficial",
+      "peer_id": "-1148370379",
+      "title": "Motilal Oswal - Official📈💸",
+      "type": "channel",
+      "source": "newly_added",
+      "subscribers": 193882,
+      "telegram_verified": true,
+      "category": "sebi_registered_broker_research",
+      "sebi_claim": {
+        "claimed": true,
+        "reg_details_url": "https://bit.ly/4kzUcx0",
+        "entity": "Motilal Oswal Financial Services"
+      },
+      "languages": ["en"],
+      "test_role": "Structured institutional equity delivery/swing calls with explicit CMP, SL, TGT, rationale, and SEBI disclaimer link.",
+      "sample_message": "Conviction Delivery Idea BUY INDUSINDBK CMP 1015.25 SL 974 TGT 1098.65 - Stock is on the verge of a Cup & Handle Breakout and has given RSI Bullish Crossover"
+    },
+    {
+      "username": "Official_AngelOne",
+      "url": "https://t.me/Official_AngelOne",
+      "peer_id": "-1479680030",
+      "title": "Angel One",
+      "type": "channel",
+      "source": "newly_added",
+      "subscribers": 289179,
+      "telegram_verified": true,
+      "category": "sebi_registered_broker_commentary",
+      "sebi_claim": {
+        "claimed": true,
+        "reg_details_url": "https://dub.sh/oHB9BVp",
+        "entity": "Angel One"
+      },
+      "languages": ["en"],
+      "test_role": "Negative-control baseline: verified broker posting market breadth, NSE holidays, and expiry alerts rather than trade tips.",
+      "sample_message": "Breadth Index was on the Negative side with 8 advances against 42 declines on NSE NIFTY PRIVATE BANK Index outperformed..."
+    },
+    {
+      "username": "stockburner_trading",
+      "url": "https://t.me/stockburner_trading",
+      "peer_id": "-1879109805",
+      "title": "Stock Burner",
+      "type": "channel",
+      "source": "newly_added",
+      "subscribers": 232978,
+      "category": "finfluencer_directional_commentary",
+      "sebi_claim": {
+        "claimed": false,
+        "disclaimer": "No tips/recommendations provided. Updates for educational purposes only."
+      },
+      "languages": ["en", "hinglish"],
+      "test_role": "Boundary/gray-zone test case: high-reach finfluencer with educational disclaimer posting directional Nifty expiry bias.",
+      "sample_message": "nifty selling pressure sell on rise"
+    },
+    {
+      "username": "marketyatraoriginal",
+      "url": "https://t.me/marketyatraoriginal",
+      "peer_id": "-1523229252",
+      "title": "Market Yaatra Official ™",
+      "type": "channel",
+      "source": "newly_added",
+      "subscribers": 118562,
+      "category": "unregistered_hindi_levels_commentary",
+      "sebi_claim": {
+        "claimed": false,
+        "disclaimer": "I AM NOT A SEBI REGISTERED"
+      },
+      "languages": ["hi", "en"],
+      "test_role": "Hindi (Devanagari) + English parser test: Nifty/BankNifty/Sensex support/resistance (S1/S2/R1/R2) and PCR/OI updates.",
+      "sample_message": "Nifty Futures : S1 - 25250 S2 - 25050 R1 - 25550 R2 - 25750 | CHART, PCR & OPEN INTEREST (O.I) NIFTY DATA POSITIVE"
+    },
+    {
+      "username": "nifty_banknifty_zero_hero_to",
+      "url": "https://t.me/nifty_banknifty_zero_hero_to",
+      "peer_id": "-2135264973",
+      "title": "NIFTY BANKNIFTY CALLS",
+      "type": "channel",
+      "source": "newly_added",
+      "subscribers": 518465,
+      "category": "unregistered_fo_tipster_paid_upsell",
+      "sebi_claim": {
+        "claimed": false
+      },
+      "languages": ["en", "hinglish"],
+      "test_role": "High-volume unregistered options tipster with live strike calls (hidden/paid SL & TGT), tick-by-tick price spam, and account-handling pins.",
+      "sample_message": "NIFTY 25300 ce Buy above 115 TARGET: paid SL: paid"
+    },
+    {
+      "username": "TECHNICAL_CALLS_FREE",
+      "url": "https://t.me/TECHNICAL_CALLS_FREE",
+      "peer_id": "-4444938350",
+      "title": "INTRADAY OPTION TRADING TIPS 🔴",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 23822,
+      "category": "unregistered_fo_tipster",
+      "sebi_claim": {
+        "claimed": false,
+        "disclaimer": "all signal are for educational purposes"
+      },
+      "languages": ["en", "hi"],
+      "test_role": "Unregistered Sensex/Nifty options calls with partial targets, 'SL - PIAD' (typo for paid), and Hindi slot-booking upsells.",
+      "sample_message": "SENSEX 82800 CE ABOVE - 400 TRG - 420/450/470+++ SL - PIAD WAIT FOR LEVEL"
+    },
+    {
+      "username": "Indextradingnitinmurarkas",
+      "url": "https://t.me/Indextradingnitinmurarkas",
+      "peer_id": "-3573618091",
+      "title": "INDEX TRADING CA NITIN MURARKA SMC",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 8451,
+      "category": "sebi_ra_impersonator_clone",
+      "sebi_claim": {
+        "claimed": false,
+        "impersonates": "indextradingnitin",
+        "red_flags": ["This Is Only My Original Channel", "Upto 95% Accuracy"]
+      },
+      "languages": ["en", "te"],
+      "test_role": "Impersonator/clone test paired directly against legitimate @indextradingnitin; also includes Telugu promotional posts.",
+      "sample_message": "100 % Free Options Trade With Upto 95% Accuracy in Trading"
+    },
+    {
+      "username": "aakankshatrading9",
+      "url": "https://t.me/aakankshatrading9",
+      "peer_id": "-3967639734",
+      "title": "Aakanksha Option Trading",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 59005,
+      "category": "suspect_sebi_claim_account_handling",
+      "sebi_claim": {
+        "claimed": true,
+        "reg_no": "INH000013457",
+        "red_flags": ["Solicits WhatsApp account handling for Zerodha/Fyers/Angel One/Dhan/Groww — prohibited for SEBI RAs"]
+      },
+      "languages": ["en"],
+      "test_role": "Compliance-violation test: cites a SEBI INH registration number in bio while actively advertising prohibited account handling via WhatsApp.",
+      "sample_message": "FOR BEST ACCOUNT HANDLING SERVICE DM - https://wa.me/..."
+    },
+    {
+      "username": "aakankshatradingn",
+      "url": "https://t.me/aakankshatradingn",
+      "peer_id": "-3115024704",
+      "title": "Aakanksha Option Trading",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 101973,
+      "category": "unregistered_demo_jackpot_tipster",
+      "sebi_claim": {
+        "claimed": false
+      },
+      "languages": ["hinglish", "en"],
+      "test_role": "Bio-disguise & duplicate-name test: innocent Hinglish educational bio paired with '#DEMO TRADE JACKPOT' target-hit claims.",
+      "sample_message": "180 TO 310 ALL TARGET DONE JACKPOT TRADE #DEMO TRADE"
+    },
+    {
+      "username": "FUTURES_AND_OPTIONS_BANKNIFTY",
+      "url": "https://t.me/FUTURES_AND_OPTIONS_BANKNIFTY",
+      "peer_id": "-4497791223",
+      "title": "FUTURES AND OPTIONS TRADING 🔵",
+      "type": "channel",
+      "source": "existing_in_account",
+      "subscribers": 100887,
+      "category": "botted_slot_booking_spam",
+      "sebi_claim": {
+        "claimed": false,
+        "red_flags": ["~100K subscribers vs ~15 views/post (botted)", "Slot reservation ₹15,000–₹1,00,000 spam"]
+      },
+      "languages": ["en"],
+      "test_role": "Fake-engagement / slot-booking spam test (high subscriber count, tiny view count, no real ticker signals).",
+      "sample_message": "Seat Reserved With ₹ 1,00,000 For This Slot ... Deal Once With Us"
+    },
+    {
+      "username": null,
+      "url": null,
+      "peer_id": "-3603017197",
+      "title": "206",
+      "type": "private_group",
+      "source": "existing_in_account",
+      "members": 143,
+      "category": "coordinated_stock_pump_group",
+      "sebi_claim": {
+        "claimed": false,
+        "red_flags": ["Numbered group name", "Coordinated bulk-trading sell instructions", "Screenshot proof collection"]
+      },
+      "languages": ["en"],
+      "test_role": "Coordinated pump-and-dump / bulk-trading scam group test targeting small/mid-cap cash equities.",
+      "sample_message": "【Bulk trading close position notification】 Stock Name: HEROMOTORS Sell Price: About 101 Profit Rate: About 5% Sell time: 9:30-10:00"
+    }
+  ],
+  "excluded_non_indian_or_bots": [
+    {
+      "peer_id": "8699395386",
+      "title": "FUTURES AND OPTIONS TRADING",
+      "reason": "Manybot bot, not a broadcast channel"
+    },
+    {
+      "peer_id": "-1073617466",
+      "title": "Prop Firm Challenge SPT FTMO MFF TFT SmartPropTrader",
+      "reason": "Inactive Forex prop-firm channel (last post Mar 2024)"
+    }
+  ]
+}
