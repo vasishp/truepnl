@@ -1,78 +1,85 @@
-# Kaggle writeup: TrueP&L (Gemini 4 Sprints Hyderabad Edition)
+# Kaggle writeup: TrueP&L
 
-Copy the sections below directly into your **New Writeup** on the Gemini 4 Sprints Hyderabad Edition Kaggle page (`https://goo.gle/gemini4submission-hyd`). Upload `submission/kaggle_cover_image.png` as your **Cover Image** in the Media Gallery, attach screenshots `00` through `08` from `docs/screenshots/`, and add your **Public GitHub Repo URL**, **Live Cloud Run URL**, and **Public/Unlisted YouTube Demo Video URL** under **Project Links**.
+Submission copy for the Gemini 4 Sprints Hyderabad Edition competition page on Kaggle.
 
 ---
 
 ## Title
-**TrueP&L: Paper-Trade Reality Engine & Cryptographic Scam Auditor for Telegram Tip Channels**
+TrueP&L: Paper-Trade Auditor for Indian Telegram Tip Channels
 
 ## Subtitle
-Auditing Telegram option tips against 1-minute NSE/BSE prices, 60s follower lag, taxes, and SHA-256 delete proofs with Gemini on Cloud Run.
+Checks Telegram stock and option calls against real 1-minute NSE/BSE prices, 60-second entry lag, taxes, and deleted-message proofs.
 
 ---
 
-**Focus Track.** Finance (`Automated risk modeling & fraud detection`) and `AI for India`.
+**Focus Track.** Finance and AI for India.
 
-## 1. Problem, target users, and why TrueP&L is needed
+## 1. The problem and who this is for
 
-### The retail harm in Hyderabad and across India
-In 2025, Indian citizens filed **28.15 lakh cyber-fraud complaints** totaling **₹22,495 crore** on the MHA/I4C NCRP portal, with roughly **76% of rupee losses (~₹17,096 crore)** tied to investment and trading schemes. In Telangana, full-year 2025 TGCSB records logged **₹1,524 crore** lost across **91,369 complaints**, including `₹404.61 crore` in Cyberabad and `₹261.68 crore` in Hyderabad City where trading-scam FIRs averaged `₹31.74 lakh` per victim. Separately, SEBI's derivatives studies (`1.13 crore` retail traders) documented **₹1.81 lakh crore** in net retail F&O losses across FY22 to FY24 (`92.8%` losing money), `₹1,05,603 crore` in FY25 (`91.0%`), and `₹91,685 crore` in FY26 (`87.7%`).
+Every day, retail investors in India join free and paid Telegram channels that promise fast stock and option profits. In 2025, Indians reported ₹22,495 crore lost across 28.15 lakh cyber-fraud complaints on the national NCRP portal, and 76% of those losses came from investment and trading schemes. In Telangana alone, state cyber police logged ₹1,524 crore lost across 91,369 complaints, including ₹404.61 crore in Cyberabad and ₹261.68 crore in Hyderabad City. Meanwhile, SEBI studies of 1.13 crore individual option traders show over 90% lose money after fees and slippage.
 
-### Who TrueP&L serves and why current verification leaves a blind spot
-TrueP&L serves **Indian retail equity and F&O investors** invited into free or paid Telegram tip channels (`₹999` to `₹15,000/month` VIP rooms on Cosmofeed/SuperProfile, Rigi, or TagMango) who need an objective check before trading or paying.
-1. **SEBI PaRRVA excludes unregistered channels.** SEBI's Past Risk and Return Verification Agency (`CIR/2025/51`, CARE Ratings + NSE PDC) verifies regulated Research Analysts and Investment Advisers, leaving unregistered Telegram tipsters unaudited.
-2. **Personal broker "Verified P&L" links mislead followers.** Operator P&L screenshots prove only the influencer's own fills. Operators enter illiquid option strikes first, broadcast to 100,000 Telegram subscribers, profit from follower slippage (`t + 60s`), and quietly edit stop-losses or delete losing Telegram posts afterward.
-3. **Off-exchange scam funnels blend with market tips.** Fraudulent channels mix option calls with sideloaded `.apk` apps, fake QIB institutional pools, prohibited WhatsApp account handling, and personal `@okaxis` / `@ybl` UPI handles violating SEBI Circular `CIR/2025/86` (`.ra@valid` / `.ia@valid` mandate).
+### Who TrueP&L serves
+TrueP&L is built for everyday Indian stock and options traders who want to check whether a Telegram tip channel actually makes money before trading its calls or paying ₹999 to ₹15,000 per month for VIP access.
 
-### What TrueP&L does
-TrueP&L converts selective Telegram point-gain claims into audited net rupee outcomes on a standardized **`₹1,00,000` capital baseline**:
-- **Zero-login 5-second check (`@TruePnLBot` / `/tip-check`).** Forward any single Telegram call (`/bot-check` redirects automatically to `/tip-check`) to verify post-time 1-minute NSE/BSE candle prices, `t + 60s` follower fills, passive `3:15 PM` square-off outcomes, and Stage 0 scam flags.
-- **Selected-channel QR audit (`/channels/[channelId]`).** Link one Telegram channel behind a Socket-Layer Zero-DM Firewall (`peerUser` and `peerChat` frames dropped before deserialization) with 1-click DPDP cryptographic key erasure (`auth.logOut` + AES-256-GCM DEK wipe).
-- **Three-Line Reality Comparison & `₹0.00`-Residual Waterfall.** Plots **Channel Claimed (`0s` delay, `₹0` fees)**, **Actual Follower (`60s` / `30s` / `3m` delay + spread slippage + `INR 20` brokerage + April 2026 `0.15%` option sell/exercise STT)**, and **`"Took Tip & Forgot"` (holding passively past fast chat exits to `3:15 PM` square-off or `3:29 PM` expiry)** across `7d`, `30d`, `90d`, `Q1`, `Q2`, `Last 100`, and `Since Joined` windows.
-- **5-Badge Forensic Scorecard & SHA-256 Proof Drawer.** Surfaces `(1)` Edit & Delete Tamper Rate, `(2)` Fake Running Price Inflation, `(3)` No-SL & Hero-Zero Exposure, `(4)` Brokerage & Statutory Tax Burn, and `(5)` SEBI `INH` Mismatch / APK / Non-`@valid` UPI Shield, plus `Unparsed Media Call Rate` and NSE Clearing `E-4` to `E-0` stock-option physical delivery margin warnings.
+### Why existing checks leave a blind spot
+1. **SEBI PaRRVA only covers registered advisors.** SEBI's return verification agency audits registered Research Analysts and Investment Advisers, leaving unregistered Telegram tip channels unchecked.
+2. **Personal broker P&L links only check the influencer's own account.** An operator can buy an illiquid option strike first, post the tip to 100,000 Telegram subscribers, profit as followers push the price up 60 seconds later, and quietly edit stop-losses or delete losing Telegram messages afterward.
+3. **Scam pitches hide inside trading channels.** Fraudulent channels mix index option tips with sideloaded `.apk` trading apps, fake institutional quota offers, banned WhatsApp profit-sharing schemes, and personal UPI IDs instead of SEBI's mandatory `.ra@valid` payment handles.
+
+---
+
+## 2. What TrueP&L does
+
+TrueP&L paper-trades a Telegram channel's calls on a ₹1,00,000 starting balance against real 1-minute NSE and BSE candles, then plots three outcomes side by side:
+- **Channel Claimed:** Instant entry at the price typed in the Telegram message with zero fees.
+- **Actual Follower:** Entry 60 seconds after the message timestamp, with 30-second and 3-minute toggles, real bid-ask spread, ₹20 per-order brokerage, GST, stamp duty, and the 0.15% option sell tax effective April 2026.
+- **Took Tip & Forgot:** Entry 60 seconds after the post while ignoring fast mid-day chat exits and holding until the 3:15 PM broker auto-square-off or 3:29 PM expiry.
+
+Users can paste or forward any single tip on `/tip-check` with zero login for a 5-second check, or link one selected Telegram channel via QR code. Every message, edit, and deletion is recorded in an append-only archive alongside five plain-English risk checks: edit and delete rate, off-market entry price inflation, missing stop-loss exposure, brokerage and tax burn, and SEBI registration or UPI mismatches.
 
 ![Three-Line Reality Comparison and Forensic Scorecard on Nifty Jackpot King VIP](https://raw.githubusercontent.com/vasishp/truepnl/main/docs/screenshots/02_jackpot_audit_3line.png)
 
 ---
 
-## 2. Technical breakdown: Gemini API & Google Cloud (`asia-south1`)
+## 3. How we built it with Gemini and Google Cloud
 
-Built in **Google Antigravity** using modular skills from **`github.com/google/skills`** (`cloud-run-basics`, `gemini-api-dev`, `firestore-append-only`, `google-ux-design`) and **`pstack`** (`architect`, `interrogate`, `statechart`, `tdd`, `create-formal-verification-skill`, `unslop`).
+We built TrueP&L in Google Antigravity using modular skills from `github.com/google/skills` and `pstack`, and deployed it on Google Cloud in Mumbai `asia-south1`.
 
 ![TrueP&L System Architecture on Google Cloud Run, Firestore, and Vertex AI Gemini 2.5](https://raw.githubusercontent.com/vasishp/truepnl/main/docs/screenshots/00_architecture_diagram.png)
 
-### How TrueP&L uses the Gemini API (`google-genai` on Vertex AI `asia-south1`)
-Indian Telegram channels mix Hinglish, Devanagari, and shorthand (`"SENSEX 82800 CE ABOVE - 400 TRG - 420/450 SL - PIAD"`, `"Safe book 125, risky hold 180"`). TrueP&L runs a 3-stage pipeline:
-1. **Stage 0 Deterministic Scam & Prompt-Injection Shield (`INR 0` LLM cost).** Disqualifies forwarded calls inside audited channels (`DISQUALIFIED_FORWARDED_CALL`), flags `.apk` files, QIB hooks, Cosmofeed/Rigi/TagMango paywalls, affiliate Demat churn links, non-`.ra@valid` UPI IDs, and `IN[HA]\d{9}` mismatches, tracks `Unparsed Media Call Rate`, and wraps untrusted text inside `<untrusted_telegram_message>` XML delimiters to block prompt injection.
-2. **Stage 1 Gemini Structured Extraction (`gemini_extractor.py`).** Calls `gemini-2.5-flash` (`temperature=0.0`, `thinking_budget=0`, `97%` of traffic) and `gemini-2.5-pro` (`thinking_budget=256`, `3%` ambiguous orphan reply resolution) via `google-genai` in `asia-south1` Mumbai (zero-training governance per Telegram API ToS Clause 1.5) to emit strict Pydantic JSON schemas (`MessageIntent`, `underlying`, `strike`, `option_type`, explicit `expiry_token`, `entry_range`, `targets`, `stop_loss`, `is_hero_zero`).
-3. **Stage 2 Deterministic Python Signal FSM & Quant Engine.** Gemini never computes profit or timestamps. Pure Python enforces a `15s` pre-fill typo lock (`RETROACTIVE_EDIT_TAMPER` afterward), retains deleted losers (`DELETED_SIGNAL_TAMPER`), quarantines missing option expiries (`UNEXECUTABLE_MISSING_EXPIRY`), rejects post-2024 `"BANKNIFTY Weekly"` claims (`STALE_OR_FAKE_EXPIRY_CLAIM`), prices `50/50` safe-vs-risky forks, and simulates fills against 1-minute NSE/BSE candles.
+### How Gemini parses noisy Indian Telegram tips
+Indian tip channels mix Hinglish, Devanagari, and shorthand like `"SENSEX 82800 CE ABOVE - 400 TRG - 420/450 SL - PIAD"` or `"Safe book 125, risky hold 180"`. TrueP&L processes each message in three steps:
+1. **Pre-LLM scam and prompt-injection filter.** Python rules block forwarded winners inside tracked channels, flag `.apk` downloads, paywall links, personal UPI handles, and mismatched SEBI `INH` numbers, count unparsed photo or voice posts, and wrap raw text inside `<untrusted_telegram_message>` XML tags so prompt injections cannot override parser instructions.
+2. **Gemini 2.5 structured extraction on Vertex AI Mumbai.** `gemini_extractor.py` calls `gemini-2.5-flash` at `temperature=0.0` via `google-genai` in `asia-south1` for 97% of messages, routing the hardest 3% of ambiguous reply chains to `gemini-2.5-pro`. Gemini returns a strict JSON schema containing the symbol, strike, option type, explicit expiry date, entry range, targets, and stop-loss.
+3. **Deterministic Python trade engine.** Gemini never calculates profit or timestamps. Python code enforces a 15-second typo window on post edits, keeps deleted losing calls in the ledger, skips option tips that omit an expiry date instead of guessing, flags final-week stock-option physical delivery margin traps, and prices every fill against 1-minute candles.
 
-### Google Cloud `asia-south1` Mumbai stack
-- **Cloud Run Services (`truepnl-web`, `truepnl-api`).** Next.js 15 + React 19 UI and FastAPI Read/Write BFF enforcing **SEBI `15:45 IST` intraday embargo redaction** and serving `4,077`-byte single-read channel rollups in **`p95 = 10.64 ms`** (`p50 = 4.90 ms`).
-- **Cloud Run Worker Pool (`truepnl-ingestor-pool`) & Reconciler Job.** Stateful MTProto workers fenced by `16` Firestore `shard_leases` (`10s` drain cooldown preventing `406 AUTH_KEY_DUPLICATED`), paired with six `Asia/Kolkata` Cloud Scheduler checkpoints (`09:14` sync, `15:00` cutoff, `15:15` RMS square-off, `15:29` Tuesday `NIFTY` / Thursday `SENSEX` settlement, `15:31` rollup, `00:05` WORM anchor).
-- **Cloud Firestore Native + Cloud Storage Bucket Lock + Cloud KMS.** Append-only `message_events` (`allow update, delete: if false` + custom `archiveWriter` IAM role), nightly RFC 6962 WORM Merkle root retention, and KMS AES-256-GCM session envelope encryption.
+### Google Cloud `asia-south1` stack
+- **Cloud Run Services:** Runs the Next.js 15 web app and FastAPI backend, scaling to zero when idle and serving precomputed 4 KB channel summaries in `p95 = 10.6 ms`. An intraday guard masks live option strikes until 3:45 PM IST so historical audits never act as live tips.
+- **Cloud Run Worker Pool and Reconciler Job:** Runs Telegram channel listeners fenced by 16 Firestore shard leases behind a socket filter that drops private chats and DMs before parsing, paired with six scheduled `Asia/Kolkata` jobs covering 9:14 AM contract sync, 3:15 PM square-off, 3:29 PM expiry settlement, and midnight Merkle anchoring.
+- **Cloud Firestore, Cloud Storage, and Cloud KMS:** Stores append-only `message_events` linked by SHA-256 hashes under Firestore rules that deny updates and deletes, anchors daily Merkle roots to locked Cloud Storage, and encrypts session keys in Cloud KMS for one-click key deletion on disconnect.
 
 ![Cryptographic SHA-256 Tamper Proof and Statutory Tax Receipt Drawer](https://raw.githubusercontent.com/vasishp/truepnl/main/docs/screenshots/04_tamper_proof_drawer.png)
 
 ---
 
-## 3. Verified results and test instructions for judges
+## 4. Verified results and how judges can test it
 
-### Benchmark & formal verification summary (`make verify`)
-- **`Nifty Jackpot King VIP` (`tg_1987654321`, Manipulative VIP Seed).** `₹1,00,000` -> **Claimed `₹1,35,065` (`+35.1%`)** vs **Actual Follower `60s` `₹53,481` (`-46.5%`, `Max DD -52.2%`; `30s`: `₹59,743`, `3m`: `₹48,192`)** vs **Held till `3:15 PM` `₹25,470` (`-74.5%`)**, reconciled to **`₹0.00` residual** (`-₹81,024` late entry & off-market price, `-₹559` brokerage & taxes, `-₹28,012` holding till `3:15 PM`; `15.4%` edit/delete rate, `53.9%` fake-price inflation).
-- **`Alpha Quant Index Desk` (`tg_1845120987`, Verified SEBI RA `INH000008421`).** `₹1,00,000` -> **Claimed `₹1,18,585` (`+18.6%`)** vs **Actual Follower `60s` `₹1,15,507` (`+15.5%`, `Max DD -2.3%`)** vs **Held till `3:15 PM` `₹1,06,346` (`+6.3%`)** across `6` risk-defined trades (`4` winners + `2` disciplined stop-loss exits, `0.0%` tamper/fake-price/no-SL flags).
-- **`Institutional QIB Block Pool` (`tg_1770043210`).** At `Live · 11:30 AM`, **Claimed `₹96,880`** / **Actual `60s` `₹97,672`** / **`3:15 PM` `₹96,504`** with `1` live call hidden till `3:45 PM`, unlocking at `4:00 PM` to **`₹1,00,260` / `₹1,01,045` / `₹98,191`**.
-- **Automated suite & open-source license.** `151` Python & formal mutation tests (`0` survivors), `29` Vitest + `6/6` Playwright E2E flows, `LCP = 188 ms`, `CLS = 0`, `60/60` mobile buttons `>= 48x48 px`. Released under **Apache License 2.0** (`LICENSE`).
+| Seeded Telegram channel | Profile | Channel Claimed | Actual Follower at 60s | Held till 3:15 PM | Key findings on ₹1,00,000 start |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Nifty Jackpot King VIP | Unregistered VIP tipster | ₹1,35,065 | ₹53,481 | ₹25,470 | ₹81,024 lost to late entry and off-market prices, ₹559 to fees and taxes, 15.4% posts edited or deleted |
+| Alpha Quant Index Desk | Verified SEBI RA `INH000008421` | ₹1,18,585 | ₹1,15,507 | ₹1,06,346 | 6 trades with clear stop-losses, 0% edited or deleted posts, 0% off-market entry prices |
+| Institutional QIB Block Pool | APK and personal UPI funnel | ₹96,880 | ₹97,672 | ₹96,504 | Flags `.apk` file and personal `@ybl` UPI ID; hides 1 live call until 3:45 PM, unlocking to ₹1,01,045 at 4:00 PM |
+
+Automated verification via `make verify` runs 151 Python and mutation tests with zero surviving mutants, 29 Vitest component tests, and 6 Playwright browser flows. Released under the Apache License 2.0 in `LICENSE`.
 
 ![Zero-Login 5-Second Tip Check Verdicts on Real Indian Telegram Corpus](https://raw.githubusercontent.com/vasishp/truepnl/main/docs/screenshots/07_bot_check_verdicts.png)
 
-### How judges can test the live deployed app (zero login required)
+### Test the live app with zero login
 - **Live Cloud Run App:** https://truepnl-994696280964.asia-south1.run.app
-- **1080p Demo Video (YouTube):** https://youtu.be/W_qDiRvghZQ
-- **Public GitHub Repo (`Apache-2.0`):** https://github.com/vasishp/truepnl
+- **1080p Demo Video:** https://youtu.be/W_qDiRvghZQ
+- **Public GitHub Repo:** https://github.com/vasishp/truepnl
 
-1. Open the **Live Cloud Run App URL** above (zero login or Telegram account needed).
-2. Click **`View Track Record`** on **`Nifty Jackpot King VIP`**, toggle Entry Delay (`30s` / `60s` / `3m`), switch to `Since Joined`, and click **`Proof`** on the March 24 deleted call to inspect the SHA-256 chain and tax receipt.
-3. Open **`Institutional QIB Block Pool`** at `Live · 11:30 AM`, then click **`Closed · 4:00 PM`** in the top Market clock bar to watch the live SEBI embargo unlock.
-4. Open **`Check a Tip`** (`/tip-check`) and click any of the **10 preset chips** (including `"SL - PIAD"` missing expiry, prohibited WhatsApp account handling, and `HEROMOTORS` bulk-sell alerts).
+1. Open the Live Cloud Run App URL above. No account or Telegram login is required.
+2. Click **View Track Record** on **Nifty Jackpot King VIP**, switch Entry Delay across 30s, 60s, and 3m, and click **Proof** on the March 24 deleted trade to inspect the SHA-256 chain and tax breakdown.
+3. Open **Institutional QIB Block Pool** at `Live · 11:30 AM`, then click **Closed · 4:00 PM** in the top Market bar to watch the 3:45 PM strike embargo unlock.
+4. Click **Check a Tip** in the top bar and try any of the 10 sample chips, including the missing-expiry `SENSEX` call, the WhatsApp account-handling pitch, and the `HEROMOTORS` bulk-sell alert.
