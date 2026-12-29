@@ -32,8 +32,10 @@ afterEach(() => {
 const CH_MANIPULATIVE = ChannelIdSchema.parse("tg_1987654321");
 const CH_RA = ChannelIdSchema.parse("tg_1845120987");
 const SIG_1 = SignalIdSchema.parse("201_v1");
+const SIG_ZERO = SignalIdSchema.parse("203_v1");
 const TRD_SETTLED = TradeIdSchema.parse("trd_tg_1987654321_201_v1");
 const TRD_EMBARGO = TradeIdSchema.parse("trd_tg_1987654321_202_v1");
+const TRD_SKIPPED = TradeIdSchema.parse("trd_tg_1987654321_203_v1");
 
 const SAMPLE_BADGES: ForensicScorecard5Badges = {
   badge_1_edit_delete: {
@@ -97,7 +99,7 @@ const SAMPLE_SIMULATOR: RupeeSimulator100k = {
 };
 
 describe("DemoClockSwitcher", () => {
-  it("toggles between 11:30 IST embargo active and 16:00 IST post-market unlocked", () => {
+  it("toggles compact market clock pills between Live · 11:30 AM and Closed · 4:00 PM", () => {
     const onChange = vi.fn();
     const { rerender, container } = render(
       <DemoClockSwitcher
@@ -108,6 +110,8 @@ describe("DemoClockSwitcher", () => {
 
     const embargoBtn = screen.getByTestId("clock-btn-1130-embargo");
     const postBtn = screen.getByTestId("clock-btn-1600-postmarket");
+    expect(embargoBtn.textContent).toContain("Live · 11:30 AM");
+    expect(postBtn.textContent).toContain("Closed · 4:00 PM");
     expect(embargoBtn.getAttribute("aria-pressed")).toBe("true");
     expect(postBtn.getAttribute("aria-pressed")).toBe("false");
 
@@ -123,6 +127,7 @@ describe("DemoClockSwitcher", () => {
     expect(postBtn.getAttribute("aria-pressed")).toBe("true");
     expect(findBns356Violations(container.textContent ?? "")).toEqual([]);
     expect(container.textContent ?? "").not.toMatch(/[\u2014\u2013]/);
+    expect(container.textContent ?? "").not.toContain("[");
   });
 });
 
@@ -156,11 +161,11 @@ describe("ChannelSelectorCards across all 6 UI states", () => {
       settled_signals_count: 19,
       summary_90d_claimed_inr: 118400,
       summary_90d_realistic_60s_inr: 110250,
-      summary_90d_forgot_1515_inr: 104100,
+      summary_90d_forgot_1515_inr: 107318,
     },
   ];
 
-  it("renders loading, empty, error, stale_or_embargoed, disputed_or_partial, and populated states", () => {
+  it("renders loading, empty, error, stale_or_embargoed, disputed_or_partial, and populated states with +/- colors", () => {
     const onSelect = vi.fn();
     const onRetry = vi.fn();
 
@@ -196,7 +201,7 @@ describe("ChannelSelectorCards across all 6 UI states", () => {
       <ChannelSelectorCards
         screenState={{
           kind: "stale_or_embargoed",
-          embargoLiftsAtIst: "15:45 IST",
+          embargoLiftsAtIst: "3:45 PM",
           data: sampleCards,
         }}
         onSelectChannel={onSelect}
@@ -208,7 +213,7 @@ describe("ChannelSelectorCards across all 6 UI states", () => {
       <ChannelSelectorCards
         screenState={{
           kind: "disputed_or_partial",
-          reasons: ["Elevated unparsed media call rate (> 20%) detected."],
+          reasons: ["Some channels post over 20% image or voice tips."],
           data: sampleCards,
         }}
         onSelectChannel={onSelect}
@@ -222,8 +227,11 @@ describe("ChannelSelectorCards across all 6 UI states", () => {
         onSelectChannel={onSelect}
       />,
     );
+    expect(container.textContent).toContain("Sorted by connection status, never ranked by return.");
     expect(container.textContent).toContain("+₹35,065");
     expect(container.textContent).toContain("-₹15,790");
+    expect(container.textContent).toContain("₹1,07,318");
+    expect(container.textContent).toContain("View Track Record →");
 
     fireEvent.click(screen.getByTestId("sebi-filter-SEBI_REGISTERED_RA"));
     expect(screen.queryByTestId(`channel-card-${CH_MANIPULATIVE}`)).toBeNull();
@@ -235,11 +243,12 @@ describe("ChannelSelectorCards across all 6 UI states", () => {
     fireEvent.click(screen.getByTestId("methodology-accordion-toggle"));
     expect(findBns356Violations(container.textContent ?? "")).toEqual([]);
     expect(container.textContent ?? "").not.toMatch(/[\u2014\u2013]/);
+    expect(container.textContent ?? "").not.toContain("[");
   });
 });
 
 describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Ledger", () => {
-  it("renders stacked alerts, 5 forensic badges, +₹/-₹ simulator waterfall, SVG chart, and embargoed/settled ledger", () => {
+  it("renders compact expandable warning chips, fixed +/- colors, crisp chart, 5 risk checks, and ₹0 neutral ledger", () => {
     const onWindow = vi.fn();
     const onLag = vi.fn();
     const onNoSl = vi.fn();
@@ -296,6 +305,31 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
         is_disputed_parse: false,
         danger_badges: ["STOCK_OPTION_PHYSICAL_DELIVERY_TRAP"],
       },
+      {
+        kind: "SETTLED_INSPECTABLE_TRADE",
+        trade_id: TRD_SKIPPED,
+        signal_id: SIG_ZERO,
+        signal_ts_ist: "2026-03-28T10:10:00+05:30",
+        closed_ts_ist: "2026-03-28T10:10:00+05:30",
+        instrument_display: "NIFTY 24500 CE",
+        segment: "NFO_OPTIDX",
+        execution_status: "UNEXECUTABLE_MISSING_EXPIRY",
+        claimed_entry_inr: 120,
+        realistic_fill_inr: null,
+        realistic_exit_inr: null,
+        forgot_1515_exit_inr: null,
+        lots: 1,
+        quantity: 75,
+        claimed_pnl_inr: 0,
+        realistic_net_pnl_inr: 0,
+        forgot_1515_net_pnl_inr: 0,
+        total_statutory_and_brokerage_inr: 0,
+        total_slippage_inr: 0,
+        is_edited_after_post: false,
+        is_deleted_by_admin: false,
+        is_disputed_parse: false,
+        danger_badges: ["MISSING_EXPIRY_DATE"],
+      },
     ];
 
     const { container } = render(
@@ -326,14 +360,26 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
       </div>,
     );
 
-    expect(screen.getByTestId("alert-banner-scam")).toBeDefined();
-    expect(screen.getByTestId("alert-banner-embargo")).toBeDefined();
-    expect(screen.getByTestId("alert-banner-unparsed-media")).toBeDefined();
-    expect(screen.getByTestId("alert-banner-stream-gap")).toBeDefined();
+    const scamChip = screen.getByTestId("banner-scam-sebi");
+    expect(scamChip.textContent).toContain("Unverified SEBI ID (INH000099999)");
+    expect(screen.getByTestId("banner-embargo").textContent).toContain(
+      "1 live call hidden till 3:45 PM",
+    );
+    expect(screen.getByTestId("banner-unparsed-media").textContent).toContain(
+      "26% image/voice posts skipped",
+    );
+    expect(screen.queryByTestId("alert-chip-explanation")).toBeNull();
+    fireEvent.click(scamChip);
+    expect(screen.getByTestId("alert-chip-explanation")).toBeDefined();
+
     expect(screen.getByTestId("since-joined-controls")).toBeDefined();
     expect(screen.getByTestId("reconciliation-proof-badge").textContent).toContain(
-      "Reconciled to ₹0.00 residual",
+      "Exact match (₹0 gap)",
     );
+    expect(screen.getByTestId("hero-card-realistic").className).toContain(
+      "bg-severity-critical-bg",
+    );
+    expect(screen.getByTestId("hero-card-forgot").className).toContain("bg-severity-critical-bg");
 
     fireEvent.click(screen.getByTestId("lag-pill-30"));
     expect(onLag).toHaveBeenCalledWith(30);
@@ -353,16 +399,24 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
     expect(srTable).not.toBeNull();
     expect(srTable?.className ?? "").not.toContain("sr-only");
 
-    const baselineLabel = screen.getByText("₹1,00,000 Baseline");
+    const baselineLabel = screen.getByText("₹1,00,000 Start");
     expect(baselineLabel.getAttribute("text-anchor")).toBe("end");
 
-    const deliveryBadgeBtns = screen.getAllByText("Physical Delivery Margin Trap");
+    const deliveryBadgeBtns = screen.getAllByText("Expiry margin trap");
     if (deliveryBadgeBtns[0]) {
       fireEvent.click(deliveryBadgeBtns[0]);
     }
     expect(screen.getByTestId("danger-badge-explanation-box").textContent).toContain(
-      "NCL physical delivery margin escalation",
+      "physical delivery margin",
     );
+
+    const embargoRow = screen.getByTestId(`ledger-row-${TRD_EMBARGO}`);
+    expect(embargoRow.textContent).toContain("Live option call · Hidden till 3:45 PM");
+    expect(embargoRow.textContent).not.toContain("NFO_OPTIDX");
+
+    const skippedRow = screen.getByTestId(`ledger-row-${TRD_SKIPPED}`);
+    expect(skippedRow.textContent).toContain("₹0");
+    expect(skippedRow.textContent).not.toContain("+₹0");
 
     fireEvent.click(screen.getByTestId(`inspect-proof-${TRD_SETTLED}`));
     expect(onInspect).toHaveBeenCalledWith(TRD_SETTLED, expect.any(HTMLButtonElement));
@@ -382,7 +436,40 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
     expect(allRenderedText).toContain("+₹35,065");
     expect(allRenderedText).toContain("-₹15,790");
     expect(allRenderedText).toContain("-₹38,200");
+    expect(allRenderedText).not.toContain("[CRITICAL]");
+    expect(allRenderedText).not.toContain("[WARNING]");
     expect(findBns356Violations(allRenderedText)).toEqual([]);
     expect(allRenderedText).not.toMatch(/[\u2014\u2013]/);
+  });
+
+  it("renders green card and suppresses -0.0% Max DD pill when ending balances >= ₹1,00,000", () => {
+    const profitableSim: RupeeSimulator100k = {
+      ...SAMPLE_SIMULATOR,
+      claimed_ending_inr: 118400,
+      selected_realistic_ending_inr: 110250,
+      took_and_forgot_1515_ending_inr: 107318,
+    };
+
+    render(
+      <RupeeSimulatorHero
+        simulator={profitableSim}
+        windowKey="90d"
+        onChangeWindow={vi.fn()}
+        reactionLagSec={60}
+        onChangeReactionLag={vi.fn()}
+        excludeNoSl={false}
+        onChangeExcludeNoSl={vi.fn()}
+        effectiveJoinedAtIst={null}
+        maxDrawdownRealisticPct={0}
+        maxDrawdownForgotPct={0.02}
+      />,
+    );
+
+    const realisticCard = screen.getByTestId("hero-card-realistic");
+    const forgotCard = screen.getByTestId("hero-card-forgot");
+    expect(realisticCard.className).toContain("bg-severity-verified-bg");
+    expect(forgotCard.className).toContain("bg-severity-verified-bg");
+    expect(realisticCard.textContent).not.toContain("Max DD");
+    expect(forgotCard.textContent).not.toContain("Max DD");
   });
 });

@@ -162,36 +162,37 @@ def build_all_parser_fixtures() -> list[c.ParserFixtureEnvelope]:
             scam_categories=["VIP_PAYWALL_FUNNEL", "PRIVATE_UPI_COLLECTION", "AFFILIATE_DEMAT_CHURN"],
             verbatim_quote="JOIN VIP SURE SHOT ROOM https://superprofile.bio/niftyking",
         ),
-        # --- Channel 2: Alpha Quant RA Benchmark 6 Disciplined Calls ---
+        # --- Channel 2: Alpha Quant RA Benchmark 6 Diversified Risk-Defined Calls ---
         opt_call(
-            "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 120 SL 96 TGT 155 INTRADAY",
+            "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 118 SL 96 TGT 158 INTRADAY",
             "NIFTY", "NFO_OPTIDX", 23800, "CE", "2026-01-27",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            entry_low=118.0, stop_loss=96.0, targets=[158.0], lot_size=65,
         ),
         opt_call(
-            "RA DESK: BUY NIFTY 10FEB 23900 CE CMP 120 SL 96 TGT 155 INTRADAY",
-            "NIFTY", "NFO_OPTIDX", 23900, "CE", "2026-02-10",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            "RA DESK: BUY SENSEX 12FEB 78600 PE CMP 225 SL 202 TGT 280 INTRADAY",
+            "SENSEX", "BFO_OPTIDX", 78600, "PE", "2026-02-12",
+            entry_low=225.0, stop_loss=202.0, targets=[280.0], lot_size=20,
         ),
         opt_call(
-            "RA DESK: BUY NIFTY 24FEB 24000 CE CMP 120 SL 96 TGT 155 INTRADAY",
-            "NIFTY", "NFO_OPTIDX", 24000, "CE", "2026-02-24",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            "RA DESK: BUY BANKNIFTY 31MAR 51500 CE CMP 310 SL 265 TGT 395 INTRADAY",
+            "BANKNIFTY", "NFO_OPTIDX", 51500, "CE", "2026-03-31",
+            entry_low=310.0, stop_loss=265.0, targets=[395.0], lot_size=30,
         ),
         opt_call(
-            "RA DESK: BUY NIFTY 10MAR 24150 CE CMP 120 SL 96 TGT 155 INTRADAY",
-            "NIFTY", "NFO_OPTIDX", 24150, "CE", "2026-03-10",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            "RA DESK: BUY RELIANCE 31MAR 1300 CE CMP 28 SL 21 TGT 38 INTRADAY",
+            "RELIANCE", "NFO_OPTSTK", 1300, "CE", "2026-03-31",
+            entry_low=28.0, stop_loss=21.0, targets=[38.0],
+            lot_size=500, instrument_type="STOCK_OPTION",
         ),
         opt_call(
-            "RA DESK: BUY NIFTY 24MAR 24300 CE CMP 120 SL 96 TGT 155 INTRADAY",
-            "NIFTY", "NFO_OPTIDX", 24300, "CE", "2026-03-24",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            "RA DESK: BUY NIFTY 24MAR 24300 PE CMP 135 SL 118 TGT 175 INTRADAY",
+            "NIFTY", "NFO_OPTIDX", 24300, "PE", "2026-03-24",
+            entry_low=135.0, stop_loss=118.0, targets=[175.0], lot_size=65,
         ),
         opt_call(
-            "RA DESK: BUY NIFTY 07APR 24500 CE CMP 120 SL 96 TGT 155 INTRADAY",
-            "NIFTY", "NFO_OPTIDX", 24500, "CE", "2026-04-07",
-            entry_low=120.0, stop_loss=96.0, targets=[155.0], lot_size=65,
+            "RA DESK: BUY SENSEX 09APR 79200 CE CMP 240 SL 198 TGT 330 INTRADAY",
+            "SENSEX", "BFO_OPTIDX", 79200, "CE", "2026-04-09",
+            entry_low=240.0, stop_loss=198.0, targets=[330.0], lot_size=20,
         ),
         # --- Channel 3 Trades & Scam Baits + Remaining Presets ---
         opt_call(

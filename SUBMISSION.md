@@ -3,7 +3,7 @@
 **Project:** TrueP&L: Consumer fraud-detection paper-trade reality engine for Indian Telegram tip channels  
 **Cloud & AI Region:** Google Cloud `asia-south1` Mumbai (Cloud Run Services, Worker Pool, Jobs, Firestore Native, Cloud KMS, Vertex AI Gemini 2.5 Flash & Pro)  
 **One-Command Demo:** `make demo` (`http://localhost:3000` and `http://localhost:8080/api/v1/health`)  
-**Verification Gate:** `make verify` (`p95 = 3.33 ms` audit BFF, `4,078 B` rollup, `LCP = 148 ms`, `0` formal mutation survivors)
+**Verification Gate:** `make verify` (`p95 = 10.64 ms` audit BFF, `4,077 B` rollup, `LCP = 188 ms`, `0` formal mutation survivors)
 
 ---
 
@@ -28,7 +28,7 @@ TrueP&L replaces selective point-gain claims with three standardized curves on `
 - **Line 1 (`Tipster Claimed`, `t + 0s`):** Credits typed entry and peak chat exit with zero slippage or taxes.
 - **Line 2 (`Realistic Follower`, `t + 60s`):** Fills at actual NSE/BSE 1-minute candles `60s` after `telegram_date` (with `30s` and `3m` sensitivity toggles), applying bid-ask spread, liquidity slippage, `SL_FIRST` intrabar tie-breaking, and full April 2026 statutory charges.
 - **Line 3 (`"Took Tip & Forgot"`, `15:15 IST` / Expiry):** Enters at `t + 60s` and ignores fast mid-day chat exit pings (`"Book fast!"`, `50/50` safe/risky splits), holding until `15:15 IST` intraday broker auto-square-off or `15:29 IST` expiry settlement.
-- **Exact rupee reconciliation:** On `Nifty Jackpot King VIP` (`tg_1987654321`), Line 1 claims **`₹1,35,065`**, minus `₹84,437` entry lag and fake-price slippage, minus `₹561` brokerage and statutory taxes equals Line 2 **`₹50,067`**, minus `₹28,012` unmonitored hold and theta decay equals Line 3 **`₹22,056`**, reconciled to **`₹0.00` residual**. By contrast, verified SEBI RA benchmark `Alpha Quant Index Desk` (`tg_1845120987`) holds up across all three curves (`₹1,27,300` -> `₹1,24,452` -> `₹1,07,318`).
+- **Exact rupee reconciliation:** On `Nifty Jackpot King VIP` (`tg_1987654321`), Channel Claim (`0s`) reports **`₹1,35,065`** (`+35.1%`), minus `₹81,024` late entry and off-market price, minus `₹559` brokerage and statutory taxes equals Actual Follower (`60s`) **`₹53,481`** (`-46.5%`, `Max DD -52.2%`; `30s`: `₹59,743`, `3m`: `₹48,192`), minus `₹28,012` holding till `3:15 PM` equals `"Took Tip & Forgot"` **`₹25,470`** (`-74.5%`, `Max DD -74.5%`), reconciled to **`₹0.00` residual**. By contrast, verified SEBI RA benchmark `Alpha Quant Index Desk` (`tg_1845120987`) holds up across all three curves (`₹1,18,585` -> `₹1,15,507` -> `₹1,06,346` across `6` risk-defined `NIFTY`, `SENSEX`, `BANKNIFTY`, and `RELIANCE` trades with `4` winners and `2` disciplined stop-loss exits).
 
 ### 2. Append-only SHA-256 event log and RFC 6962 daily WORM Merkle anchor
 Every `MESSAGE_CREATED`, `MESSAGE_EDITED`, `MESSAGE_DELETED`, `AUDIT_GAP_DETECTED`, and 6-hour `CHANNEL_BIO_UPDATED` observation is NFC-normalized, chained to `prev_event_hash` with SHA-256, and stored in Cloud Firestore (`allow update, delete: if false`) under a custom `archiveWriter` IAM role stripped of update and delete permissions. At `00:05 IST` nightly, `truepnl-reconciler` computes a domain-separated RFC 6962 Merkle tree (`0x00` leaf prefix, `0x01` internal node prefix) across active channel tips and anchors the root to a 5-year locked Cloud Storage WORM bucket.
@@ -47,14 +47,14 @@ Telegram offers no protocol-level read-only OAuth scope for private `noforwards`
 ### 6. SEBI `15:45 IST` live-data embargo redactor and BNS Section 356 objective telemetry
 To comply with SEBI Market Data Circular `SEBI/HO/MRD/MRD-PoD-3/P/CIR/2024/56` and RA distribution rules, `EmbargoGuard` strips `underlying`, `strike`, `option_type`, entry/target/SL prices, and raw message text from every API payload while `eval_clock_ist < embargo_until` (`15:45 IST` on trade closure date), preventing TrueP&L from acting as a live tip terminal. Every user-facing string passes `assert_bns356_compliant` to guarantee objective numerical telemetry with zero defamatory epithets under Bharatiya Nyaya Sanhita (BNS) Section 356, paired with non-destructive `DISPUTED_PARSE` right-of-reply annotations.
 
-### 7. Sub-4ms `O(K)` cohort slicing and `4,078`-byte compact rollups
-Channel audit views read a single compact rollup document (`4,078 bytes` serialized for `tg_1987654321`, well inside the `12 KB` budget) and adjust `since_joined` subscriber cohorts in `O(K)` over boundary-straddling open positions rather than rescanning raw messages. Across `50` sequential HTTP benchmark calls, `/api/v1/channels/{id}/audit` responds in **`p50 = 2.99 ms` / `p95 = 3.33 ms`**, and `@TruePnLBot` `/api/v1/bot/forward-check` responds in **`p50 = 1.37 ms` / `p95 = 1.86 ms`**.
+### 7. Sub-11ms `O(K)` cohort slicing and `4,077`-byte compact rollups
+Channel audit views read a single compact rollup document (`4,077 bytes` serialized for `tg_1987654321`, well inside the `12 KB` budget) and adjust `since_joined` subscriber cohorts in `O(K)` over boundary-straddling open positions rather than rescanning raw messages. Across `50` sequential HTTP benchmark calls, `/api/v1/channels/{id}/audit` responds in **`p50 = 4.90 ms` / `p95 = 10.64 ms`**, and `@TruePnLBot` `/api/v1/bot/forward-check` responds in **`p50 = 2.89 ms` / `p95 = 5.24 ms`**.
 
 ---
 
 ## 3. Real 12-channel Indian Telegram corpus coverage (`sample_trading_channels.json`)
 
-TrueP&L's parser, scam shield, and `/bot-check` presets are grounded directly in our curated 12-channel Indian Telegram corpus (`sample_trading_channels.json`):
+TrueP&L's parser, scam shield, and `/tip-check` presets are grounded directly in our curated 12-channel Indian Telegram corpus (`sample_trading_channels.json`):
 
 | Corpus pattern & real channel archetype | Representative Telegram message or bio pattern | Deterministic TrueP&L handling |
 | :--- | :--- | :--- |
@@ -72,18 +72,18 @@ TrueP&L's parser, scam shield, and `/bot-check` presets are grounded directly in
 Start the local stack with `make demo` and open `http://localhost:3000`.
 
 1. **0:00 to 0:35 - Neutral directory & SEBI contrast (`/`):**
-   - Point out neutral channel ordering (`Never ranked by return`) and click the `SEBI Registered RA` vs `Unregistered / Impersonation Alert` filter pills.
-   - Compare `Alpha Quant Index Desk` (`INH000008421`: `₹1,27,300` Claimed vs `₹1,24,452` Realistic) directly against `Nifty Jackpot King VIP` (`₹1,35,065` Claimed vs `₹50,067` Realistic vs `₹22,056` Forgot).
-2. **0:35 to 1:25 - Three-Line Rupee Waterfall & 5-Badge Scorecard (`/channels/tg_1987654321`):**
-   - Click `Inspect Forensic Audit` on `Nifty Jackpot King VIP`.
-   - Highlight the `Reconciled to ₹0.00 residual` badge (`-₹84,437` lag/slippage, `-₹561` taxes, `-₹28,012` passive hold decay).
-   - Toggle `Reaction Lag` (`30s` -> `60s` -> `3m`), switch window to `Since You Joined` (`15 Mar 2026` vs `02 Mar 2026`), and toggle `Exclude No-SL Calls` to show that the 5-Badge Forensic Scorecard remains tamper-proof and unfiltered.
-3. **1:25 to 1:55 - Cryptographic Tamper Proof & Statutory Fees (`Inspect Proof` drawer):**
-   - Scroll to the March 24 deleted loser (`NIFTY 2026-03-24 24700 CE`) and click `Inspect Proof`.
-   - Show the `[v0 ORIGINAL]` vs `[MUTATED]` `MESSAGE_DELETED` diff, the 3-event SHA-256 chain, the `RFC 6962 WORM Merkle Anchor` root, the itemized STT/brokerage/GST table, and submit a live `Disputed Parse` note before pressing `Escape`.
+   - Point out neutral channel ordering (`Sorted by connection status, never ranked by return`) and click the `SEBI Verified` vs `Unregistered / Alerts` filter pills.
+   - Compare `Alpha Quant Index Desk` (`INH000008421`: `₹1,18,585` Claimed vs `₹1,15,507` Actual `60s` vs `₹1,06,346` `3:15 PM`) directly against `Nifty Jackpot King VIP` (`₹1,35,065` Claimed vs `₹53,481` Actual `60s` vs `₹25,470` `3:15 PM`).
+2. **0:35 to 1:25 - Three-Line Rupee Waterfall & 5 Risk Checks (`/channels/tg_1987654321`):**
+   - Click `View Track Record` on `Nifty Jackpot King VIP`.
+   - Highlight the `Exact match (₹0 gap)` waterfall (`-₹81,024` late entry & off-market price, `-₹559` brokerage & taxes, `-₹28,012` holding till `3:15 PM`).
+   - Toggle `Entry Delay` (`30s`: `₹59,743` -> `60s`: `₹53,481` -> `3m`: `₹48,192`), switch window to `Since Joined`, and toggle `With Stop-Loss Only` to show that the 5 Channel Risk Checks remain permanently visible and unfiltered.
+3. **1:25 to 1:55 - Cryptographic Tamper Proof & Statutory Fees (`Proof` drawer):**
+   - Scroll to the March 24 deleted loser (`NIFTY 2026-03-24 24700 CE`) and click `Proof`.
+   - Show the `Before & After Post Change` deletion proof, the 3-step SHA-256 chain, the `RFC 6962 WORM Merkle` root, the itemized STT/brokerage/GST table, and submit a live dispute note before pressing `Escape`.
 4. **1:55 to 2:25 - SEBI `15:45 IST` Live Embargo Switcher (`/channels/tg_1770043210`):**
-   - Navigate to `Institutional QIB Block Pool`. At `11:30 IST Market Open [Embargo Active]`, show the `[REDACTED STRIKE]` row with zero leaked option strike numbers.
-   - Click `16:00 IST Post-Market [Embargo Lifted]` in the top Demo Clock bar to unlock `NIFTY 2026-04-06 24600 CE` and its `Inspect Proof` button in one click.
-5. **2:25 to 3:00 - Zero-DM QR Link & 5-Second `@TruePnLBot` Corpus Verifier (`/bot-check`):**
-   - Click `Link Telegram Channel (QR)` in the navbar, check the DPDP consent box, click `Generate 30s QR Token -> Simulate Phone QR Scan -> Bind Selected Channel -> Unlink Channel` to prove `MTProto auth.logOut: true` and `AES-256-GCM DEK Destroyed: true`.
-   - Open `5s Tip Check (@TruePnLBot)` (`/bot-check`) and click `Corpus: SENSEX 'SL - PIAD' Missing Expiry`, `Corpus: Prohibited WhatsApp Account Handling`, and `Corpus: HEROMOTORS Coordinated Bulk-Sell Alert` for sub-2ms forensic verdicts.
+   - Navigate to `Institutional QIB Block Pool`. At `Live · 11:30 AM` (`₹96,880` / `₹97,672` / `₹96,504`), show `Live option call · Hidden till 3:45 PM` (`[REDACTED STRIKE]` on API) with zero leaked option strike numbers.
+   - Click `Closed · 4:00 PM` in the top Market clock bar to unlock `NIFTY 2026-04-07 24600 CE` (`₹1,00,260` / `₹1,01,045` / `₹98,191`) and its `Proof` button in one click.
+5. **2:25 to 3:00 - Zero-DM QR Link & 5-Second `@TruePnLBot` Corpus Verifier (`/tip-check`):**
+   - Click `Connect Telegram` in the navbar, check the DPDP consent box, click through `Simulate Scan` -> bind channel -> unlink channel to prove `MTProto auth.logOut: true` and `AES-256-GCM DEK Destroyed: true`.
+   - Open `Check a Tip` (`/tip-check`, with `/bot-check` redirecting automatically) and click `SENSEX Call · 'SL - PIAD' & No Expiry`, `WhatsApp Account-Handling Pitch`, and `HEROMOTORS Bulk-Sell Pump Alert` for instant forensic verdicts.

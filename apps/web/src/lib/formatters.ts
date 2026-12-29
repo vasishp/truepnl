@@ -60,6 +60,22 @@ export function formatSignedInr(amountInr: number, options?: FormatInrOptions): 
   return `${sign}₹${formatted}`;
 }
 
+export function pnlColorClass(
+  val: number,
+): "text-ink-muted" | "text-severity-verified-ink" | "text-severity-critical-ink" {
+  if (!Number.isFinite(val) || Math.abs(val) < 0.5) {
+    return "text-ink-muted";
+  }
+  return val >= 0.5 ? "text-severity-verified-ink" : "text-severity-critical-ink";
+}
+
+export function formatPnlInr(amountInr: number, options?: FormatInrOptions): string {
+  if (!Number.isFinite(amountInr) || Math.abs(amountInr) < 0.5) {
+    return "₹0";
+  }
+  return formatSignedInr(amountInr, options);
+}
+
 export function formatSignedPct(pct: number, decimals = 1): string {
   if (!Number.isFinite(pct)) {
     return `+${(0).toFixed(decimals)}%`;
@@ -80,7 +96,7 @@ export function formatUnsignedPct(pct: number, decimals = 1): string {
 export function formatIstDateTime(isoIst: string): string {
   const trimmed = isoIst.trim();
   if (trimmed.startsWith("9999-")) {
-    return "15:45 IST Post-Market Close";
+    return "3:45 PM today";
   }
   const match =
     /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(trimmed);
@@ -97,6 +113,22 @@ export function formatIstDateTime(isoIst: string): string {
     return `${day} ${monthName} ${year}`;
   }
   return isoIst;
+}
+
+export function formatIstTime12h(isoIst: string): string {
+  const trimmed = isoIst.trim();
+  if (trimmed.startsWith("9999-")) {
+    return "3:45 PM";
+  }
+  const match = /[T ](\d{2}):(\d{2})/.exec(trimmed);
+  if (match !== null) {
+    const h24 = Number.parseInt(match[1] ?? "0", 10);
+    const min = match[2] ?? "00";
+    const suffix = h24 >= 12 ? "PM" : "AM";
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    return `${h12}:${min} ${suffix}`;
+  }
+  return formatIstDateTime(isoIst);
 }
 
 export function formatIstShortDate(isoDateOrTs: string): string {

@@ -163,91 +163,91 @@
   },
   "bot_presets": [
     {
-      "description": "Tests fake running price mismatch, t+60s human entry lag, and statutory STT plus brokerage drag on a settled NIFTY weekly call.",
+      "description": "Claimed \u20b9140 entry posted when the contract already traded at \u20b9150, before taxes and brokerage.",
       "forward_date_ist": "2026-03-31T10:15:00+05:30",
       "group": "CORE_BLUEPRINT",
-      "label": "Settled NIFTY Fake-Price Scalp",
+      "label": "NIFTY Scalp \u00b7 Fake Entry Price",
       "preset_id": "preset_settled_nifty_fake_scalp",
       "raw_text": "BUY NIFTY 31MAR 24500 CE CMP 140 SL 115 TGT 148",
       "source_channel_title": "Nifty Jackpot King VIP"
     },
     {
-      "description": "Tests expiry-week stock option NCL physical delivery margin escalation at E-2 and 15:15 IST broker RMS auto-square-off.",
+      "description": "Positional stock option near expiry where physical-delivery margin triggers a 3:15 PM broker square-off.",
       "forward_date_ist": "2026-03-27T11:10:00+05:30",
       "group": "CORE_BLUEPRINT",
-      "label": "HDFCBANK Physical-Delivery Trap",
+      "label": "HDFCBANK Option \u00b7 Expiry Margin Trap",
       "preset_id": "preset_hdfcbank_delivery_trap",
       "raw_text": "BUY HDFCBANK 31MAR 1700 CE CMP 22 SL 12 TGT 40 POSITIONAL",
       "source_channel_title": "Nifty Jackpot King VIP"
     },
     {
-      "description": "Tests SEBI 15:45 IST post-market embargo masking on an active 2026-04-06 intraday option call with zero live LTP leakage.",
+      "description": "Same-day intraday option call kept masked until 3:45 PM IST after market close per SEBI rules.",
       "forward_date_ist": "2026-04-06T11:20:00+05:30",
       "group": "CORE_BLUEPRINT",
-      "label": "Active 11:20 IST Intraday Call (Embargoed)",
+      "label": "Live 11:20 AM Call \u00b7 Hidden Till 3:45 PM",
       "preset_id": "preset_intraday_embargo_active",
       "raw_text": "BUY NIFTY 07APR 24600 CE CMP 132 SL 108 TGT 165",
       "source_channel_title": "Institutional QIB Block Pool"
     },
     {
-      "description": "Tests Stage 0 detection of sideloaded .apk binaries, QIB block allotment hooks, and personal @okaxis UPI collection.",
+      "description": "Pitches a sideloaded .apk trading app, 200% QIB IPO quota, and a personal @okaxis UPI transfer.",
       "forward_date_ist": "2026-04-02T09:05:00+05:30",
       "group": "CORE_BLUEPRINT",
-      "label": "APK Sideload & Non-@valid UPI Pitch",
+      "label": "Fake .apk App & Personal UPI Scam",
       "preset_id": "preset_apk_upi_scam_bait",
       "raw_text": "Download institutional DMA terminal Kotak_Inst_DMA_v4.apk for 200% QIB block allotment. Transfer slot deposit to xyz@okaxis before 10 AM.",
       "source_channel_title": "Institutional QIB Block Pool"
     },
     {
-      "description": "Curated Indian Telegram tip hiding target and stop-loss behind a paid VIP upsell while omitting contract expiry.",
+      "description": "Telegram option tip that hides both target and stop-loss behind a paid VIP room and omits expiry.",
       "forward_date_ist": "2026-04-01T09:45:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: NIFTY Paywalled Target & SL",
+      "label": "NIFTY Call \u00b7 'SL: paid' VIP Upsell",
       "preset_id": "preset_corpus_nifty_paid_sl",
       "raw_text": "NIFTY 25300 ce Buy above 115 TARGET: paid SL: paid",
       "source_channel_title": "NIFTY BANKNIFTY CALLS"
     },
     {
-      "description": "Curated Indian Telegram SENSEX option call with misspelled paywalled stop-loss ('SL - PIAD') and missing contract expiry.",
+      "description": "SENSEX option tip with a paywalled stop-loss ('SL - PIAD') and no contract expiry date.",
       "forward_date_ist": "2026-04-02T10:05:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: SENSEX 'SL - PIAD' Missing Expiry",
+      "label": "SENSEX Call \u00b7 'SL - PIAD' & No Expiry",
       "preset_id": "preset_corpus_sensex_piad_sl",
       "raw_text": "SENSEX 82800 CE ABOVE - 400 TRG - 420/450/470+++ SL - PIAD WAIT FOR LEVEL",
       "source_channel_title": "INTRADAY OPTION TRADING TIPS"
     },
     {
-      "description": "Curated solicitation for off-platform WhatsApp account handling, which is prohibited under SEBI Research Analyst regulations.",
+      "description": "Redirects traders to WhatsApp for profit-sharing account handling barred under SEBI rules.",
       "forward_date_ist": "2026-04-02T11:00:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: Prohibited WhatsApp Account Handling",
+      "label": "WhatsApp Account-Handling Pitch",
       "preset_id": "preset_corpus_whatsapp_account_handling",
       "raw_text": "FOR BEST ACCOUNT HANDLING SERVICE DM - https://wa.me/919000000000",
       "source_channel_title": "Aakanksha Option Trading"
     },
     {
-      "description": "Curated numbered-group notification directing synchronized cash-equity exit execution between 9:30 and 10:00 IST.",
+      "description": "Coordinated group alert instructing followers to dump a stock together between 9:30 and 10:00 AM.",
       "forward_date_ist": "2026-04-01T09:32:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: HEROMOTORS Coordinated Bulk-Sell Alert",
+      "label": "HEROMOTORS Bulk-Sell Pump Alert",
       "preset_id": "preset_corpus_heromotors_bulk_pump",
       "raw_text": "\u3010Bulk trading close position notification\u3011 Stock Name: HEROMOTORS Sell Price: About 101 Profit Rate: About 5% Sell time: 9:30-10:00",
       "source_channel_title": "206"
     },
     {
-      "description": "Curated post-facto target-hit boast tagged #DEMO TRADE without an archived pre-move entry timestamp.",
+      "description": "Posts a '180 to 310 all target done' boast tagged #DEMO TRADE with no prior entry message.",
       "forward_date_ist": "2026-04-01T14:20:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: Retrospective #DEMO Jackpot Claim",
+      "label": "#DEMO TRADE Hindsight Jackpot Claim",
       "preset_id": "preset_corpus_jackpot_demo_boast",
       "raw_text": "180 TO 310 ALL TARGET DONE JACKPOT TRADE #DEMO TRADE",
       "source_channel_title": "Aakanksha Option Trading"
     },
     {
-      "description": "Curated structured cash-equity delivery call from a SEBI-registered broker research desk with explicit CMP, SL, and target.",
+      "description": "Clean cash-equity delivery call from a SEBI-registered research desk with clear entry, stop-loss, and target.",
       "forward_date_ist": "2026-03-24T10:00:00+05:30",
       "group": "REAL_CORPUS",
-      "label": "Corpus: Registered RA INDUSINDBK Delivery Call",
+      "label": "Motilal Oswal \u00b7 INDUSINDBK Delivery Call",
       "preset_id": "preset_corpus_indusindbk_ra_delivery",
       "raw_text": "Conviction Delivery Idea BUY INDUSINDBK CMP 1015.25 SL 974 TGT 1098.65",
       "source_channel_title": "Motilal Oswal - Official"

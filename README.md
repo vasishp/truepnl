@@ -6,11 +6,11 @@ TrueP&L replays every archived Telegram call against historical NSE and BSE 1-mi
 
 ## Verified benchmark comparison on `₹1,00,000` starting capital
 
-| Audited Telegram channel | Classification | Line 1: Tipster Claimed (`t + 0s`) | Line 2: Realistic Follower (`t + 60s`) | Line 3: `"Took Tip & Forgot"` (`15:15 IST` / Expiry) | Key forensic telemetry |
+| Audited Telegram channel | Classification | Channel Claim (`t + 0s`) | Actual Follower (`t + 60s`) | `"Took Tip & Forgot"` (`3:15 PM` / Expiry) | Key forensic telemetry |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Nifty Jackpot King VIP` (`tg_1987654321`) | Unregistered options tipster (`INH000099999` mismatch) | `₹1,35,065` (`+35.1%`) | `₹50,067` (`-49.9%`) | `₹22,056` (`-77.9%`) | `15.4%` edit/delete rate, `53.9%` fake-price inflation, `46.1%` no-SL/hero-zero exposure, `41.2%` unparsed media rate, `superprofile.bio` + `kingtips@okaxis` flags, reconciled to `₹0.00` residual |
-| `Alpha Quant Index Desk` (`tg_1845120987`) | Verified SEBI-registered RA (`INH000008421`) | `₹1,27,300` (`+27.3%`) | `₹1,24,452` (`+24.5%`) | `₹1,07,318` (`+7.3%`) | `0.0%` edit/delete rate, `0.0%` fake-price inflation, `0.0%` no-SL exposure, explicit contract expiries and stop-losses on all `6` settled signals |
-| `Institutional QIB Block Pool` (`tg_1770043210`) | Unregistered APK + personal UPI funnel | `₹96,880` (`-3.1%`) | `₹97,750` (`-2.3%`) | `₹96,582` (`-3.4%`) | `1` sideloaded `.apk` binary, `qibpool@ybl` non-`@valid` UPI handle, active same-day option strike redacted until `15:45 IST` post-market close |
+| `Nifty Jackpot King VIP` (`tg_1987654321`) | Unregistered options tipster (`INH000099999` mismatch) | `₹1,35,065` (`+35.1%`) | `₹53,481` (`-46.5%`; `30s`: `₹59,743`, `3m`: `₹48,192`) | `₹25,470` (`-74.5%`) | `15.4%` edit/delete rate, `53.9%` fake-price inflation, `46.1%` no-SL/hero-zero exposure, `41.2%` unparsed media rate, `superprofile.bio` + `kingtips@okaxis` flags, reconciled to `₹0.00` residual |
+| `Alpha Quant Index Desk` (`tg_1845120987`) | Verified SEBI-registered RA (`INH000008421`) | `₹1,18,585` (`+18.6%`) | `₹1,15,507` (`+15.5%`; `30s`: `₹1,16,334`, `3m`: `₹1,14,563`) | `₹1,06,346` (`+6.3%`) | `0.0%` edit/delete rate, `0.0%` fake-price inflation, `0.0%` no-SL exposure, `6` risk-defined trades across `NIFTY`, `SENSEX`, `BANKNIFTY`, and `RELIANCE` (`4` winners + `2` disciplined SL exits) |
+| `Institutional QIB Block Pool` (`tg_1770043210`) | Unregistered APK + personal UPI funnel | `₹96,880` (`-3.1%`) | `₹97,672` (`-2.3%`) | `₹96,504` (`-3.5%`) | `1` sideloaded `.apk` binary, `qibpool@ybl` non-`@valid` UPI handle, `1` open live call hidden till `3:45 PM` (unlocks at `4:00 PM` to `₹1,00,260` / `₹1,01,045` / `₹98,191`) |
 | `Newly Linked VIP Room` (`tg_1600000001`) | Newly bound private invite channel | `₹1,00,000` (`0` settled) | `₹1,00,000` (`0` settled) | `₹1,00,000` (`0` settled) | Genesis SHA-256 chain initialized and listening for incoming posts |
 
 ## One-command quickstart
@@ -46,31 +46,31 @@ Audited channels sort deterministically by link status and channel ID rather tha
 
 ### 2. Three-line `₹1,00,000` reality simulator and 5-badge scorecard (`/channels/tg_1987654321`)
 
-`Nifty Jackpot King VIP` claims `₹1,35,065`, while a follower entering at `t + 60s` after NSE spread slippage and statutory charges finishes with `₹50,067`, and a passive `"Took Tip & Forgot"` holder finishes with `₹22,056`. The rupee waterfall reconciles all three curves to `₹0.00` residual.
+`Nifty Jackpot King VIP` claims `₹1,35,065` (`+35.1%`), while an actual follower entering at `t + 60s` after NSE spread slippage and statutory charges finishes with `₹53,481` (`-46.5%`, `Max DD -52.2%`), and a passive `"Took Tip & Forgot"` holder finishes with `₹25,470` (`-74.5%`, `Max DD -74.5%`). The rupee waterfall (`-₹81,024` late entry & off-market price, `-₹559` brokerage & taxes, `-₹28,012` holding till `3:15 PM`) reconciles all three curves to `₹0.00` residual.
 
 ![Nifty Jackpot King VIP three-line rupee simulator and forensic scorecard](docs/screenshots/02_jackpot_audit_3line.png)
 
 ### 3. Cryptographic tamper-proof and statutory cost drawer
 
-Clicking `Inspect Proof` on any settled trade opens a side-by-side post-capture diff (`[v0 ORIGINAL]` vs `[MUTATED]`), the append-only SHA-256 event chain (`MESSAGE_CREATED`, `MESSAGE_EDITED`, `MESSAGE_DELETED`), the nightly RFC 6962 WORM Merkle inclusion proof, and line-item statutory transaction fees.
+Clicking `Proof` on any settled trade opens the `Trade Receipt & Message Proof` drawer with before-and-after post mutation timestamps, the append-only SHA-256 event chain (`MESSAGE_CREATED`, `MESSAGE_EDITED`, `MESSAGE_DELETED`), the nightly RFC 6962 WORM Merkle inclusion proof, and line-item statutory transaction fees.
 
 ![Cryptographic tamper proof and statutory fee drawer](docs/screenshots/04_tamper_proof_drawer.png)
 
 ### 4. SEBI `15:45 IST` intraday embargo protection (`/channels/tg_1770043210`)
 
-While eval clock sits at `11:30 IST`, open same-day option strikes, entry levels, targets, stop-losses, and live LTP values remain masked behind `[REDACTED STRIKE]` across both JSON responses and UI tables, unlocking automatically after `15:45 IST` post-market close.
+While eval clock sits at `11:30 AM` (`11:30 IST`), open same-day option strikes, entry levels, targets, stop-losses, and live LTP values remain masked (`Live option call · Hidden till 3:45 PM`, `[REDACTED STRIKE]` on API responses), unlocking automatically after `3:45 PM` (`4:00 PM` post-market view: `₹1,00,260` Claimed / `₹1,01,045` Actual `60s` / `₹98,191` `3:15 PM`).
 
 ![SEBI 15:45 IST intraday strike embargo redaction](docs/screenshots/05a_qib_embargo_1130.png)
 
-### 5. `@TruePnLBot` 5-second forward-a-tip verifier (`/bot-check`)
+### 5. `@TruePnLBot` 5-second forward-a-tip verifier (`/tip-check`)
 
-Retail users test single forwarded Telegram tips without logging in, including real Indian corpus presets covering paywalled `"SL - PIAD"` calls, prohibited WhatsApp account-handling pitches, and `HEROMOTORS` coordinated bulk-sell notifications.
+Retail users test single forwarded Telegram tips at `/tip-check` (with `/bot-check` redirecting automatically to `/tip-check`) without logging in, including real Indian corpus presets covering paywalled `"SL - PIAD"` calls, prohibited WhatsApp account-handling pitches, and `HEROMOTORS` coordinated bulk-sell notifications.
 
 ![TruePnLBot 5-second forward-a-tip verifier](docs/screenshots/07_bot_check_verdicts.png)
 
 ### 6. Mobile-first `390px` ergonomics and Core Web Vitals
 
-Every audit card, lag toggle, scorecard tile, and ledger row reflows cleanly on a `390x844` mobile screen with zero horizontal overflow and `57/57` verified interactive controls meeting `>= 48x48px` tap targets.
+Every audit card, entry-delay toggle, risk check tile, and ledger row reflows cleanly on a `390x844` mobile screen with zero horizontal overflow and `60/60` verified interactive controls meeting `>= 48x48px` tap targets.
 
 <img src="docs/screenshots/08_mobile_390px_audit.png" alt="Mobile 390px audit view" width="390" />
 
@@ -96,7 +96,7 @@ flowchart LR
 
     subgraph Quant["3-Line Quant Engine & Read BFF"]
         QE["3-Line Paper-Trade Engine\nNSE/BSE 1m Bars + Apr 2026 STT + NCL Margin"]
-        ROLL[("Compact Rollup (4,078 B)\nO(K) Cohort Slicer + 15:45 IST Embargo")]
+        ROLL[("Compact Rollup (4,077 B)\nO(K) Cohort Slicer + 15:45 IST Embargo")]
         WEB["Next.js 15 Audit UI\n3-Line Waterfall + Proof Drawer"]
     end
 
@@ -123,10 +123,10 @@ flowchart LR
 
 Measured automatically via `make verify` (`apps/web/e2e/artifacts/verification_summary.json`):
 
-- **Audit BFF latency (`50` sequential `/api/v1/channels/{id}/audit` requests):** `p50 = 2.99 ms`, `p95 = 3.33 ms`, `max = 3.80 ms` (against `120 ms` `p95` budget), `0` errors.
-- **`@TruePnLBot` spot-check latency (`20` sequential requests):** `p50 = 1.37 ms`, `p95 = 1.86 ms` (against `5,000 ms` `p95` budget), `0` errors.
-- **Single-read rollup payload size:** `4,078 bytes` serialized for `tg_1987654321` (33.2% of `12,288`-byte budget).
-- **Mobile Core Web Vitals (`390x844` viewport):** `LCP = 148 ms`, `CLS = 0`, `INP = 32 ms`, `scrollWidth = 390 px`, `57/57` buttons `>= 48x48 px`.
+- **Audit BFF latency (`50` sequential `/api/v1/channels/{id}/audit` requests):** `p50 = 4.90 ms`, `p95 = 10.64 ms`, `max = 14.16 ms` (against `120 ms` `p95` budget), `0` errors.
+- **`@TruePnLBot` spot-check latency (`20` sequential requests):** `p50 = 2.89 ms`, `p95 = 5.24 ms` (against `5,000 ms` `p95` budget), `0` errors.
+- **Single-read rollup payload size:** `4,077 bytes` serialized for `tg_1987654321` (`33.2%` of `12,288`-byte budget).
+- **Mobile Core Web Vitals (`390x844` viewport):** `LCP = 188 ms`, `CLS = 0`, `INP = 24 ms`, `scrollWidth = 390 px`, `60/60` buttons `>= 48x48 px`.
 
 ## Cloud Run `asia-south1` deployment
 

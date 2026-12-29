@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Calendar, Clock, Filter } from "lucide-react";
+import { Calendar, CheckCircle2, Clock, Filter } from "lucide-react";
 import {
   DEFAULT_DEMO_JOINED_AT_IST,
   type ReactionLagSec,
@@ -37,8 +37,8 @@ const WINDOW_TABS: readonly { readonly key: WindowKey; readonly label: string }[
   { key: "90d", label: "90d" },
   { key: "Q1", label: "Q1" },
   { key: "Q2", label: "Q2" },
-  { key: "last_100_trades", label: "Per 100 Trades" },
-  { key: "since_joined", label: "Since You Joined" },
+  { key: "last_100_trades", label: "Last 100" },
+  { key: "since_joined", label: "Since Joined" },
 ];
 
 const LAG_PILLS: readonly { readonly sec: ReactionLagSec; readonly label: string }[] = [
@@ -48,9 +48,9 @@ const LAG_PILLS: readonly { readonly sec: ReactionLagSec; readonly label: string
 ];
 
 const JOINED_AT_PRESETS: readonly { readonly iso: string; readonly label: string }[] = [
-  { iso: DEFAULT_DEMO_JOINED_AT_IST, label: "15 Mar 2026 (Demo Default)" },
-  { iso: "2026-03-02T09:15:00+05:30", label: "02 Mar 2026 (Month Start)" },
-  { iso: "2026-03-25T10:00:00+05:30", label: "25 Mar 2026 (Expiry Week)" },
+  { iso: DEFAULT_DEMO_JOINED_AT_IST, label: "15 Mar 2026" },
+  { iso: "2026-03-02T09:15:00+05:30", label: "02 Mar 2026" },
+  { iso: "2026-03-25T10:00:00+05:30", label: "25 Mar 2026" },
 ];
 
 function toDateTimeLocalValue(isoIst: string): string {
@@ -81,27 +81,30 @@ export function RupeeSimulatorHero({
   const realisticPct = (realisticDelta / startInr) * 100;
   const forgotPct = (forgotDelta / startInr) * 100;
 
-  const lagLabel = reactionLagSec === 180 ? "t+3m" : `t+${reactionLagSec}s`;
+  const realisticPositive = simulator.selected_realistic_ending_inr >= 100000;
+  const forgotPositive = simulator.took_and_forgot_1515_ending_inr >= 100000;
+
+  const lagLabel = reactionLagSec === 180 ? "3m" : `${reactionLagSec}s`;
   const activeJoinedAt = effectiveJoinedAtIst ?? DEFAULT_DEMO_JOINED_AT_IST;
 
   const waterfallItems = [
     {
       id: "waterfall-lag-slippage",
-      label: "Entry Lag & Slippage",
+      label: "Late entry & off-market price",
       amountInr: simulator.lag_and_slippage_loss_inr,
       barColor: "bg-severity-warning-ink",
     },
     {
       id: "waterfall-tax-burn",
-      label: "Brokerage, STT & GST Burn",
+      label: "Brokerage & taxes",
       amountInr: simulator.brokerage_and_statutory_tax_burn_inr,
       barColor: "bg-ink-secondary",
     },
     {
       id: "waterfall-forgot-theta",
-      label: "Missed Chat Exit & Theta Decay",
+      label: "Holding till 3:15 PM",
       amountInr: simulator.missed_chat_exit_and_theta_loss_inr,
-      barColor: "bg-chart-forgot",
+      barColor: "bg-severity-critical-ink",
     },
   ] as const;
 
@@ -115,30 +118,25 @@ export function RupeeSimulatorHero({
     <section
       aria-labelledby="rupee-simulator-heading"
       data-testid="rupee-simulator-hero"
-      className="space-y-5 rounded-xl border border-hairline bg-surface p-4 shadow-sm sm:p-6"
+      className="space-y-4 rounded-xl border border-hairline bg-surface p-4 shadow-sm sm:p-6"
     >
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-        <div className="space-y-1">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
-            Standardized Lot Capital Simulation
-          </p>
-          <h2
-            id="rupee-simulator-heading"
-            className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl"
-          >
-            What Your ₹1,00,000 Actually Became
-          </h2>
-        </div>
+      <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+        <h2
+          id="rupee-simulator-heading"
+          className="text-xl font-extrabold tracking-tight text-ink-primary sm:text-2xl"
+        >
+          If You Started With ₹1,00,000
+        </h2>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div
             role="group"
-            aria-label="Human reaction lag after Telegram post"
+            aria-label="Entry delay after Telegram post"
             className="flex items-center gap-1 rounded-lg border border-hairline bg-subtle p-1"
           >
             <span className="flex items-center gap-1 px-2 text-xs font-semibold text-ink-secondary">
               <Clock className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-              <span>Reaction Lag</span>
+              <span>Entry Delay</span>
             </span>
             {LAG_PILLS.map((pill) => {
               const active = reactionLagSec === pill.sec;
@@ -150,7 +148,7 @@ export function RupeeSimulatorHero({
                   aria-pressed={active}
                   data-testid={`lag-pill-${pill.sec}`}
                   onClick={() => onChangeReactionLag(pill.sec)}
-                  className={`min-h-tap min-w-tap rounded-md px-3 py-2 font-mono text-xs font-bold transition-colors ${
+                  className={`min-h-tap min-w-tap rounded-md px-3 py-2 text-xs font-bold tabular-nums transition-colors ${
                     active
                       ? "bg-ink-primary text-surface shadow-sm"
                       : "text-ink-secondary hover:bg-surface hover:text-ink-primary"
@@ -169,21 +167,21 @@ export function RupeeSimulatorHero({
             aria-checked={excludeNoSl}
             data-testid="exclude-no-sl-switch"
             onClick={() => onChangeExcludeNoSl(!excludeNoSl)}
-            className={`min-h-tap min-w-tap inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+            className={`min-h-tap min-w-tap inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
               excludeNoSl
                 ? "border-ink-primary bg-ink-primary text-surface"
                 : "border-hairline bg-surface text-ink-secondary hover:bg-subtle"
             }`}
           >
-            <Filter className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{excludeNoSl ? "Strict SL-Defined Only" : "Exclude No-SL Calls"}</span>
+            <Filter className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>With Stop-Loss Only</span>
           </button>
         </div>
       </div>
 
       <div
         role="tablist"
-        aria-label="Audit evaluation window"
+        aria-label="Time window"
         className="flex flex-wrap gap-1.5 border-b border-hairline pb-3"
       >
         {WINDOW_TABS.map((tab) => {
@@ -212,16 +210,15 @@ export function RupeeSimulatorHero({
       {windowKey === "since_joined" && (
         <div
           data-testid="since-joined-controls"
-          className="flex flex-col gap-3 rounded-lg border border-hairline bg-subtle p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+          className="flex flex-col gap-3 rounded-lg border border-hairline bg-subtle p-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-2 text-xs font-medium text-ink-secondary">
             <Calendar className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
             <span>
-              Cohort Join Timestamp:{" "}
-              <strong className="font-mono text-ink-primary tabular-nums">
+              Joined on:{" "}
+              <strong className="font-semibold text-ink-primary tabular-nums">
                 {formatIstDateTime(activeJoinedAt)}
-              </strong>{" "}
-              (excludes pre-join open carry)
+              </strong>
             </span>
           </div>
 
@@ -243,10 +240,10 @@ export function RupeeSimulatorHero({
             ))}
 
             <label className="flex items-center gap-2 text-xs font-medium text-ink-secondary">
-              <span className="sr-only">Custom join timestamp (IST)</span>
+              <span className="sr-only">Custom join date</span>
               <input
                 type="datetime-local"
-                aria-label="Custom join timestamp in IST"
+                aria-label="Custom join date"
                 disabled={disabled}
                 value={toDateTimeLocalValue(activeJoinedAt)}
                 onChange={(e) => {
@@ -266,101 +263,113 @@ export function RupeeSimulatorHero({
           data-testid="hero-card-claimed"
           className="rounded-xl border border-dashed border-hairline bg-subtle p-4"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-secondary">
-            Line 1: Tipster Claimed [t+0s]
-          </p>
-          <p className="mt-2 text-2xl font-bold text-ink-primary tabular-nums sm:text-3xl">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-bold text-ink-primary">Channel Claimed</p>
+            <span className="text-[11px] font-medium text-ink-muted">0s delay · ₹0 fees</span>
+          </div>
+          <p className="mt-2 text-2xl font-extrabold text-ink-primary tabular-nums sm:text-3xl">
             {formatInr(simulator.claimed_ending_inr)}
           </p>
           <p className="mt-1 font-mono text-xs font-semibold text-ink-secondary tabular-nums">
-            {formatSignedInr(claimedDelta)} ({formatSignedPct(claimedPct, 1)}) vs ₹1,00,000
-          </p>
-          <p className="mt-2 text-[11px] text-ink-muted">
-            Zero-latency paper claim before human lag or statutory taxes
+            {formatSignedInr(claimedDelta)} ({formatSignedPct(claimedPct, 1)})
           </p>
         </article>
 
         <article
           data-testid="hero-card-realistic"
           className={`rounded-xl border-2 p-4 ${
-            realisticDelta >= 0
+            realisticPositive
               ? "border-severity-verified-border bg-severity-verified-bg"
-              : "border-severity-warning-border bg-severity-warning-bg"
+              : "border-severity-critical-border bg-severity-critical-bg"
           }`}
         >
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-ink-primary">
-              Line 2: Realistic Follower [{lagLabel}]
-            </p>
-            <span className="rounded border border-hairline bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary tabular-nums">
-              Max DD -{formatUnsignedPct(maxDrawdownRealisticPct, 1)}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-bold text-ink-primary">Actual Follower</p>
+              <p className="text-[11px] font-medium text-ink-secondary">
+                {lagLabel} delay · after taxes
+              </p>
+            </div>
+            {maxDrawdownRealisticPct >= 0.05 && (
+              <span className="rounded-full border border-hairline bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary tabular-nums">
+                Max DD -{formatUnsignedPct(maxDrawdownRealisticPct, 1)}
+              </span>
+            )}
           </div>
           <p
             className={`mt-2 text-2xl font-extrabold tabular-nums sm:text-3xl ${
-              realisticDelta >= 0 ? "text-chart-realistic-pos" : "text-chart-realistic-neg"
+              realisticPositive ? "text-severity-verified-ink" : "text-severity-critical-ink"
             }`}
           >
             {formatInr(simulator.selected_realistic_ending_inr)}
           </p>
           <p
             className={`mt-1 font-mono text-xs font-bold tabular-nums ${
-              realisticDelta >= 0 ? "text-chart-realistic-pos" : "text-chart-realistic-neg"
+              realisticPositive ? "text-severity-verified-ink" : "text-severity-critical-ink"
             }`}
           >
-            {formatSignedInr(realisticDelta)} ({formatSignedPct(realisticPct, 1)}) vs ₹1,00,000
-          </p>
-          <p className="mt-2 text-[11px] text-ink-secondary">
-            Net of {lagLabel} candle slippage, brokerage, STT, stamp duty, and GST
+            {formatSignedInr(realisticDelta)} ({formatSignedPct(realisticPct, 1)})
           </p>
         </article>
 
         <article
           data-testid="hero-card-forgot"
-          className="rounded-xl border border-severity-critical-border bg-severity-critical-bg p-4"
+          className={`rounded-xl border p-4 ${
+            forgotPositive
+              ? "border-severity-verified-border bg-severity-verified-bg"
+              : "border-severity-critical-border bg-severity-critical-bg"
+          }`}
         >
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-severity-critical-ink">
-              Line 3: &quot;Took Tip &amp; Forgot&quot; [15:15 IST / Expiry]
-            </p>
-            <span className="rounded border border-severity-critical-border bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-severity-critical-ink tabular-nums">
-              Max DD -{formatUnsignedPct(maxDrawdownForgotPct, 1)}
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-sm font-bold text-ink-primary">Took Tip &amp; Forgot</p>
+              <p className="text-[11px] font-medium text-ink-secondary">
+                Held till 3:15 PM / expiry
+              </p>
+            </div>
+            {maxDrawdownForgotPct >= 0.05 && (
+              <span className="rounded-full border border-hairline bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary tabular-nums">
+                Max DD -{formatUnsignedPct(maxDrawdownForgotPct, 1)}
+              </span>
+            )}
           </div>
-          <p className="mt-2 text-2xl font-bold text-chart-forgot tabular-nums sm:text-3xl">
+          <p
+            className={`mt-2 text-2xl font-extrabold tabular-nums sm:text-3xl ${
+              forgotPositive ? "text-severity-verified-ink" : "text-severity-critical-ink"
+            }`}
+          >
             {formatInr(simulator.took_and_forgot_1515_ending_inr)}
           </p>
-          <p className="mt-1 font-mono text-xs font-semibold text-chart-forgot tabular-nums">
-            {formatSignedInr(forgotDelta)} ({formatSignedPct(forgotPct, 1)}) vs ₹1,00,000
-          </p>
-          <p className="mt-2 text-[11px] text-ink-secondary">
-            Enters at t+60s and holds passively to 15:15 IST square-off or expiry
+          <p
+            className={`mt-1 font-mono text-xs font-bold tabular-nums ${
+              forgotPositive ? "text-severity-verified-ink" : "text-severity-critical-ink"
+            }`}
+          >
+            {formatSignedInr(forgotDelta)} ({formatSignedPct(forgotPct, 1)})
           </p>
         </article>
       </div>
 
       <div
         data-testid="rupee-drag-waterfall"
-        className="space-y-3 rounded-xl border border-hairline bg-subtle p-4"
+        className="space-y-3 rounded-xl border border-hairline bg-subtle p-3.5"
       >
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-ink-primary">
-            Rupee Drag Waterfall (Claimed to Realistic to Passive Hold)
-          </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xs font-bold text-ink-primary">Where the gap went</h3>
           <span
             data-testid="reconciliation-proof-badge"
-            className="inline-flex items-center gap-1.5 rounded border border-severity-verified-border bg-severity-verified-bg px-2.5 py-1 font-mono text-[11px] font-semibold text-severity-verified-ink tabular-nums"
+            className="inline-flex items-center gap-1 rounded-full border border-severity-verified-border bg-severity-verified-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-verified-ink tabular-nums"
           >
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
             <span>
               {isReconciled
-                ? "Reconciled to ₹0.00 residual"
-                : `Residual ${formatSignedInr(simulator.reconciliation_residual_inr, { decimals: 2 })}`}
+                ? "Exact match (₹0 gap)"
+                : `Gap ${formatSignedInr(simulator.reconciliation_residual_inr, { decimals: 2 })}`}
             </span>
           </span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {waterfallItems.map((item) => {
             const widthPct = Math.max(
               4,
@@ -368,14 +377,18 @@ export function RupeeSimulatorHero({
             );
             const deductionValue = -item.amountInr;
             return (
-              <div key={item.id} data-testid={item.id} className="space-y-1">
+              <div
+                key={item.id}
+                data-testid={item.id}
+                className="space-y-1.5 rounded-lg border border-hairline bg-surface p-2.5"
+              >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-ink-secondary">{item.label}</span>
-                  <span className="font-mono font-semibold text-ink-primary tabular-nums">
+                  <span className="font-mono font-bold text-ink-primary tabular-nums">
                     {formatSignedInr(deductionValue)}
                   </span>
                 </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-surface">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-subtle">
                   <div
                     className={`h-full rounded-full ${item.barColor}`}
                     style={{ width: `${widthPct.toFixed(1)}%` }}

@@ -111,14 +111,20 @@ export function AppShellProvider({
   const setEvalClockIst = useCallback(
     (nextClockIst: string): void => {
       setEvalClockState(nextClockIst);
-      const fallbackSearch =
+      const browserSearch =
         typeof window !== "undefined" ? window.location.search : "";
-      const activeSearch = latestSearchRef.current || fallbackSearch;
+      const activeSearch = browserSearch || latestSearchRef.current;
       const params = new URLSearchParams(activeSearch);
       params.set("eval_clock_ist", nextClockIst);
       latestSearchRef.current = params.toString();
-      const safePath = pathname || "/";
-      router.replace(`${safePath}?${params.toString()}`, { scroll: false });
+      const safePath =
+        pathname === "/bot-check" ? "/tip-check" : pathname || "/";
+      const nextUrl = `${safePath}?${params.toString()}`;
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", nextUrl);
+      } else {
+        router.replace(nextUrl, { scroll: false });
+      }
     },
     [pathname, router],
   );

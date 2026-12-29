@@ -36,20 +36,61 @@ async def _run_endpoint_suite(tmp_sqlite: Path) -> None:
             assert health.seeded_channels == 4
             assert health.schema_version == 1
 
-            # 2. GET /api/v1/channels ordered is_user_linked DESC, channel_id ASC
+            # 2. GET /api/v1/channels ordered is_user_linked DESC, populated DESC, channel_id DESC
             ch_res = await client.get("/api/v1/channels")
             assert ch_res.status_code == 200
             ch_list = c.ChannelsListApiResponse.model_validate(ch_res.json())
             assert [item.channel_id for item in ch_list.channels] == [
-                "tg_1600000001",
-                "tg_1770043210",
-                "tg_1845120987",
                 "tg_1987654321",
+                "tg_1845120987",
+                "tg_1770043210",
+                "tg_1600000001",
             ]
             by_id = {item.channel_id: item for item in ch_list.channels}
             assert by_id["tg_1770043210"].embargoed_open_trades_count == 1
             assert by_id["tg_1600000001"].settled_signals_count == 0
             assert by_id["tg_1600000001"].summary_90d_claimed_inr is None
+
+            # Verify linking empty tg_1600000001 moves it to index 0, and unlinking restores order
+            qr_start = c.QrSessionStartResponse.model_validate(
+                (
+                    await client.post(
+                        "/api/v1/telegram/qr-session",
+                        json={"dpdp_consent_accepted": True},
+                    )
+                ).json()
+            )
+            await client.get(
+                f"/api/v1/telegram/qr-session/{qr_start.qr_session_id}",
+                params={"simulate_step": "scan"},
+            )
+            bind_empty = await client.post(
+                f"/api/v1/telegram/qr-session/{qr_start.qr_session_id}/bind",
+                json={"channel_id": "tg_1600000001"},
+            )
+            assert bind_empty.status_code == 200
+            ch_linked = c.ChannelsListApiResponse.model_validate(
+                (await client.get("/api/v1/channels")).json()
+            )
+            assert [item.channel_id for item in ch_linked.channels] == [
+                "tg_1600000001",
+                "tg_1987654321",
+                "tg_1845120987",
+                "tg_1770043210",
+            ]
+            assert ch_linked.channels[0].is_user_linked is True
+            await client.post(
+                "/api/v1/telegram/unlink", json={"channel_id": "tg_1600000001"}
+            )
+            ch_restored = c.ChannelsListApiResponse.model_validate(
+                (await client.get("/api/v1/channels")).json()
+            )
+            assert [item.channel_id for item in ch_restored.channels] == [
+                "tg_1987654321",
+                "tg_1845120987",
+                "tg_1770043210",
+                "tg_1600000001",
+            ]
 
             # 3. GET /api/v1/channels/{channel_id}/audit across all 4 seed channels
             # Channel 1: tg_1987654321 relational invariants

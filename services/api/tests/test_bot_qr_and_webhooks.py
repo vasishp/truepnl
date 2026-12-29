@@ -45,12 +45,23 @@ async def _run_bot_qr_webhook_suite(tmp_sqlite: Path) -> None:
                     assert verdict.verdict == "INTRADAY_EMBARGO_MASKED"
                     assert "24600" not in res.text
                     assert "132" not in res.text
+                    assert "108" not in res.text
+                    assert "165" not in res.text
+                    assert "15:45 IST" in verdict.objective_summary_copy
+                elif preset.preset_id == "preset_settled_nifty_fake_scalp":
+                    assert verdict.verdict == "SETTLED_3LINE_VERDICT"
+                    assert verdict.objective_summary_copy == (
+                        "Tipster claimed +\u20b91,040 at \u20b9140, but real NSE candles 60s later "
+                        "filled at \u20b9142.50 and closed at -\u20b93,717 after \u20b977 in taxes "
+                        "(or -\u20b99,818 if held till 3:15 PM)."
+                    )
                 elif preset.preset_id in (
-                    "preset_settled_nifty_fake_scalp",
                     "preset_hdfcbank_delivery_trap",
                     "preset_corpus_indusindbk_ra_delivery",
                 ):
                     assert verdict.verdict == "SETTLED_3LINE_VERDICT"
+                    assert "Tipster claimed " in verdict.objective_summary_copy
+                    assert "\u20b9" in verdict.objective_summary_copy
                 elif preset.preset_id in (
                     "preset_corpus_nifty_paid_sl",
                     "preset_corpus_sensex_piad_sl",
@@ -228,7 +239,12 @@ async def _run_bot_qr_webhook_suite(tmp_sqlite: Path) -> None:
             ch_after = c.ChannelsListApiResponse.model_validate(
                 (await client.get("/api/v1/channels")).json()
             )
-            assert ch_after.channels[0].channel_id == "tg_1845120987"
+            assert [item.channel_id for item in ch_after.channels] == [
+                "tg_1845120987",
+                "tg_1987654321",
+                "tg_1770043210",
+                "tg_1600000001",
+            ]
             assert ch_after.channels[0].is_user_linked is True
 
             unlink_res = await client.post(
@@ -242,7 +258,12 @@ async def _run_bot_qr_webhook_suite(tmp_sqlite: Path) -> None:
             ch_unlinked = c.ChannelsListApiResponse.model_validate(
                 (await client.get("/api/v1/channels")).json()
             )
-            assert ch_unlinked.channels[0].channel_id == "tg_1600000001"
+            assert [item.channel_id for item in ch_unlinked.channels] == [
+                "tg_1987654321",
+                "tg_1845120987",
+                "tg_1770043210",
+                "tg_1600000001",
+            ]
 
 
 def test_bot_qr_and_webhook_flows(tmp_path: Path) -> None:

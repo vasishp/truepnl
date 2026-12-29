@@ -20,10 +20,12 @@ WEB_PID=""
 cleanup() {
   local exit_code=$?
   if [[ -n "${WEB_PID}" ]] && kill -0 "${WEB_PID}" 2>/dev/null; then
+    pkill -P "${WEB_PID}" 2>/dev/null || true
     kill "${WEB_PID}" 2>/dev/null || true
     wait "${WEB_PID}" 2>/dev/null || true
   fi
   if [[ -n "${API_PID}" ]] && kill -0 "${API_PID}" 2>/dev/null; then
+    pkill -P "${API_PID}" 2>/dev/null || true
     kill "${API_PID}" 2>/dev/null || true
     wait "${API_PID}" 2>/dev/null || true
   fi
@@ -35,15 +37,16 @@ trap cleanup EXIT INT TERM
 ensure_port_available() {
   local port="$1"
   local existing_pids
-  existing_pids="$(lsof -ti tcp:"${port}" 2>/dev/null || true)"
+  existing_pids="$(lsof -nP -tiTCP:"${port}" -sTCP:LISTEN 2>/dev/null || true)"
   if [[ -z "${existing_pids}" ]]; then
     return 0
   fi
   for pid in ${existing_pids}; do
     local cmdline
-    cmdline="$(ps -p "${pid}" -o command= 2>/dev/null || true)"
+    cmdline="$(ps -ww -p "${pid}" -o command= 2>/dev/null || true)"
     if [[ "${cmdline}" == *"truepnl_api"* ]] || [[ "${cmdline}" == *"next"* ]]; then
       echo "[Doctor] Cleaning stale local test process on :${port} (PID ${pid})"
+      pkill -P "${pid}" 2>/dev/null || true
       kill "${pid}" 2>/dev/null || true
       sleep 1
     else
@@ -51,7 +54,7 @@ ensure_port_available() {
       return 1
     fi
   done
-  if lsof -ti tcp:"${port}" >/dev/null 2>&1; then
+  if lsof -nP -tiTCP:"${port}" -sTCP:LISTEN >/dev/null 2>&1; then
     echo "[Doctor] ERROR: Port ${port} failed to release cleanly." >&2
     return 1
   fi
@@ -88,7 +91,7 @@ else
   echo "[Doctor] Chromium engine ready (${HAS_BROWSER})"
 fi
 
-if [[ ! -f "apps/web/.next/BUILD_ID" ]]; then
+if [[ ! -f "apps/web/.next/BUILD_ID" ]] || [[ -n "$(find apps/web/src packages/contracts/ts -type f -newer apps/web/.next/BUILD_ID 2>/dev/null)" ]]; then
   echo "[Doctor] Building Next.js production bundle..."
   npm --prefix apps/web run build
 fi

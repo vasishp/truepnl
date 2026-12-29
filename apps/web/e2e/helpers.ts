@@ -6,6 +6,15 @@ import { findBns356Violations } from "@truepnl/contracts";
 
 export const E2E_ARTIFACTS_DIR = path.resolve(__dirname, "artifacts");
 
+export const FORBIDDEN_RAW_BRACKET_PREFIXES = [
+  "[CRITICAL]",
+  "[WARNING]",
+  "[VERIFIED]",
+  "[AUDITED]",
+  "[PARTIAL OR QUARANTINED]",
+  "[SETTLED 3-LINE AUDIT]",
+] as const;
+
 export function ensureArtifactsDir(): string {
   fs.mkdirSync(E2E_ARTIFACTS_DIR, { recursive: true });
   return E2E_ARTIFACTS_DIR;
@@ -27,6 +36,20 @@ export async function saveArtifactScreenshot(
   return targetPath;
 }
 
+export function parseInrTextValue(rawText: string, contextLabel: string): number {
+  const match = /([+-]?)₹([\d,]+(?:\.\d+)?)/.exec(rawText.trim());
+  if (match === null) {
+    throw new Error(`Unable to parse INR value from ${contextLabel}: "${rawText}"`);
+  }
+  const sign = match[1] === "-" ? -1 : 1;
+  const digits = (match[2] ?? "0").replace(/,/g, "");
+  const parsed = Number.parseFloat(digits);
+  if (!Number.isFinite(parsed)) {
+    throw new Error(`Non-finite INR value in ${contextLabel}: "${rawText}"`);
+  }
+  return sign * parsed;
+}
+
 export async function readHeroCardBalanceInr(
   page: Page,
   cardTestId: "hero-card-claimed" | "hero-card-realistic" | "hero-card-forgot",
@@ -35,17 +58,7 @@ export async function readHeroCardBalanceInr(
     .getByTestId(cardTestId)
     .locator("p.text-2xl")
     .innerText();
-  const match = /(-?)₹([\d,]+(?:\.\d+)?)/.exec(text.trim());
-  if (match === null) {
-    throw new Error(`Unable to parse INR balance from ${cardTestId}: "${text}"`);
-  }
-  const sign = match[1] === "-" ? -1 : 1;
-  const digits = (match[2] ?? "0").replace(/,/g, "");
-  const parsed = Number.parseFloat(digits);
-  if (!Number.isFinite(parsed)) {
-    throw new Error(`Non-finite INR balance in ${cardTestId}: "${text}"`);
-  }
-  return sign * parsed;
+  return parseInrTextValue(text, cardTestId);
 }
 
 export async function assertZeroBns356ViolationsInDom(page: Page): Promise<void> {
@@ -54,6 +67,17 @@ export async function assertZeroBns356ViolationsInDom(page: Page): Promise<void>
   expect(
     violations,
     `DOM text matched forbidden BNS Section 356 pattern(s): ${violations.join(", ")}`,
+  ).toEqual([]);
+}
+
+export async function assertZeroRawBracketPrefixesInDom(page: Page): Promise<void> {
+  const visibleBodyText = await page.evaluate(() => document.body.innerText);
+  const leakedPrefixes = FORBIDDEN_RAW_BRACKET_PREFIXES.filter((prefix) =>
+    visibleBodyText.includes(prefix),
+  );
+  expect(
+    leakedPrefixes,
+    `Visible DOM leaked raw bracket prefix(es): ${leakedPrefixes.join(", ")}`,
   ).toEqual([]);
 }
 

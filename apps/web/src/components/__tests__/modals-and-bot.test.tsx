@@ -66,7 +66,7 @@ const SAMPLE_PROOF: TradeTamperAndCostProof = {
     stamp_duty_inr: 0.45,
     ancillary_dp_rms_inr: 0,
     slippage_inr: 37.5,
-    total_cost_inr: 105.96,
+    total_cost_inr: 68.46,
   },
   claimed_pnl_inr: 2625,
   realistic_60s_net_pnl_inr: -1480,
@@ -114,6 +114,12 @@ describe("TamperProofDrawer accessibility, Escape close, focus restore, and all 
     expect(dialog.getAttribute("aria-modal")).toBe("true");
     expect(screen.getByTestId("side-by-side-tamper-diff")).toBeDefined();
     expect(screen.getByTestId("noforwards-mask-notice")).toBeDefined();
+    expect(screen.getByTestId("crypto-hashes-details")).toBeDefined();
+    expect(dialog.textContent).toContain("₹68.46");
+    expect(dialog.textContent).toContain("₹37.50");
+    expect(dialog.textContent).toContain("₹105.96");
+    expect(dialog.textContent).not.toContain("FY25_26_FNO_OPT");
+    expect(dialog.textContent).not.toContain("[v0 ORIGINAL]");
     expect(dialog.parentElement?.className).toContain("bg-slate-900/50");
     expect(dialog.parentElement?.className).not.toContain("bg-ink-primary/40");
     expect(findBns356Violations(container.textContent ?? "")).toEqual([]);
@@ -352,7 +358,13 @@ describe("TelegramQrLinkModal Flow 4 statechart transitions", () => {
         }}
       />,
     );
-    expect(screen.getByTestId("unlink-confirmation-card")).toBeDefined();
+    const unlinkCard = screen.getByTestId("unlink-confirmation-card");
+    expect(unlinkCard.textContent).toContain("Channel Disconnected");
+    expect(unlinkCard.textContent).toContain("Logged out of Telegram device");
+    expect(unlinkCard.textContent).toContain("Session encryption key deleted");
+    expect(unlinkCard.textContent).toContain("Channel link removed");
+    expect(unlinkCard.textContent).toContain("Public trade history kept");
+    expect(unlinkCard.textContent).not.toContain(": true");
     const qrDialog = screen.getByTestId("telegram-qr-link-modal");
     expect(qrDialog.parentElement?.className).toContain("bg-slate-900/50");
     expect(qrDialog.parentElement?.className).not.toContain("bg-ink-primary/40");
@@ -453,6 +465,8 @@ describe("BotQuickCheckPanel Core Forensic Scenarios (4) and Real Indian Corpus 
       /(canvas|surface|subtle|hairline|ink|chart|severity)(-[a-z-]+)?\/[0-9]+/,
     );
     const renderedCopy = container.textContent ?? "";
+    expect(renderedCopy).not.toContain("[SETTLED 3-LINE AUDIT]");
+    expect(renderedCopy).not.toContain("[FAKE_RUNNING_PRICE]");
     expect(findBns356Violations(renderedCopy)).toEqual([]);
     expect(renderedCopy).not.toMatch(/[\u2014\u2013]/);
   });

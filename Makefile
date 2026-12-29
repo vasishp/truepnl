@@ -13,4 +13,4 @@ deck:
 	.venv/bin/python submission/generate_pitch_deck.py
 
 unslop:
-	python3 .agents/skills/unslop/scripts/check_unslop.py README.md SUBMISSION.md IMPLEMENTATION_LEDGER.md plan/ research/
+	python3 .agents/skills/unslop/scripts/check_unslop.py README.md SUBMISSION.md submission/KAGGLE_WRITEUP.md submission/VOICEOVER_SCRIPT_STAR.md IMPLEMENTATION_LEDGER.md plan/ research/

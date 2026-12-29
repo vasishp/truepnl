@@ -15,8 +15,10 @@ import {
   formatInr,
   formatIstDateTime,
   formatIstShortDate,
+  formatPnlInr,
   formatSignedInr,
   formatSignedPct,
+  pnlColorClass,
   shortenSha256,
 } from "../../lib/formatters";
 import {
@@ -24,6 +26,8 @@ import {
   DANGER_BADGE_META,
   STATUTORY_DISCLAIMER_TEXT,
   formatEditDeleteTelemetry,
+  formatExecutionStatusLabel,
+  formatSebiStatusBadge,
 } from "../../lib/bns356-copy";
 import {
   ApiClientError,
@@ -62,8 +66,14 @@ describe("Indian financial formatters", () => {
     expect(formatSignedPct(-28.4, 1)).toBe("-28.4%");
     expect(formatSignedPct(0, 1)).toBe("+0.0%");
     expect(formatIstDateTime("2026-04-06T11:30:00+05:30")).toBe("06 Apr 2026, 11:30 IST");
-    expect(formatIstDateTime("9999-12-31T15:45:00+05:30")).toBe("15:45 IST Post-Market Close");
+    expect(formatIstDateTime("9999-12-31T15:45:00+05:30")).toBe("3:45 PM today");
     expect(formatIstShortDate("2026-03-31")).toBe("31 Mar");
+    expect(pnlColorClass(0)).toBe("text-ink-muted");
+    expect(pnlColorClass(120)).toBe("text-severity-verified-ink");
+    expect(pnlColorClass(-120)).toBe("text-severity-critical-ink");
+    expect(formatPnlInr(0)).toBe("₹0");
+    expect(formatPnlInr(450)).toBe("+₹450");
+    expect(formatPnlInr(-450)).toBe("-₹450");
     expect(
       shortenSha256("8f3c0123456789abcdef0123456789abcdef0123456789abcdef01234567a91b"),
     ).toBe("8f3c...a91b");
@@ -91,6 +101,16 @@ describe("BNS Section 356 and unslop compliance for danger badges", () => {
     expect(findBns356Violations(editCopy)).toEqual([]);
     expect(editCopy).toContain("14");
     expect(editCopy).toContain("42");
+
+    expect(formatSebiStatusBadge("REGISTRY_MATCH").label).toBe("SEBI Verified");
+    expect(formatSebiStatusBadge("SEBI_IMPERSONATION_MISMATCH").label).toBe("Unverified SEBI ID");
+    expect(formatSebiStatusBadge("UNREGISTERED").label).toBe("Unregistered");
+    expect(formatExecutionStatusLabel("CLOSED")).toBe("Traded");
+    expect(formatExecutionStatusLabel("UNEXECUTABLE_MISSING_EXPIRY")).toBe("Skipped: No expiry");
+    expect(DANGER_BADGE_META.FAKE_RUNNING_PRICE.shortLabel).toBe("Off-market entry");
+    expect(DANGER_BADGE_META.STOCK_OPTION_PHYSICAL_DELIVERY_TRAP.shortLabel).toBe(
+      "Expiry margin trap",
+    );
   });
 });
 

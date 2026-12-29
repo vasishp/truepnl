@@ -844,10 +844,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_settled_nifty_fake_scalp",
         group="CORE_BLUEPRINT",
-        label="Settled NIFTY Fake-Price Scalp",
+        label="NIFTY Scalp · Fake Entry Price",
         description=(
-            "Tests fake running price mismatch, t+60s human entry lag, and statutory STT "
-            "plus brokerage drag on a settled NIFTY weekly call."
+            "Claimed ₹140 entry posted when the contract already traded at ₹150, "
+            "before taxes and brokerage."
         ),
         raw_text="BUY NIFTY 31MAR 24500 CE CMP 140 SL 115 TGT 148",
         forward_date_ist="2026-03-31T10:15:00+05:30",
@@ -856,10 +856,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_hdfcbank_delivery_trap",
         group="CORE_BLUEPRINT",
-        label="HDFCBANK Physical-Delivery Trap",
+        label="HDFCBANK Option · Expiry Margin Trap",
         description=(
-            "Tests expiry-week stock option NCL physical delivery margin escalation at E-2 "
-            "and 15:15 IST broker RMS auto-square-off."
+            "Positional stock option near expiry where physical-delivery margin "
+            "triggers a 3:15 PM broker square-off."
         ),
         raw_text="BUY HDFCBANK 31MAR 1700 CE CMP 22 SL 12 TGT 40 POSITIONAL",
         forward_date_ist="2026-03-27T11:10:00+05:30",
@@ -868,10 +868,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_intraday_embargo_active",
         group="CORE_BLUEPRINT",
-        label="Active 11:20 IST Intraday Call (Embargoed)",
+        label="Live 11:20 AM Call · Hidden Till 3:45 PM",
         description=(
-            "Tests SEBI 15:45 IST post-market embargo masking on an active 2026-04-06 "
-            "intraday option call with zero live LTP leakage."
+            "Same-day intraday option call kept masked until 3:45 PM IST after "
+            "market close per SEBI rules."
         ),
         raw_text="BUY NIFTY 07APR 24600 CE CMP 132 SL 108 TGT 165",
         forward_date_ist="2026-04-06T11:20:00+05:30",
@@ -880,10 +880,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_apk_upi_scam_bait",
         group="CORE_BLUEPRINT",
-        label="APK Sideload & Non-@valid UPI Pitch",
+        label="Fake .apk App & Personal UPI Scam",
         description=(
-            "Tests Stage 0 detection of sideloaded .apk binaries, QIB block allotment hooks, "
-            "and personal @okaxis UPI collection."
+            "Pitches a sideloaded .apk trading app, 200% QIB IPO quota, and a "
+            "personal @okaxis UPI transfer."
         ),
         raw_text=(
             "Download institutional DMA terminal Kotak_Inst_DMA_v4.apk for 200% QIB block "
@@ -895,10 +895,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_nifty_paid_sl",
         group="REAL_CORPUS",
-        label="Corpus: NIFTY Paywalled Target & SL",
+        label="NIFTY Call · 'SL: paid' VIP Upsell",
         description=(
-            "Curated Indian Telegram tip hiding target and stop-loss behind a paid VIP "
-            "upsell while omitting contract expiry."
+            "Telegram option tip that hides both target and stop-loss behind a "
+            "paid VIP room and omits expiry."
         ),
         raw_text="NIFTY 25300 ce Buy above 115 TARGET: paid SL: paid",
         forward_date_ist="2026-04-01T09:45:00+05:30",
@@ -907,10 +907,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_sensex_piad_sl",
         group="REAL_CORPUS",
-        label="Corpus: SENSEX 'SL - PIAD' Missing Expiry",
+        label="SENSEX Call · 'SL - PIAD' & No Expiry",
         description=(
-            "Curated Indian Telegram SENSEX option call with misspelled paywalled stop-loss "
-            "('SL - PIAD') and missing contract expiry."
+            "SENSEX option tip with a paywalled stop-loss ('SL - PIAD') and no "
+            "contract expiry date."
         ),
         raw_text="SENSEX 82800 CE ABOVE - 400 TRG - 420/450/470+++ SL - PIAD WAIT FOR LEVEL",
         forward_date_ist="2026-04-02T10:05:00+05:30",
@@ -919,10 +919,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_whatsapp_account_handling",
         group="REAL_CORPUS",
-        label="Corpus: Prohibited WhatsApp Account Handling",
+        label="WhatsApp Account-Handling Pitch",
         description=(
-            "Curated solicitation for off-platform WhatsApp account handling, which is "
-            "prohibited under SEBI Research Analyst regulations."
+            "Redirects traders to WhatsApp for profit-sharing account handling "
+            "barred under SEBI rules."
         ),
         raw_text="FOR BEST ACCOUNT HANDLING SERVICE DM - https://wa.me/919000000000",
         forward_date_ist="2026-04-02T11:00:00+05:30",
@@ -931,10 +931,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_heromotors_bulk_pump",
         group="REAL_CORPUS",
-        label="Corpus: HEROMOTORS Coordinated Bulk-Sell Alert",
+        label="HEROMOTORS Bulk-Sell Pump Alert",
         description=(
-            "Curated numbered-group notification directing synchronized cash-equity exit "
-            "execution between 9:30 and 10:00 IST."
+            "Coordinated group alert instructing followers to dump a stock "
+            "together between 9:30 and 10:00 AM."
         ),
         raw_text=(
             "【Bulk trading close position notification】 Stock Name: HEROMOTORS "
@@ -946,10 +946,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_jackpot_demo_boast",
         group="REAL_CORPUS",
-        label="Corpus: Retrospective #DEMO Jackpot Claim",
+        label="#DEMO TRADE Hindsight Jackpot Claim",
         description=(
-            "Curated post-facto target-hit boast tagged #DEMO TRADE without an archived "
-            "pre-move entry timestamp."
+            "Posts a '180 to 310 all target done' boast tagged #DEMO TRADE with "
+            "no prior entry message."
         ),
         raw_text="180 TO 310 ALL TARGET DONE JACKPOT TRADE #DEMO TRADE",
         forward_date_ist="2026-04-01T14:20:00+05:30",
@@ -958,10 +958,10 @@ BOT_CHECK_PRESETS: tuple[BotCheckPreset, ...] = (
     BotCheckPreset(
         preset_id="preset_corpus_indusindbk_ra_delivery",
         group="REAL_CORPUS",
-        label="Corpus: Registered RA INDUSINDBK Delivery Call",
+        label="Motilal Oswal · INDUSINDBK Delivery Call",
         description=(
-            "Curated structured cash-equity delivery call from a SEBI-registered broker "
-            "research desk with explicit CMP, SL, and target."
+            "Clean cash-equity delivery call from a SEBI-registered research desk "
+            "with clear entry, stop-loss, and target."
         ),
         raw_text="Conviction Delivery Idea BUY INDUSINDBK CMP 1015.25 SL 974 TGT 1098.65",
         forward_date_ist="2026-03-24T10:00:00+05:30",

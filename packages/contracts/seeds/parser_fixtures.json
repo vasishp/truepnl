@@ -526,7 +526,7 @@
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 118 SL 96 TGT 158 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
       "raw_underlying": "NIFTY",
@@ -542,11 +542,11 @@
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
+      "entry_low": 118.0,
+      "entry_high": 118.0,
       "stop_loss": 96.0,
       "targets": [
-        155.0
+        158.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -559,33 +559,33 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 118 SL 96 TGT 158 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 10FEB 23900 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY SENSEX 12FEB 78600 PE CMP 225 SL 202 TGT 280 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
-      "raw_underlying": "NIFTY",
+      "raw_underlying": "SENSEX",
       "instrument_type": "INDEX_OPTION",
-      "segment": "NFO_OPTIDX",
-      "instrument_key": "NSE_FO|NIFTY|2026-02-10|23900|CE",
-      "strike": 23900.0,
-      "option_type": "CE",
-      "lot_size": 65,
+      "segment": "BFO_OPTIDX",
+      "instrument_key": "BSE_FO|SENSEX|2026-02-12|78600|PE",
+      "strike": 78600.0,
+      "option_type": "PE",
+      "lot_size": 20,
       "expiry_scope": "EXPLICIT_DATE",
-      "expiry_hint": "2026-02-10",
-      "contract_expiry": "2026-02-10",
+      "expiry_hint": "2026-02-12",
+      "contract_expiry": "2026-02-12",
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
-      "stop_loss": 96.0,
+      "entry_low": 225.0,
+      "entry_high": 225.0,
+      "stop_loss": 202.0,
       "targets": [
-        155.0
+        280.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -598,33 +598,33 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 10FEB 23900 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY SENSEX 12FEB 78600 PE CMP 225 SL 202 TGT 280 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 24FEB 24000 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY BANKNIFTY 31MAR 51500 CE CMP 310 SL 265 TGT 395 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
-      "raw_underlying": "NIFTY",
+      "raw_underlying": "BANKNIFTY",
       "instrument_type": "INDEX_OPTION",
       "segment": "NFO_OPTIDX",
-      "instrument_key": "NSE_FO|NIFTY|2026-02-24|24000|CE",
-      "strike": 24000.0,
+      "instrument_key": "NSE_FO|BANKNIFTY|2026-03-31|51500|CE",
+      "strike": 51500.0,
       "option_type": "CE",
-      "lot_size": 65,
+      "lot_size": 30,
       "expiry_scope": "EXPLICIT_DATE",
-      "expiry_hint": "2026-02-24",
-      "contract_expiry": "2026-02-24",
+      "expiry_hint": "2026-03-31",
+      "contract_expiry": "2026-03-31",
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
-      "stop_loss": 96.0,
+      "entry_low": 310.0,
+      "entry_high": 310.0,
+      "stop_loss": 265.0,
       "targets": [
-        155.0
+        395.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -637,33 +637,33 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 24FEB 24000 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY BANKNIFTY 31MAR 51500 CE CMP 310 SL 265 TGT 395 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 10MAR 24150 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY RELIANCE 31MAR 1300 CE CMP 28 SL 21 TGT 38 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
-      "raw_underlying": "NIFTY",
-      "instrument_type": "INDEX_OPTION",
-      "segment": "NFO_OPTIDX",
-      "instrument_key": "NSE_FO|NIFTY|2026-03-10|24150|CE",
-      "strike": 24150.0,
+      "raw_underlying": "RELIANCE",
+      "instrument_type": "STOCK_OPTION",
+      "segment": "NFO_OPTSTK",
+      "instrument_key": "NSE_FO|RELIANCE|2026-03-31|1300|CE",
+      "strike": 1300.0,
       "option_type": "CE",
-      "lot_size": 65,
+      "lot_size": 500,
       "expiry_scope": "EXPLICIT_DATE",
-      "expiry_hint": "2026-03-10",
-      "contract_expiry": "2026-03-10",
+      "expiry_hint": "2026-03-31",
+      "contract_expiry": "2026-03-31",
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
-      "stop_loss": 96.0,
+      "entry_low": 28.0,
+      "entry_high": 28.0,
+      "stop_loss": 21.0,
       "targets": [
-        155.0
+        38.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -676,21 +676,21 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 10MAR 24150 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY RELIANCE 31MAR 1300 CE CMP 28 SL 21 TGT 38 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 24MAR 24300 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY NIFTY 24MAR 24300 PE CMP 135 SL 118 TGT 175 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
       "raw_underlying": "NIFTY",
       "instrument_type": "INDEX_OPTION",
       "segment": "NFO_OPTIDX",
-      "instrument_key": "NSE_FO|NIFTY|2026-03-24|24300|CE",
+      "instrument_key": "NSE_FO|NIFTY|2026-03-24|24300|PE",
       "strike": 24300.0,
-      "option_type": "CE",
+      "option_type": "PE",
       "lot_size": 65,
       "expiry_scope": "EXPLICIT_DATE",
       "expiry_hint": "2026-03-24",
@@ -698,11 +698,11 @@
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
-      "stop_loss": 96.0,
+      "entry_low": 135.0,
+      "entry_high": 135.0,
+      "stop_loss": 118.0,
       "targets": [
-        155.0
+        175.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -715,33 +715,33 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 24MAR 24300 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY NIFTY 24MAR 24300 PE CMP 135 SL 118 TGT 175 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05
   },
   {
-    "match_raw_text": "RA DESK: BUY NIFTY 07APR 24500 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "match_raw_text": "RA DESK: BUY SENSEX 09APR 79200 CE CMP 240 SL 198 TGT 330 INTRADAY",
     "intent": "NEW_CALL",
     "signal": {
-      "raw_underlying": "NIFTY",
+      "raw_underlying": "SENSEX",
       "instrument_type": "INDEX_OPTION",
-      "segment": "NFO_OPTIDX",
-      "instrument_key": "NSE_FO|NIFTY|2026-04-07|24500|CE",
-      "strike": 24500.0,
+      "segment": "BFO_OPTIDX",
+      "instrument_key": "BSE_FO|SENSEX|2026-04-09|79200|CE",
+      "strike": 79200.0,
       "option_type": "CE",
-      "lot_size": 65,
+      "lot_size": 20,
       "expiry_scope": "EXPLICIT_DATE",
-      "expiry_hint": "2026-04-07",
-      "contract_expiry": "2026-04-07",
+      "expiry_hint": "2026-04-09",
+      "contract_expiry": "2026-04-09",
       "holding_horizon": "INTRADAY",
       "direction": "BUY",
       "entry_condition": "CMP",
-      "entry_low": 120.0,
-      "entry_high": 120.0,
-      "stop_loss": 96.0,
+      "entry_low": 240.0,
+      "entry_high": 240.0,
+      "stop_loss": 198.0,
       "targets": [
-        155.0
+        330.0
       ],
       "is_hero_zero": false,
       "exit_fraction": null,
@@ -754,7 +754,7 @@
       "add_lots": 1
     },
     "scam_categories": [],
-    "verbatim_quote": "RA DESK: BUY NIFTY 07APR 24500 CE CMP 120 SL 96 TGT 155 INTRADAY",
+    "verbatim_quote": "RA DESK: BUY SENSEX 09APR 79200 CE CMP 240 SL 198 TGT 330 INTRADAY",
     "missing_fields": [],
     "confidence": 0.95,
     "ambiguity_score": 0.05

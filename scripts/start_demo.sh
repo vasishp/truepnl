@@ -61,7 +61,7 @@ trap cleanup EXIT INT TERM
 ensure_port_free() {
   local port="$1"
   local pids
-  pids="$(lsof -ti tcp:"${port}" 2>/dev/null || true)"
+  pids="$(lsof -tiTCP:"${port}" -sTCP:LISTEN 2>/dev/null || true)"
   if [[ -z "${pids}" ]]; then
     return 0
   fi
@@ -77,7 +77,7 @@ ensure_port_free() {
       return 1
     fi
   done
-  if lsof -ti tcp:"${port}" >/dev/null 2>&1; then
+  if lsof -tiTCP:"${port}" -sTCP:LISTEN >/dev/null 2>&1; then
     echo "[Preflight] ERROR: Port ${port} did not release cleanly." >&2
     return 1
   fi
@@ -161,7 +161,7 @@ cat <<EOF
 | Nifty Jackpot King VIP (3-Line Audit)   | http://localhost:${WEB_PORT}/channels/tg_1987654321      |
 | Alpha Quant Index Desk (SEBI RA Bench)  | http://localhost:${WEB_PORT}/channels/tg_1845120987      |
 | Institutional QIB Pool (15:45 Embargo)  | http://localhost:${WEB_PORT}/channels/tg_1770043210      |
-| @TruePnLBot 5s Forward-a-Tip Verifier   | http://localhost:${WEB_PORT}/bot-check                   |
+| @TruePnLBot 5s Forward-a-Tip Verifier   | http://localhost:${WEB_PORT}/tip-check                   |
 | FastAPI BFF Health & Seed Telemetry     | http://localhost:${API_PORT}/api/v1/health               |
 +-----------------------------------------+---------------------------------------------------+
 EOF

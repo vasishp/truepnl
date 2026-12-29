@@ -4,9 +4,9 @@ import "./globals.css";
 import { AppShell } from "./_shell/AppShell";
 
 export const metadata: Metadata = {
-  title: "TrueP&L | Indian Telegram Paper-Trade Forensic Audit",
+  title: "TrueP&L | Telegram Option Tips, Paper-Traded",
   description:
-    "Audited 3-Line paper-trade comparison across Tipster Claimed, Realistic Follower (t+60s), and Took Tip & Forgot (15:15 IST) on Indian Telegram channels.",
+    "See if Telegram option tips actually make money after a 60-second human delay, real NSE and BSE prices, brokerage, and taxes.",
   icons: {
     icon: "/favicon.svg",
   },

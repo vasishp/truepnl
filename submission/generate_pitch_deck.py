@@ -28,13 +28,13 @@ __all__ = ["OUT_PPTX", "build_deck", "verify_pptx_deck"]
 
 def prepare_screenshots() -> dict[str, Path]:
     specs: dict[str, tuple[str, tuple[int, int, int, int] | None]] = {
-        "landing": ("01_landing_channels.png", (70, 0, 1370, 1130)),
-        "jackpot_3line": ("02_jackpot_audit_3line.png", (70, 645, 1370, 1940)),
-        "alpha_ra": ("03_alpha_ra_benchmark.png", (70, 180, 1370, 1500)),
+        "landing": ("01_landing_channels.png", (70, 0, 1370, 1120)),
+        "jackpot_3line": ("02_jackpot_audit_3line.png", (70, 275, 1370, 1438)),
+        "alpha_ra": ("03_alpha_ra_benchmark.png", (70, 95, 1370, 1565)),
         "tamper_drawer": ("04_tamper_proof_drawer.png", None),
-        "embargo_1130": ("05a_qib_embargo_1130.png", (70, 175, 1370, 1260)),
-        "qr_modal": ("06_qr_link_modal.png", (260, 130, 1180, 770)),
-        "bot_check": ("07_bot_check_verdicts.png", (80, 620, 1360, 1650)),
+        "embargo_1130": ("05a_qib_embargo_1130.png", (70, 0, 1370, 1935)),
+        "qr_modal": ("06_qr_link_modal.png", (260, 160, 1180, 740)),
+        "bot_check": ("07_bot_check_verdicts.png", (70, 485, 1370, 1320)),
         "mobile_390": ("08_mobile_390px_audit.png", (0, 0, 390, 910)),
     }
     out: dict[str, Path] = {}

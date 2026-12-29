@@ -131,8 +131,22 @@ def build_channels_list(
             )
         )
 
-    cards.sort(key=lambda card: (not card.is_user_linked, card.channel_id))
+    cards.sort(key=_channel_sort_key)
     return c.ChannelsListApiResponse(channels=cards)
+
+
+def _channel_sort_key(card: c.ChannelSummaryCard) -> tuple[bool, bool, int, str]:
+    """Order user-linked first, then populated before empty, then deterministic channel_id DESC."""
+    is_populated = (
+        card.settled_signals_count > 0 or card.embargoed_open_trades_count > 0
+    )
+    numeric_id = int(card.channel_id.split("_", 1)[1])
+    return (
+        not card.is_user_linked,
+        not is_populated,
+        -numeric_id,
+        card.channel_id,
+    )
 
 
 def build_channel_audit(

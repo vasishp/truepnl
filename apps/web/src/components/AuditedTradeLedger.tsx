@@ -1,18 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import { Eye, Info, Lock } from "lucide-react";
+import { Info, Lock, Receipt } from "lucide-react";
 import type { AuditedTradeRow, DangerBadgeCode, TradeId } from "@truepnl/contracts";
 import {
   formatInr,
   formatIstDateTime,
-  formatSignedInr,
+  formatIstTime12h,
+  formatPnlInr,
+  pnlColorClass,
 } from "../lib/formatters";
 import {
   DANGER_BADGE_EXPLANATIONS,
   DANGER_BADGE_META,
   formatExecutionStatusLabel,
 } from "../lib/bns356-copy";
+
+export { pnlColorClass };
 
 export type LedgerRowFilter =
   | "ALL"
@@ -80,7 +84,7 @@ export function AuditedTradeLedger({
         type="button"
         aria-pressed={isExpanded}
         onClick={() => setSelectedBadge((prev) => (prev === code ? null : code))}
-        className={`min-h-tap min-w-tap inline-flex items-center gap-1 rounded border px-2.5 py-2 text-left font-mono text-[11px] font-semibold ${toneClass}`}
+        className={`min-h-tap min-w-tap inline-flex items-center gap-1 rounded-full border px-3 py-2 text-left text-[11px] font-semibold ${toneClass}`}
       >
         <Info className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{meta.shortLabel}</span>
@@ -97,26 +101,25 @@ export function AuditedTradeLedger({
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <div>
           <h2 id="audited-trade-ledger-heading" className="text-base font-bold text-ink-primary">
-            Audited Signal & Execution Ledger
+            Paper-Traded Signals
           </h2>
           <p className="text-xs text-ink-muted">
-            Click any options danger badge for a plain-English explanation or inspect raw SHA-256
-            proof
+            Tap any warning tag for a quick explanation, or open Proof for the full trade receipt
           </p>
         </div>
 
         <div
           role="group"
-          aria-label="Filter trade ledger rows"
+          aria-label="Filter paper-traded signals"
           className="flex flex-wrap gap-1.5"
         >
           {(
             [
               { id: "ALL", label: `All (${trades.length})` },
-              { id: "SETTLED", label: "Settled Fills" },
+              { id: "SETTLED", label: "Traded" },
               { id: "TAMPERED", label: "Edited / Deleted" },
-              { id: "EMBARGOED", label: "15:45 IST Embargo" },
-              { id: "QUARANTINED", label: "Quarantined" },
+              { id: "EMBARGOED", label: "Hidden (Live)" },
+              { id: "QUARANTINED", label: "Skipped" },
             ] as const
           ).map((pill) => {
             const active = filter === pill.id;
@@ -148,9 +151,7 @@ export function AuditedTradeLedger({
           className="flex items-start justify-between gap-3 rounded-lg border border-hairline bg-subtle p-3.5 text-xs text-ink-primary"
         >
           <div className="space-y-0.5">
-            <p className="font-mono font-bold">
-              [{selectedBadge}] {DANGER_BADGE_META[selectedBadge].shortLabel}
-            </p>
+            <p className="font-bold">{DANGER_BADGE_META[selectedBadge].shortLabel}</p>
             <p className="text-ink-secondary">{DANGER_BADGE_EXPLANATIONS[selectedBadge]}</p>
           </div>
           <button
@@ -158,14 +159,14 @@ export function AuditedTradeLedger({
             onClick={() => setSelectedBadge(null)}
             className="min-h-tap min-w-tap shrink-0 rounded-md border border-hairline bg-surface px-3 py-1.5 font-semibold text-ink-secondary"
           >
-            Dismiss
+            Got it
           </button>
         </div>
       )}
 
       {filtered.length === 0 ? (
         <div className="rounded-lg border border-hairline bg-subtle p-5 text-sm text-ink-secondary">
-          Zero trade rows match the selected ledger filter.
+          No signals match this filter.
         </div>
       ) : (
         <>
@@ -173,30 +174,33 @@ export function AuditedTradeLedger({
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-hairline bg-subtle font-mono uppercase tracking-wider text-ink-muted">
+                <tr className="border-b border-hairline bg-subtle text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   <th scope="col" className="px-3 py-2.5">
-                    Signal Time / Instrument
+                    Signal &amp; Time
                   </th>
                   <th scope="col" className="px-3 py-2.5">
-                    Status & Tamper Flags
+                    Status &amp; Warnings
                   </th>
                   <th scope="col" className="px-3 py-2.5 text-right">
-                    Claimed P&amp;L
+                    Channel Claim
                   </th>
                   <th scope="col" className="px-3 py-2.5 text-right">
-                    Realistic Net
+                    Actual (60s)
                   </th>
                   <th scope="col" className="px-3 py-2.5 text-right">
-                    Forgot 15:15
+                    3:15 PM Hold
                   </th>
                   <th scope="col" className="px-3 py-2.5 text-right">
-                    Proof
+                    Receipt
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-hairline">
                 {filtered.map((row) => {
                   if (row.kind === "EMBARGOED_INTRADAY_TRADE") {
+                    const unlockLabel = formatIstTime12h(row.embargo_until_ist);
+                    const callType =
+                      row.segment === "NSE_EQ" ? "Live stock call" : "Live option call";
                     return (
                       <tr
                         key={row.trade_id}
@@ -207,15 +211,17 @@ export function AuditedTradeLedger({
                           <div className="font-mono text-[11px] text-ink-muted tabular-nums">
                             {formatIstDateTime(row.signal_ts_ist)}
                           </div>
-                          <div className="mt-0.5 flex items-center gap-1.5 font-semibold text-severity-embargo-ink">
+                          <div className="mt-0.5 flex items-center gap-1.5 font-semibold text-severity-embargo-ink tabular-nums">
                             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>[REDACTED STRIKE] ({row.segment})</span>
+                            <span>
+                              {callType} · Hidden till {unlockLabel}
+                            </span>
                           </div>
                         </td>
                         <td className="px-3 py-3" colSpan={4}>
                           <div className="space-y-1.5">
-                            <span className="inline-flex items-center gap-1 rounded border border-severity-embargo-border bg-severity-embargo-bg px-2 py-0.5 font-mono text-[11px] font-bold text-severity-embargo-ink tabular-nums">
-                              [15:45 IST EMBARGO] Unlocks {formatIstDateTime(row.embargo_until_ist)}
+                            <span className="inline-flex items-center gap-1 rounded-full border border-severity-embargo-border bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-severity-embargo-ink tabular-nums">
+                              Details unlock at {unlockLabel} after market close
                             </span>
                             {row.danger_badges.length > 0 && (
                               <div className="flex flex-wrap gap-1">
@@ -227,8 +233,8 @@ export function AuditedTradeLedger({
                           </div>
                         </td>
                         <td className="px-3 py-3 text-right">
-                          <span className="font-mono text-[11px] font-semibold text-severity-embargo-ink">
-                            Locked &lt; 15:45
+                          <span className="text-[11px] font-semibold text-severity-embargo-ink tabular-nums">
+                            After {unlockLabel}
                           </span>
                         </td>
                       </tr>
@@ -248,33 +254,33 @@ export function AuditedTradeLedger({
                         <div className="mt-0.5 font-bold text-ink-primary">
                           {row.instrument_display}
                         </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-ink-muted tabular-nums">
-                          Entry {formatInr(row.claimed_entry_inr, { decimals: 2 })} | Fill{" "}
+                        <div className="mt-0.5 text-[11px] text-ink-muted tabular-nums">
+                          Claimed {formatInr(row.claimed_entry_inr, { decimals: 2 })} · Actual{" "}
                           {row.realistic_fill_inr !== null
                             ? formatInr(row.realistic_fill_inr, { decimals: 2 })
-                            : "None"}{" "}
-                          | Qty {row.quantity}
+                            : "No fill"}{" "}
+                          · Qty {row.quantity}
                         </div>
                       </td>
 
                       <td className="px-3 py-3 align-top">
                         <div className="flex flex-wrap gap-1">
-                          <span className="rounded border border-hairline bg-subtle px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary">
+                          <span className="rounded-full border border-hairline bg-subtle px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
                             {formatExecutionStatusLabel(row.execution_status)}
                           </span>
                           {row.is_edited_after_post && (
-                            <span className="rounded border border-severity-critical-border bg-severity-critical-bg px-2 py-0.5 font-mono text-[11px] font-bold text-severity-critical-ink">
-                              [EDITED POST-ENTRY]
+                            <span className="rounded-full border border-severity-critical-border bg-severity-critical-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-critical-ink">
+                              Edited after entry
                             </span>
                           )}
                           {row.is_deleted_by_admin && (
-                            <span className="rounded border border-severity-critical-border bg-severity-critical-bg px-2 py-0.5 font-mono text-[11px] font-bold text-severity-critical-ink">
-                              [DELETED BY ADMIN]
+                            <span className="rounded-full border border-severity-critical-border bg-severity-critical-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-critical-ink">
+                              Deleted by admin
                             </span>
                           )}
                           {row.is_disputed_parse && (
-                            <span className="rounded border border-severity-warning-border bg-severity-warning-bg px-2 py-0.5 font-mono text-[11px] font-semibold text-severity-warning-ink">
-                              [DISPUTED PARSE]
+                            <span className="rounded-full border border-severity-warning-border bg-severity-warning-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-warning-ink">
+                              Note attached
                             </span>
                           )}
                         </div>
@@ -287,30 +293,30 @@ export function AuditedTradeLedger({
                         )}
                       </td>
 
-                      <td className="px-3 py-3 text-right align-top font-mono font-semibold text-ink-secondary tabular-nums">
-                        {formatSignedInr(row.claimed_pnl_inr)}
+                      <td
+                        className={`px-3 py-3 text-right align-top font-mono font-semibold tabular-nums ${pnlColorClass(row.claimed_pnl_inr)}`}
+                      >
+                        {formatPnlInr(row.claimed_pnl_inr)}
                       </td>
                       <td
-                        className={`px-3 py-3 text-right align-top font-mono font-bold tabular-nums ${
-                          row.realistic_net_pnl_inr >= 0
-                            ? "text-chart-realistic-pos"
-                            : "text-chart-realistic-neg"
-                        }`}
+                        className={`px-3 py-3 text-right align-top font-mono font-bold tabular-nums ${pnlColorClass(row.realistic_net_pnl_inr)}`}
                       >
-                        {formatSignedInr(row.realistic_net_pnl_inr)}
+                        {formatPnlInr(row.realistic_net_pnl_inr)}
                       </td>
-                      <td className="px-3 py-3 text-right align-top font-mono font-semibold text-chart-forgot tabular-nums">
-                        {formatSignedInr(row.forgot_1515_net_pnl_inr)}
+                      <td
+                        className={`px-3 py-3 text-right align-top font-mono font-semibold tabular-nums ${pnlColorClass(row.forgot_1515_net_pnl_inr)}`}
+                      >
+                        {formatPnlInr(row.forgot_1515_net_pnl_inr)}
                       </td>
                       <td className="px-3 py-3 text-right align-top">
                         <button
                           type="button"
                           data-testid={`inspect-proof-${row.trade_id}`}
                           onClick={(e) => onInspectProof(row.trade_id, e.currentTarget)}
-                          className="min-h-tap min-w-tap inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-2 text-xs font-semibold text-ink-primary hover:bg-subtle"
+                          className="min-h-tap min-w-tap inline-flex items-center justify-center gap-1.5 rounded-lg border border-hairline bg-surface px-3 py-2 text-xs font-semibold text-ink-primary hover:bg-subtle"
                         >
-                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Inspect Proof</span>
+                          <Receipt className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>Proof</span>
                         </button>
                       </td>
                     </tr>
@@ -324,6 +330,9 @@ export function AuditedTradeLedger({
           <div className="flex flex-col gap-3 md:hidden">
             {filtered.map((row) => {
               if (row.kind === "EMBARGOED_INTRADAY_TRADE") {
+                const unlockLabel = formatIstTime12h(row.embargo_until_ist);
+                const callType =
+                  row.segment === "NSE_EQ" ? "Live stock call" : "Live option call";
                 return (
                   <article
                     key={row.trade_id}
@@ -332,14 +341,13 @@ export function AuditedTradeLedger({
                   >
                     <div className="flex items-center justify-between gap-2 font-mono text-[11px] tabular-nums">
                       <span>{formatIstDateTime(row.signal_ts_ist)}</span>
-                      <span className="font-bold">[15:45 IST EMBARGO]</span>
+                      <span className="font-semibold">Hidden (Live)</span>
                     </div>
-                    <p className="flex items-center gap-1.5 text-sm font-bold">
+                    <p className="flex items-center gap-1.5 text-sm font-bold tabular-nums">
                       <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>Active {row.segment} Strike Redacted</span>
-                    </p>
-                    <p className="text-xs tabular-nums">
-                      Unlocks at {formatIstDateTime(row.embargo_until_ist)}.
+                      <span>
+                        {callType} · Hidden till {unlockLabel}
+                      </span>
                     </p>
                   </article>
                 );
@@ -360,20 +368,20 @@ export function AuditedTradeLedger({
                         {row.instrument_display}
                       </h3>
                     </div>
-                    <span className="rounded border border-hairline bg-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-ink-secondary">
+                    <span className="rounded-full border border-hairline bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-ink-secondary">
                       {formatExecutionStatusLabel(row.execution_status)}
                     </span>
                   </div>
 
                   <div className="flex flex-wrap gap-1">
                     {row.is_edited_after_post && (
-                      <span className="rounded border border-severity-critical-border bg-severity-critical-bg px-2 py-0.5 font-mono text-[11px] font-bold text-severity-critical-ink">
-                        [EDITED POST-ENTRY]
+                      <span className="rounded-full border border-severity-critical-border bg-severity-critical-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-critical-ink">
+                        Edited after entry
                       </span>
                     )}
                     {row.is_deleted_by_admin && (
-                      <span className="rounded border border-severity-critical-border bg-severity-critical-bg px-2 py-0.5 font-mono text-[11px] font-bold text-severity-critical-ink">
-                        [DELETED BY ADMIN]
+                      <span className="rounded-full border border-severity-critical-border bg-severity-critical-bg px-2.5 py-0.5 text-[11px] font-semibold text-severity-critical-ink">
+                        Deleted by admin
                       </span>
                     )}
                     {row.danger_badges.map((code) =>
@@ -381,29 +389,29 @@ export function AuditedTradeLedger({
                     )}
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 rounded border border-hairline bg-surface p-2.5 text-xs">
+                  <div className="grid grid-cols-3 gap-2 rounded-lg border border-hairline bg-surface p-2.5 text-xs">
                     <div>
                       <span className="block text-[10px] text-ink-muted">Claimed</span>
-                      <strong className="font-mono text-ink-secondary tabular-nums">
-                        {formatSignedInr(row.claimed_pnl_inr)}
-                      </strong>
-                    </div>
-                    <div>
-                      <span className="block text-[10px] text-ink-muted">Realistic</span>
                       <strong
-                        className={`font-mono tabular-nums ${
-                          row.realistic_net_pnl_inr >= 0
-                            ? "text-chart-realistic-pos"
-                            : "text-chart-realistic-neg"
-                        }`}
+                        className={`font-mono tabular-nums ${pnlColorClass(row.claimed_pnl_inr)}`}
                       >
-                        {formatSignedInr(row.realistic_net_pnl_inr)}
+                        {formatPnlInr(row.claimed_pnl_inr)}
                       </strong>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-ink-muted">Forgot</span>
-                      <strong className="font-mono text-chart-forgot tabular-nums">
-                        {formatSignedInr(row.forgot_1515_net_pnl_inr)}
+                      <span className="block text-[10px] text-ink-muted">Actual</span>
+                      <strong
+                        className={`font-mono tabular-nums ${pnlColorClass(row.realistic_net_pnl_inr)}`}
+                      >
+                        {formatPnlInr(row.realistic_net_pnl_inr)}
+                      </strong>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-ink-muted">3:15 PM</span>
+                      <strong
+                        className={`font-mono tabular-nums ${pnlColorClass(row.forgot_1515_net_pnl_inr)}`}
+                      >
+                        {formatPnlInr(row.forgot_1515_net_pnl_inr)}
                       </strong>
                     </div>
                   </div>
@@ -411,10 +419,10 @@ export function AuditedTradeLedger({
                   <button
                     type="button"
                     onClick={(e) => onInspectProof(row.trade_id, e.currentTarget)}
-                    className="min-h-tap flex w-full items-center justify-center gap-2 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-xs font-semibold text-ink-primary"
+                    className="min-h-tap min-w-tap flex w-full items-center justify-center gap-2 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-xs font-semibold text-ink-primary"
                   >
-                    <Eye className="h-4 w-4" aria-hidden="true" />
-                    <span>Inspect Proof</span>
+                    <Receipt className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Proof</span>
                   </button>
                 </article>
               );

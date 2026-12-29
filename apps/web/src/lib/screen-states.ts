@@ -6,6 +6,7 @@ import type {
   TradeTamperAndCostProof,
 } from "@truepnl/contracts";
 import type { UiScreenState } from "../../tokens/ui-states";
+import { formatExecutionStatusLabel } from "./bns356-copy";
 
 export class ApiClientError extends Error {
   public readonly status: number;
@@ -50,22 +51,22 @@ export function deriveChannelsScreenState(input: {
   if (input.error !== undefined && input.error !== null) return toErrorState(input.error);
   const list = input.channels ?? [];
   if (list.length === 0) {
-    return { kind: "empty", message: "Zero audited Telegram channels match the selected filter." };
+    return { kind: "empty", message: "No channels match the selected filter yet." };
   }
   if (list.some((c) => c.embargoed_open_trades_count > 0)) {
     return {
       kind: "stale_or_embargoed",
-      embargoLiftsAtIst: "15:45 IST",
+      embargoLiftsAtIst: "3:45 PM",
       data: list,
     };
   }
   if (list.some((c) => c.has_scam_alert || c.unparsed_media_call_rate_pct > 20)) {
     const reasons: string[] = [];
     if (list.some((c) => c.has_scam_alert)) {
-      reasons.push("Active APK or unverified UPI warning present on channel list.");
+      reasons.push("APK or personal UPI alert found on one or more channels.");
     }
     if (list.some((c) => c.unparsed_media_call_rate_pct > 20)) {
-      reasons.push("Elevated unparsed media call rate (> 20%) detected.");
+      reasons.push("Some channels post over 20% image or voice tips that cannot be paper-traded.");
     }
     return { kind: "disputed_or_partial", reasons, data: list };
   }
@@ -82,7 +83,7 @@ export function deriveAuditScreenState(input: {
   if (!input.audit || input.audit.status === "EMPTY_CHANNEL") {
     return {
       kind: "empty",
-      message: "Zero executable trade signals recorded on this Telegram channel yet.",
+      message: "No trade tips recorded on this Telegram channel yet.",
     };
   }
   const data = input.audit;
@@ -91,7 +92,7 @@ export function deriveAuditScreenState(input: {
     const liftsAt =
       firstEmbargoed?.kind === "EMBARGOED_INTRADAY_TRADE"
         ? firstEmbargoed.embargo_until_ist
-        : "15:45 IST";
+        : "3:45 PM";
     return { kind: "stale_or_embargoed", embargoLiftsAtIst: liftsAt, data };
   }
   const hasDisputedRow = data.trades.some(
@@ -105,14 +106,14 @@ export function deriveAuditScreenState(input: {
     const reasons: string[] = [];
     if (data.unparsed_media.unparsed_media_call_rate_pct > 10) {
       reasons.push(
-        `Unparsed media call rate is ${data.unparsed_media.unparsed_media_call_rate_pct.toFixed(1)}%.`,
+        `${data.unparsed_media.unparsed_media_call_rate_pct.toFixed(0)}% of posts were images or voice notes and were skipped.`,
       );
     }
     if (data.has_stream_gap_warning) {
-      reasons.push("MTProto stream gap boundary recorded and recovered via backfill.");
+      reasons.push("A brief connection gap was recovered from channel history.");
     }
     if (hasDisputedRow) {
-      reasons.push("Non-destructive parse dispute note attached to one or more trades.");
+      reasons.push("A review note is attached to one or more trades.");
     }
     return { kind: "disputed_or_partial", reasons, data };
   }
@@ -129,28 +130,25 @@ export function deriveProofDrawerState(input: {
     if (input.error instanceof ApiClientError && input.error.errorCode === "EMBARGO_ACTIVE") {
       return {
         kind: "stale_or_embargoed",
-        embargoLiftsAtIst: "15:45 IST",
+        embargoLiftsAtIst: "3:45 PM",
         data: null,
       };
     }
     return toErrorState(input.error);
   }
   if (!input.proof) {
-    return { kind: "empty", message: "Select a settled trade row to inspect its event chain." };
+    return { kind: "empty", message: "Pick a traded signal to view its trade receipt." };
   }
   if (input.proof.execution_status !== "CLOSED") {
     return {
       kind: "empty",
-      message: `Signal status is ${input.proof.execution_status} with zero market fills credited.`,
+      message: `This call was marked "${formatExecutionStatusLabel(input.proof.execution_status)}" with no market trade.`,
     };
   }
   if (input.proof.noforwards_active || input.proof.is_disputed_parse) {
     const reasons: string[] = [];
-    if (input.proof.noforwards_active) {
-      reasons.push("Protected channel noforwards flag is active; raw message body is masked.");
-    }
     if (input.proof.is_disputed_parse) {
-      reasons.push("Non-destructive parse dispute note recorded alongside original v0 P&L.");
+      reasons.push("A review note is saved alongside the original paper-trade result.");
     }
     return { kind: "disputed_or_partial", reasons, data: input.proof };
   }
@@ -167,7 +165,7 @@ export function deriveBotCheckState(input: {
   if (!input.result) {
     return {
       kind: "empty",
-      message: "Paste a forwarded Telegram tip or choose a preset forensic test sample.",
+      message: "Paste a Telegram tip or pick a sample below to check it.",
     };
   }
   switch (input.result.verdict) {
@@ -209,22 +207,21 @@ export function deriveQrModalState(input: {
   if (!input.status) {
     return {
       kind: "empty",
-      message:
-        "Review DPDP consent and Socket Zero-DM Firewall disclosure to generate a QR login token.",
+      message: "Accept privacy terms below to generate a one-channel QR code.",
     };
   }
   switch (input.status.state) {
     case "EXPIRED":
       return {
         kind: "stale_or_embargoed",
-        embargoLiftsAtIst: "30s QR Token Expired",
+        embargoLiftsAtIst: "QR expired after 30s",
         data: input.status,
       };
     case "FLOOD_WAIT_ERROR":
       return {
         kind: "error",
         errorCode: "FLOOD_WAIT_ERROR",
-        message: `Telegram rate-limit cooldown active. Retry in ${input.status.retry_after_sec} seconds.`,
+        message: `Telegram cooldown active. Please wait ${input.status.retry_after_sec} seconds.`,
         retryAfterSec: input.status.retry_after_sec,
       };
     case "BOUND":
@@ -232,7 +229,7 @@ export function deriveQrModalState(input: {
         return {
           kind: "disputed_or_partial",
           reasons: [
-            `${input.status.quarantined_backfill_edits_count} pre-link edited messages quarantined as historical unwitnessed backfill.`,
+            `${input.status.quarantined_backfill_edits_count} older edited posts were skipped because they were edited before you connected.`,
           ],
           data: input.status,
         };

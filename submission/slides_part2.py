@@ -105,7 +105,7 @@ def add_slides_6_to_10(prs: Presentation, imgs: dict[str, Path]) -> None:
         fill_rgb=BLUE_50, border_rgb=BLUE_200, title_rgb=BLUE_700,
     )
     add_fitted_picture(s7, imgs["bot_check"], box_left=6.68, box_top=3.68, box_width=6.15, box_height=3.24)
-    add_footer(s7, "@TruePnLBot /api/v1/bot/forward-check benchmarked at p50 = 1.37 ms, p95 = 1.86 ms across 20 sequential requests.")
+    add_footer(s7, "@TruePnLBot /api/v1/bot/forward-check (/tip-check) benchmarked at p50 = 2.89 ms, p95 = 5.24 ms across 20 sequential requests.")
 
     # Slide 8: SEBI 15:45 IST Embargo, BNS 356 & Mobile CWV
     s8 = prs.slides.add_slide(blank)
@@ -120,7 +120,7 @@ def add_slides_6_to_10(prs: Presentation, imgs: dict[str, Path]) -> None:
         title="SEBI 15:45 IST Server-Side Embargo Guard",
         bullets=[
             "Per SEBI Market Data Circular CIR/2024/56, EmbargoGuard strips active intraday strikes, entry/SL/target levels, and raw text when eval_clock_ist < 15:45 IST.",
-            "Renders [REDACTED STRIKE] at 11:30 IST and unlocks full 3-line trade proof automatically at 16:00 IST post-market.",
+            "QIB Pool (tg_1770043210): INR 96,880 / INR 97,672 / INR 96,504 with 1 live call hidden till 3:45 PM, unlocking at 4:00 PM to INR 1,00,260 / INR 1,01,045 / INR 98,191.",
         ],
         fill_rgb=BLUE_50, border_rgb=BLUE_200, title_rgb=BLUE_700,
     )
@@ -129,20 +129,20 @@ def add_slides_6_to_10(prs: Presentation, imgs: dict[str, Path]) -> None:
         title="BNS Section 356 & Mobile Core Web Vitals",
         bullets=[
             "Zero subjective epithets: assert_bns356_compliant enforces strictly factual telemetry across API and DOM.",
-            "Verified on 390x844 mobile viewport: LCP = 148 ms (<2500 ms), CLS = 0 (<0.10), INP = 32 ms (<200 ms).",
-            "Zero horizontal overflow (scrollWidth = 390 px) and 57/57 interactive buttons >= 48x48 px.",
+            "Verified on 390x844 mobile viewport: LCP = 188 ms (<2500 ms), CLS = 0 (<0.10), INP = 24 ms (<200 ms).",
+            "Zero horizontal overflow (scrollWidth = 390 px) and 60/60 interactive buttons >= 48x48 px.",
         ],
         fill_rgb=EMERALD_50, border_rgb=EMERALD_200, title_rgb=EMERALD_700,
     )
     add_fitted_picture(s8, imgs["embargo_1130"], box_left=5.85, box_top=1.38, box_width=4.35, box_height=5.54)
     add_fitted_picture(s8, imgs["mobile_390"], box_left=10.38, box_top=1.38, box_width=2.45, box_height=5.54)
-    add_footer(s8, "Judges can toggle 11:30 IST [Embargo Active] -> 16:00 IST [Embargo Lifted] live in the top Demo Clock bar.")
+    add_footer(s8, "Judges can toggle Live 11:30 AM [Embargo Active] -> Closed 4:00 PM [Embargo Lifted] live in the top Market clock bar.")
 
     # Slide 9: Google Cloud asia-south1 Architecture & Benchmarks
     s9 = prs.slides.add_slide(blank)
     add_header(
         s9, slide_num=9,
-        kicker="Innovation #7: Cloud-Native Mumbai Architecture & Sub-4ms Read Path",
+        kicker="Innovation #7: Cloud-Native Mumbai Architecture & Sub-11ms Read Path",
         title="Google Cloud asia-south1 Stack, O(K) Rollups & Verified Benchmarks",
         subtitle="100% DPDP Mumbai residency across Cloud Run Services, Worker Pool, Jobs, Firestore, KMS, and Vertex AI",
     )
@@ -180,15 +180,15 @@ def add_slides_6_to_10(prs: Presentation, imgs: dict[str, Path]) -> None:
     add_card(
         s9, left=0.50, top=4.25, width=4.00, height=2.67, title="HTTP Latency (50 Audit Requests)",
         bullets=[
-            "Audit BFF: p50 = 2.99 ms, p95 = 3.33 ms, max = 3.80 ms (36x faster than 120 ms p95 budget, 0 errors).",
-            "Bot Forward Check: p50 = 1.37 ms, p95 = 1.86 ms (budget 5,000 ms).",
+            "Audit BFF: p50 = 4.90 ms, p95 = 10.64 ms, max = 14.16 ms (11x faster than 120 ms p95 budget, 0 errors).",
+            "Bot Forward Check: p50 = 2.89 ms, p95 = 5.24 ms (budget 5,000 ms).",
         ],
         fill_rgb=EMERALD_50, border_rgb=EMERALD_200, title_rgb=EMERALD_700,
     )
     add_card(
         s9, left=4.66, top=4.25, width=4.00, height=2.67, title="Document Budget & Formal Proofs",
         bullets=[
-            "Serialized tg_1987654321 rollup: 4,078 bytes (33.2% of 12,288-byte Firestore single-read budget).",
+            "Serialized tg_1987654321 rollup: 4,077 bytes (33.2% of 12,288-byte Firestore single-read budget).",
             "Formal verification suite kills 100% of injected accounting, chain, embargo, and DM-filter mutations.",
         ],
         fill_rgb=BLUE_50, border_rgb=BLUE_200, title_rgb=BLUE_700,
@@ -216,11 +216,11 @@ def add_slides_6_to_10(prs: Presentation, imgs: dict[str, Path]) -> None:
         s10, left=0.50, top=1.38, width=6.75, height=5.54,
         title="3-Minute Judge Walkthrough (make demo -> http://localhost:3000)",
         bullets=[
-            "1. Neutral Directory (0:00 to 0:35): Verify deterministic non-ROI ordering and toggle SEBI Registered RA vs Unregistered / Impersonation Alert filters on /.",
-            "2. Rupee Waterfall & Lag Sensitivity (0:35 to 1:25): Open Nifty Jackpot King VIP (/channels/tg_1987654321). Inspect INR 1,35,065 -> INR 50,067 -> INR 22,056 (INR 0.00 residual), switch 30s / 60s / 3m lag, test Since You Joined, and toggle Exclude No-SL Calls.",
-            "3. Tamper Proof Drawer (1:25 to 1:55): Click Inspect Proof on NIFTY 24700 CE to view [v0 ORIGINAL] vs [MUTATED] deletion diff, SHA-256 chain, RFC 6962 Merkle root, STT breakdown, and live Disputed Parse submission.",
-            "4. SEBI 15:45 IST Embargo Unlock (1:55 to 2:25): Open Institutional QIB Block Pool (/channels/tg_1770043210) at 11:30 IST ([REDACTED STRIKE]) and click 16:00 IST Post-Market to unlock NIFTY 24600 CE.",
-            "5. Zero-DM QR Link & @TruePnLBot Corpus (2:25 to 3:00): Test QR bind + DPDP DEK erasure, then click 'SL - PIAD', WhatsApp Account Handling, and HEROMOTORS Bulk-Sell presets on /bot-check.",
+            "1. Neutral Directory (0:00 to 0:35): Verify deterministic non-ROI ordering and toggle SEBI Verified vs Unregistered / Alerts filters on /.",
+            "2. Rupee Waterfall & Entry Delay (0:35 to 1:25): Open Nifty Jackpot King VIP (/channels/tg_1987654321). Inspect INR 1,35,065 -> INR 53,481 -> INR 25,470 (INR 0.00 residual), switch 30s / 60s / 3m delay, test Since Joined, and toggle With Stop-Loss Only.",
+            "3. Tamper Proof Drawer (1:25 to 1:55): Click Proof on NIFTY 24700 CE to view Before & After deletion proof, SHA-256 chain, RFC 6962 Merkle root, STT breakdown, and live dispute submission.",
+            "4. SEBI 15:45 IST Embargo Unlock (1:55 to 2:25): Open Institutional QIB Block Pool (/channels/tg_1770043210) at Live 11:30 AM (hidden strike) and click Closed 4:00 PM to unlock NIFTY 24600 CE (INR 1,01,045 actual).",
+            "5. Zero-DM QR Link & @TruePnLBot Corpus (2:25 to 3:00): Test QR bind + DPDP DEK erasure, then click 'SL - PIAD', WhatsApp Account Handling, and HEROMOTORS Bulk-Sell presets on /tip-check.",
         ],
     )
     add_card(

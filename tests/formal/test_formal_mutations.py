@@ -93,12 +93,28 @@ def _assert_inv1(app: object) -> None:
                         joined_at_ist=(c.DEFAULT_DEMO_JOINED_AT_IST if win == "since_joined" else None),
                     )
                     verify_rupee_conservation_invariant(slc.rupee_simulator_100k)
-                    if sample_sim is None and cid == "tg_1987654321" and win == "90d" and lag == 60:
+                    if (
+                        sample_sim is None
+                        and cid == "tg_1987654321"
+                        and win == "90d"
+                        and lag == 60
+                        and not excl
+                    ):
                         sample_sim = slc.rupee_simulator_100k
+                    if cid == "tg_1845120987" and win == "90d" and lag == 60 and not excl:
+                        alpha_sim = slc.rupee_simulator_100k
+                        assert alpha_sim.claimed_ending_inr > alpha_sim.realistic_60s_ending_inr
+                        assert alpha_sim.realistic_60s_ending_inr > alpha_sim.took_and_forgot_1515_ending_inr
+                        assert alpha_sim.took_and_forgot_1515_ending_inr > 100_000.0
+                        assert slc.max_drawdown_realistic_pct > 0.0
                     checked += 1
 
     assert checked == 126
     assert sample_sim is not None
+    assert sample_sim.claimed_ending_inr > 125_000.0
+    assert sample_sim.realistic_30s_ending_inr > sample_sim.realistic_60s_ending_inr
+    assert sample_sim.realistic_60s_ending_inr > sample_sim.realistic_180s_ending_inr
+    assert sample_sim.realistic_180s_ending_inr > sample_sim.took_and_forgot_1515_ending_inr
 
     # Mutation 1a: Inject +INR 5.00 drift into realistic_60s & selected_realistic_ending_inr
     drifted_realistic = sample_sim.model_copy(

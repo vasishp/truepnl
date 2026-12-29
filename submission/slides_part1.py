@@ -43,11 +43,11 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         top=1.38,
         width=5.75,
         height=2.85,
-        title="What Your INR 1,00,000 Actually Became (Verified Seed Audit)",
+        title="If You Started With INR 1,00,000 (Verified 90d Seed Audit)",
         bullets=[
-            "1. Nifty Jackpot King VIP (tg_1987654321): Claimed INR 1,35,065 vs Realistic t+60s INR 50,067 vs Took Tip & Forgot (15:15 IST) INR 22,056.",
-            "2. Alpha Quant Index Desk (Verified SEBI RA INH000008421): Claimed INR 1,27,300 vs Realistic t+60s INR 1,24,452 vs Forgot INR 1,07,318.",
-            "3. Zero-residual rupee waterfall reconciles lag, slippage, April 2026 0.15% STT, brokerage, and passive theta decay to INR 0.00 error.",
+            "1. Nifty Jackpot King VIP (tg_1987654321): Claimed INR 1,35,065 vs Actual 60s INR 53,481 vs Held till 3:15 PM INR 25,470.",
+            "2. Alpha Quant Index Desk (Verified SEBI RA INH000008421): Claimed INR 1,18,585 vs Actual 60s INR 1,15,507 vs 3:15 PM INR 1,06,346.",
+            "3. Zero-residual rupee waterfall reconciles lag, slippage, April 2026 0.15% STT, brokerage, and passive hold drag to INR 0.00 error.",
         ],
         fill_rgb=BLUE_50,
         border_rgb=BLUE_200,
@@ -61,7 +61,7 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         height=2.52,
         title="Two Consumer Entry Paths (100% Telegram-Scoped)",
         bullets=[
-            "Path A (@TruePnLBot 5s Quick Check): Forward any suspicious Telegram tip with zero login for a sub-2ms Stage 0 + NSE/BSE candle verdict.",
+            "Path A (@TruePnLBot 5s Quick Check at /tip-check): Forward any suspicious Telegram tip with zero login for a sub-6ms Stage 0 + NSE/BSE candle verdict.",
             "Path B (QR-Scoped MTProto Bridge): Audit private noforwards VIP channels with a Socket-Layer Zero-DM Firewall and 1-click DPDP key erasure.",
             "Built with Google Antigravity, Vertex AI Mumbai, Cloud Run, Firestore Native, KMS, and locked WORM storage.",
         ],
@@ -182,9 +182,9 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         height=2.26,
         title="Exact Waterfall Proof (Nifty Jackpot King VIP)",
         bullets=[
-            "Line 1 Tipster Claimed Balance: INR 1,35,065 (+35.1%)",
-            "Minus Entry Lag & Fake-Price Slippage (-INR 84,437) and Brokerage + STT + GST (-INR 561) = Line 2 Realistic: INR 50,067 (-49.9%)",
-            "Minus Missed Chat Exit & Theta Decay (-INR 28,012) = Line 3 Forgot: INR 22,056 (-77.9%) [INR 0.00 residual].",
+            "Channel Claimed Balance (0s): INR 1,35,065 (+35.1%)",
+            "Minus Late Entry & Off-Market Price (-INR 81,024) and Brokerage + Taxes (-INR 559) = Actual 60s: INR 53,481 (-46.5%; 30s: INR 59,743, 3m: INR 48,192)",
+            "Minus Holding till 3:15 PM (-INR 28,012) = Took Tip & Forgot: INR 25,470 (-74.5%) [INR 0.00 residual].",
         ],
         fill_rgb=EMERALD_50,
         border_rgb=EMERALD_200,
@@ -210,9 +210,9 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         height=2.70,
         title="Alpha Quant Index Desk (Verified RA INH000008421)",
         bullets=[
-            "INR 1,00,000 -> INR 1,27,300 Claimed | INR 1,24,452 Realistic (t+60s) | INR 1,07,318 Passive 15:15 IST.",
-            "0.0% Edit/Delete Rate, 0.0% Fake-Price Inflation, 0.0% No-SL Exposure across 6 risk-defined option calls.",
-            "Every signal specifies contract expiry, stop-loss, and realistic live market entry.",
+            "INR 1,00,000 -> INR 1,18,585 Claimed (+18.6%) | INR 1,15,507 Actual 60s (+15.5%, Max DD -2.3%) | INR 1,06,346 3:15 PM (+6.3%).",
+            "0.0% Edit/Delete Rate, 0.0% Fake-Price Inflation, 0.0% No-SL Exposure across 6 varied NIFTY, SENSEX, BANKNIFTY & RELIANCE trades.",
+            "4 winners + 2 disciplined stop-loss exits; every call specifies contract expiry, stop-loss, and realistic live market entry.",
         ],
         fill_rgb=EMERALD_50,
         border_rgb=EMERALD_200,
@@ -224,18 +224,18 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         top=4.26,
         width=5.65,
         height=2.66,
-        title="5-Badge Forensic Red-Flag Scorecard (Never Filtered Out)",
+        title="5 Channel Risk Checks (Never Filtered Out)",
         bullets=[
-            "1. Edit & Delete Tamper Rate (15.4% on Jackpot VIP: post-entry edits + deleted losers).",
-            "2. Fake Running Price Inflation (53.9% quoted outside live 1m candle range; mean gap INR 7.43).",
-            "3. No-SL & Hero-Zero Exposure (46.1%) + 4. Statutory Tax Burn + 5. INH Mismatch / APK / UPI Shield.",
+            "1. Edit & Delete Tamper Rate (15.4% on Jackpot VIP: 2 edited + 2 deleted losers).",
+            "2. Fake Entry Price Inflation (53.9% quoted outside live 1m candle range; avg INR 7.4 off).",
+            "3. No-SL & Hero-Zero Exposure (46.1%) + 4. Taxes & Brokerage (INR 559) + 5. SEBI & Scam Check.",
         ],
         fill_rgb=CRIMSON_50,
         border_rgb=CRIMSON_200,
         title_rgb=CRIMSON_700,
     )
     add_fitted_picture(s4, imgs["alpha_ra"], box_left=6.35, box_top=1.38, box_width=6.48, box_height=5.54)
-    add_footer(s4, "Toggling 'Exclude No-SL Calls' recomputes simulation curves while keeping the 5-Badge Scorecard permanently visible.")
+    add_footer(s4, "Toggling 'With Stop-Loss Only' recomputes simulation curves while keeping the 5 Channel Risk Checks permanently visible.")
 
     # Slide 5: Cryptographic SHA-256 Chain & RFC 6962 WORM Proofs
     s5 = prs.slides.add_slide(blank)
@@ -268,7 +268,7 @@ def add_slides_1_to_5(prs: Presentation, imgs: dict[str, Path]) -> None:
         title="RFC 6962 WORM Merkle Anchor & Right of Reply",
         bullets=[
             "Nightly 00:05 IST job builds domain-separated RFC 6962 Merkle proofs (0x00 leaf, 0x01 node) in 5-year locked GCS WORM storage.",
-            "Inspect Proof drawer renders side-by-side [v0 ORIGINAL] vs [MUTATED] diffs, statutory tax items, and non-destructive DISPUTED_PARSE notes.",
+            "Proof drawer renders Before & After Post Change diffs, 3-step SHA-256 history, statutory tax items, and non-destructive DISPUTED_PARSE notes.",
         ],
         fill_rgb=BLUE_50,
         border_rgb=BLUE_200,

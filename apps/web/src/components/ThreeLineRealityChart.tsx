@@ -35,11 +35,11 @@ export function ThreeLineRealityChart({
   if (series.length === 0) {
     return (
       <section
-        aria-label="Three-Line Reality Chart"
+        aria-label="₹1,00,000 Growth Curve"
         data-testid="three-line-chart-empty"
         className="rounded-xl border border-hairline bg-surface p-6 text-sm text-ink-secondary"
       >
-        Zero daily equity curve points available for the selected audit window.
+        No daily growth curve points available for this time window yet.
       </section>
     );
   }
@@ -137,7 +137,7 @@ export function ThreeLineRealityChart({
     setActiveIndex(idx);
   };
 
-  const lagLabel = reactionLagSec === 180 ? "t+3m" : `t+${reactionLagSec}s`;
+  const lagLabel = reactionLagSec === 180 ? "3m" : `${reactionLagSec}s`;
 
   return (
     <section
@@ -148,20 +148,23 @@ export function ThreeLineRealityChart({
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <div>
           <h2 id="three-line-chart-heading" className="text-base font-bold text-ink-primary">
-            Three-Line Reality Equity Curve (Starting ₹1,00,000)
+            ₹1,00,000 Growth Curve
           </h2>
           <p className="text-xs text-ink-muted">
-            Hover or focus chart and press Left or Right arrow keys to inspect daily IST balances
+            Hover or use arrow keys to compare daily balances
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-ink-secondary">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-secondary">
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
               className="inline-block h-2.5 w-2.5 rounded-full border-2 border-chart-claimed bg-surface"
             />
-            <span>Claimed (t+0s, dashed)</span>
+            <span>Claimed (0s)</span>
+          </span>
+          <span aria-hidden="true" className="text-ink-muted">
+            ·
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -169,14 +172,17 @@ export function ThreeLineRealityChart({
               className="inline-block h-2.5 w-2.5 rotate-45"
               style={{ backgroundColor: realisticStroke }}
             />
-            <span>Realistic ({lagLabel}, diamond)</span>
+            <span>Actual ({lagLabel})</span>
+          </span>
+          <span aria-hidden="true" className="text-ink-muted">
+            ·
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
               className="inline-block h-2.5 w-2.5 bg-chart-forgot"
             />
-            <span>Forgot (15:15 IST, square)</span>
+            <span>3:15 PM Hold</span>
           </span>
         </div>
       </div>
@@ -188,31 +194,40 @@ export function ThreeLineRealityChart({
           className="grid grid-cols-2 gap-2 rounded-lg border border-hairline bg-subtle px-3.5 py-2.5 text-xs sm:grid-cols-4"
         >
           <div>
-            <span className="block text-[11px] text-ink-muted">Date (IST)</span>
+            <span className="block text-[11px] text-ink-muted">Date</span>
             <strong className="font-mono text-ink-primary tabular-nums">
               {formatIstDateTime(activePoint.date_ist)}
             </strong>
           </div>
           <div>
-            <span className="block text-[11px] text-ink-muted">Line 1: Claimed</span>
+            <span className="block text-[11px] text-ink-muted">Claimed (0s)</span>
             <strong className="font-mono text-ink-secondary tabular-nums">
               {formatInr(activePoint.claimed_balance_inr)} (
               {formatSignedInr(activePoint.claimed_balance_inr - 100000)})
             </strong>
           </div>
           <div>
-            <span className="block text-[11px] text-ink-muted">Line 2: Realistic</span>
+            <span className="block text-[11px] text-ink-muted">Actual ({lagLabel})</span>
             <strong
-              className="font-mono tabular-nums"
-              style={{ color: realisticStroke }}
+              className={`font-mono tabular-nums ${
+                activePoint.realistic_balance_inr >= 100000
+                  ? "text-severity-verified-ink"
+                  : "text-severity-critical-ink"
+              }`}
             >
               {formatInr(activePoint.realistic_balance_inr)} (
               {formatSignedInr(activePoint.realistic_balance_inr - 100000)})
             </strong>
           </div>
           <div>
-            <span className="block text-[11px] text-ink-muted">Line 3: Forgot 15:15</span>
-            <strong className="font-mono text-chart-forgot tabular-nums">
+            <span className="block text-[11px] text-ink-muted">3:15 PM Hold</span>
+            <strong
+              className={`font-mono tabular-nums ${
+                activePoint.forgot_1515_balance_inr >= 100000
+                  ? "text-severity-verified-ink"
+                  : "text-severity-critical-ink"
+              }`}
+            >
               {formatInr(activePoint.forgot_1515_balance_inr)} (
               {formatSignedInr(activePoint.forgot_1515_balance_inr - 100000)})
             </strong>
@@ -223,7 +238,7 @@ export function ThreeLineRealityChart({
       <div
         tabIndex={0}
         role="application"
-        aria-label="Interactive Three-Line Reality Equity Chart. Use Left and Right arrow keys to move across dates."
+        aria-label="₹1,00,000 growth chart. Use Left and Right arrow keys to compare daily balances."
         data-testid="chart-interactive-focus"
         onKeyDown={handleKeyDown}
         className="rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -233,7 +248,7 @@ export function ThreeLineRealityChart({
           onMouseMove={handlePointerMove}
           className="h-auto w-full select-none overflow-visible"
           role="img"
-          aria-label="SVG comparison of Tipster Claimed, Realistic Follower, and Took Tip and Forgot rupee curves"
+          aria-label="Daily comparison of Claimed, Actual, and 3:15 PM Hold balances from ₹1,00,000"
         >
           {yTicks.map((tickVal) => {
             const y = yAt(tickVal);
@@ -283,7 +298,7 @@ export function ThreeLineRealityChart({
                 paintOrder="stroke"
                 className="font-mono"
               >
-                ₹1,00,000 Baseline
+                ₹1,00,000 Start
               </text>
             </g>
           )}
@@ -388,13 +403,13 @@ export function ThreeLineRealityChart({
 
       <div className="sr-only">
         <table>
-          <caption>Daily Three-Line Reality Balances Starting From ₹1,00,000</caption>
+          <caption>Daily ₹1,00,000 Growth Curve Balances</caption>
           <thead>
             <tr>
-              <th scope="col">Date (IST)</th>
-              <th scope="col">Tipster Claimed Balance</th>
-              <th scope="col">Realistic Follower Balance</th>
-              <th scope="col">Took Tip and Forgot 15:15 Balance</th>
+              <th scope="col">Date</th>
+              <th scope="col">Claimed Balance</th>
+              <th scope="col">Actual Balance</th>
+              <th scope="col">3:15 PM Hold Balance</th>
               <th scope="col">Peak Open Capital</th>
             </tr>
           </thead>

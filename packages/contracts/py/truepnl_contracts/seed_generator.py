@@ -229,27 +229,27 @@ def build_seed_channels() -> dict[str, c.SeedChannelBundle]:
         ),
         make_event(
             c2, 2001, "MESSAGE_CREATED", "2026-01-20T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 27JAN 23800 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=201,
+            raw_text="RA DESK: BUY NIFTY 27JAN 23800 CE CMP 118 SL 96 TGT 158 INTRADAY", pts=201,
         ),
         make_event(
-            c2, 2002, "MESSAGE_CREATED", "2026-02-04T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 10FEB 23900 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=202,
+            c2, 2002, "MESSAGE_CREATED", "2026-02-05T10:05:00+05:30", noforwards=False,
+            raw_text="RA DESK: BUY SENSEX 12FEB 78600 PE CMP 225 SL 202 TGT 280 INTRADAY", pts=202,
         ),
         make_event(
-            c2, 2003, "MESSAGE_CREATED", "2026-02-18T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 24FEB 24000 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=203,
+            c2, 2003, "MESSAGE_CREATED", "2026-02-19T10:10:00+05:30", noforwards=False,
+            raw_text="RA DESK: BUY BANKNIFTY 31MAR 51500 CE CMP 310 SL 265 TGT 395 INTRADAY", pts=203,
         ),
         make_event(
-            c2, 2004, "MESSAGE_CREATED", "2026-03-05T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 10MAR 24150 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=204,
+            c2, 2004, "MESSAGE_CREATED", "2026-03-05T09:55:00+05:30", noforwards=False,
+            raw_text="RA DESK: BUY RELIANCE 31MAR 1300 CE CMP 28 SL 21 TGT 38 INTRADAY", pts=204,
         ),
         make_event(
-            c2, 2005, "MESSAGE_CREATED", "2026-03-18T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 24MAR 24300 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=205,
+            c2, 2005, "MESSAGE_CREATED", "2026-03-18T10:20:00+05:30", noforwards=False,
+            raw_text="RA DESK: BUY NIFTY 24MAR 24300 PE CMP 135 SL 118 TGT 175 INTRADAY", pts=205,
         ),
         make_event(
             c2, 2006, "MESSAGE_CREATED", "2026-04-02T09:45:00+05:30", noforwards=False,
-            raw_text="RA DESK: BUY NIFTY 07APR 24500 CE CMP 120 SL 96 TGT 155 INTRADAY", pts=206,
+            raw_text="RA DESK: BUY SENSEX 09APR 79200 CE CMP 240 SL 198 TGT 330 INTRADAY", pts=206,
         ),
     ]
 

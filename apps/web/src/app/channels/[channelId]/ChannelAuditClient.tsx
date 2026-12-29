@@ -108,7 +108,11 @@ export function ChannelAuditClient({
       });
       const basePath =
         pathname || (validChannelId ? `/channels/${validChannelId}` : "/");
-      router.replace(`${basePath}?${qs}`, { scroll: false });
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", `${basePath}?${qs}`);
+      } else {
+        router.replace(`${basePath}?${qs}`, { scroll: false });
+      }
     },
     [evalClockIst, pathname, router, validChannelId],
   );
@@ -338,7 +342,7 @@ export function ChannelAuditClient({
       <div data-testid="audit-state-invalid-channel">
         <ChannelAuditErrorState
           errorCode="INVALID_CHANNEL_ID"
-          message={`Channel identifier "${candidateId}" does not match the canonical tg_<numeric_id> archive format.`}
+          message={`Channel ID "${candidateId}" is not valid. Select a tracked Telegram channel to view its paper-trade record.`}
           evalClockIst={evalClockIst}
         />
       </div>

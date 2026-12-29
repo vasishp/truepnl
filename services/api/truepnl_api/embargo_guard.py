@@ -196,11 +196,18 @@ class EmbargoGuard:
         sensitive_numbers: Sequence[float | None] = (),
     ) -> c.BotIntradayEmbargoMaskedVerdict:
         clean_badges = [b for b in danger_badges if b != "FAKE_RUNNING_PRICE"]
-        summary = (
-            "Intraday signal details remain masked until 15:45 IST post-market close "
-            "under SEBI live-data embargo rules. Strike levels, targets, stop-loss "
-            "thresholds, and live option prices are withheld until session settlement."
-        )
+        if fake_running_price_detected:
+            summary = (
+                "Live intraday call is locked until 15:45 IST after market close per SEBI "
+                "live-price rules. Strike, entry, target, and stop-loss prices stay hidden "
+                "until settlement, though an entry-price gap vs exchange candles is flagged."
+            )
+        else:
+            summary = (
+                "Live intraday call is locked until 15:45 IST after market close per SEBI "
+                "live-price rules. Strike, entry, target, and stop-loss prices stay hidden "
+                "until session settlement."
+            )
         verdict = c.BotIntradayEmbargoMaskedVerdict(
             embargo_lifts_at_ist=embargo_lifts_at_ist,
             fake_running_price_detected=fake_running_price_detected,

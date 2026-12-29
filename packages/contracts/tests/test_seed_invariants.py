@@ -7,6 +7,8 @@ import sys
 from typing import Any
 
 import truepnl_contracts as c
+from truepnl_quant import QuantExecutionEngine, WindowSlicer
+from truepnl_quant.testing_helpers import simulate_seed_channel_ledger
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -377,6 +379,23 @@ def test_seed_channel_1_nifty_jackpot_king_invariants() -> None:
     ]
     assert len(post_join_trades) >= 4
 
+    # Production QuantExecutionEngine + WindowSlicer 90d lag monotonicity & separation invariants
+    assert QuantExecutionEngine.DEFAULT_LAG_SEC == 60
+    prod_ledger = simulate_seed_channel_ledger("tg_1987654321", c.DEFAULT_LOCAL_REF_CLOCK_IST)
+    slc_90 = WindowSlicer.slice_window(
+        prod_ledger,
+        window="90d",
+        eval_clock_ist=c.DEFAULT_LOCAL_REF_CLOCK_IST,
+        exclude_no_sl=False,
+    )
+    s90 = slc_90.rupee_simulator_100k
+    assert s90.claimed_ending_inr > 125_000.0
+    assert 100_000.0 > s90.realistic_30s_ending_inr > s90.realistic_60s_ending_inr
+    assert s90.realistic_60s_ending_inr > s90.realistic_180s_ending_inr
+    assert s90.realistic_180s_ending_inr > s90.took_and_forgot_1515_ending_inr
+    assert s90.realistic_30s_ending_inr - s90.realistic_60s_ending_inr >= 3_500.0
+    assert s90.realistic_60s_ending_inr - s90.realistic_180s_ending_inr >= 3_500.0
+
 
 def test_seed_channel_2_alpha_quant_ra_benchmark_invariants() -> None:
     bundles = c.load_seed_channel_bundles()
@@ -418,6 +437,31 @@ def test_seed_channel_2_alpha_quant_ra_benchmark_invariants() -> None:
     assert abs(sim.reconciliation_residual_inr) <= 0.02
     assert all("MISSING_STOP_LOSS" not in r.risk_flags for r in l2_recs)
     assert all("MISSING_EXPIRY_DATE" not in r.risk_flags for r in l2_recs)
+
+    # Production QuantExecutionEngine + WindowSlicer diversity, drawdown (1.5%-5.0%), and lag monotonicity
+    prod_ledger = simulate_seed_channel_ledger("tg_1845120987", c.DEFAULT_LOCAL_REF_CLOCK_IST)
+    assert len(prod_ledger) == 6
+    underlyings = {r.instrument_key.split("|")[1] for r in prod_ledger}
+    assert len(underlyings) >= 4, f"Expected >=4 diversified underlyings, got {underlyings}"
+    claimed_entries = {r.claimed_entry_inr for r in prod_ledger}
+    assert len(claimed_entries) >= 5, f"Expected varied entry prices, got {claimed_entries}"
+    winners = [r for r in prod_ledger if r.realistic_by_lag_sec[60].net_pnl_inr > 0]
+    losers = [r for r in prod_ledger if r.realistic_by_lag_sec[60].net_pnl_inr < 0]
+    assert len(winners) >= 3 and len(losers) >= 1
+
+    slc_90 = WindowSlicer.slice_window(
+        prod_ledger,
+        window="90d",
+        eval_clock_ist=c.DEFAULT_LOCAL_REF_CLOCK_IST,
+        exclude_no_sl=False,
+    )
+    s90 = slc_90.rupee_simulator_100k
+    assert s90.claimed_ending_inr > s90.realistic_60s_ending_inr > s90.took_and_forgot_1515_ending_inr > 103_000.0
+    assert s90.realistic_30s_ending_inr >= s90.realistic_60s_ending_inr >= s90.realistic_180s_ending_inr
+    assert s90.realistic_30s_ending_inr > s90.realistic_180s_ending_inr
+    assert 1.5 <= slc_90.max_drawdown_realistic_pct <= 5.0
+    assert slc_90.forensic_2_fake_price.fake_price_count == 0
+    assert all(v == 0 for v in slc_90.danger_counts.values())
 
 
 def test_seed_channel_3_qib_scam_and_active_embargo_invariants() -> None:
@@ -499,6 +543,10 @@ def test_seed_channel_4_empty_state_and_bot_preset_fixtures() -> None:
 
     # Verify every single BOT_CHECK_PRESETS entry has parser fixture coverage + market bars when executable
     for preset in c.BOT_CHECK_PRESETS:
+        assert "\u2014" not in preset.label and "\u2013" not in preset.label
+        assert "\u2014" not in preset.description and "\u2013" not in preset.description
+        assert not preset.label.startswith("Corpus:")
+        assert not preset.description.startswith(("Tests ", "Curated "))
         norm_txt = (c.normalize_text_nfc(preset.raw_text) or "").strip()
         assert norm_txt in parser_fixtures, f"Preset '{preset.preset_id}' missing from parser_fixtures.json"
         fx = parser_fixtures[norm_txt]

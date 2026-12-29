@@ -8,7 +8,6 @@ import {
   Lock,
   QrCode,
   RefreshCw,
-  ShieldCheck,
   Unlink,
   X,
 } from "lucide-react";
@@ -61,7 +60,7 @@ function renderDeterministicQrSvg(uri: string): React.JSX.Element {
     <svg
       viewBox="0 0 170 170"
       role="img"
-      aria-label="Telegram scoped login QR code"
+      aria-label="Telegram channel connection QR code"
       className="mx-auto h-40 w-40 rounded-lg border border-hairline bg-surface p-2"
     >
       <rect width="170" height="170" fill="#FFFFFF" />
@@ -89,7 +88,8 @@ export function TelegramQrLinkModal({
 
   useEffect(() => {
     if (!isOpen) return undefined;
-    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeBtnRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -111,22 +111,16 @@ export function TelegramQrLinkModal({
 
   const renderConsentForm = (): React.JSX.Element => (
     <div data-testid="qr-modal-consent-step" className="space-y-4">
-      <div className="rounded-lg border border-hairline bg-subtle p-4 text-xs leading-relaxed text-ink-secondary space-y-2">
-        <p className="font-semibold text-ink-primary">
-          DPDP Act 2023 Informed Consent &amp; Socket Zero-DM Firewall
-        </p>
-        <p>
-          1. Scanning registers a read-only audit bridge inside your Telegram{" "}
-          <strong>Settings &gt; Devices</strong> list.
-        </p>
-        <p>
-          2. <strong>Zero-DM Firewall:</strong> All private chats (`PeerUser`) and family groups
-          (`PeerChat`) are dropped at the socket boundary before serialization. Only the single
-          broadcast channel you select is archived.
-        </p>
-        <p className="text-ink-muted">
-          Hindi Summary: Aapke niji chats aur DMs kabhi read ya store nahi hote. Sirf chuna hua
-          Telegram channel audit hota hai, aur aap 1-click mein session unlink kar sakte hain.
+      <div className="space-y-2.5 rounded-lg border border-hairline bg-subtle p-4 text-xs leading-relaxed text-ink-secondary">
+        <p className="font-bold text-ink-primary">How your Telegram privacy stays protected</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Only reads the 1 channel you pick</li>
+          <li>Personal chats and DMs are blocked before reading</li>
+          <li>Disconnect in 1 click anytime</li>
+        </ul>
+        <p className="border-t border-hairline pt-2 text-ink-muted">
+          Aapke personal chats aur DMs kabhi read nahi hote. Sirf aapka chuna hua 1 channel track
+          hota hai, aur aap 1 click mein disconnect kar sakte hain.
         </p>
       </div>
 
@@ -139,9 +133,8 @@ export function TelegramQrLinkModal({
           className="mt-0.5 h-5 w-5 shrink-0 accent-ink-primary"
         />
         <span>
-          I consent to linking a single selected Telegram broadcast channel for paper-trade
-          forensic auditing and understand I can revoke the device session and destroy its encryption
-          key at any time.
+          I agree to connect 1 selected Telegram channel for paper-trade tracking and understand I
+          can disconnect it anytime.
         </span>
       </label>
 
@@ -150,10 +143,10 @@ export function TelegramQrLinkModal({
         disabled={!consentChecked}
         data-testid="generate-qr-token-btn"
         onClick={() => void onStartSession()}
-        className="min-h-tap flex w-full items-center justify-center gap-2 rounded-lg bg-ink-primary px-4 py-3 text-sm font-semibold text-surface disabled:cursor-not-allowed disabled:opacity-50"
+        className="min-h-tap min-w-tap flex w-full items-center justify-center gap-2 rounded-lg bg-ink-primary px-4 py-3 text-sm font-semibold text-surface disabled:cursor-not-allowed disabled:opacity-50"
       >
-        <QrCode className="h-4 w-4" aria-hidden="true" />
-        <span>Generate Scoped QR Login Token</span>
+        <QrCode className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>Show QR Code</span>
       </button>
     </div>
   );
@@ -168,17 +161,15 @@ export function TelegramQrLinkModal({
               <p className="text-sm font-semibold text-ink-primary">
                 Open Telegram &gt; Settings &gt; Devices &gt; Link Desktop Device
               </p>
-              <p className="inline-flex items-center gap-1 font-mono text-xs text-ink-muted tabular-nums">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Token expires in {status.expires_in_sec}s</span>
+              <p className="inline-flex items-center gap-1 text-xs text-ink-muted tabular-nums">
+                <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>QR code refreshes in {status.expires_in_sec}s</span>
               </p>
             </div>
 
             {isLocalDemoMode && onSimulateStep && (
               <div className="space-y-2 rounded-lg border border-dashed border-hairline bg-subtle p-3 text-left">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                  Local Demo Simulation Controls
-                </p>
+                <p className="text-[11px] font-semibold text-ink-muted">Demo Walkthrough Controls</p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   <button
                     type="button"
@@ -186,7 +177,7 @@ export function TelegramQrLinkModal({
                     onClick={() => void onSimulateStep("scan")}
                     className="min-h-tap min-w-tap rounded-md border border-hairline bg-surface px-2.5 py-2 text-xs font-semibold text-ink-primary hover:bg-subtle"
                   >
-                    Simulate Phone QR Scan
+                    Simulate Scan
                   </button>
                   <button
                     type="button"
@@ -194,7 +185,7 @@ export function TelegramQrLinkModal({
                     onClick={() => void onSimulateStep("expire")}
                     className="min-h-tap min-w-tap rounded-md border border-hairline bg-surface px-2.5 py-2 text-xs font-semibold text-ink-secondary hover:bg-subtle"
                   >
-                    Simulate 30s Expiry
+                    Simulate 30s Timeout
                   </button>
                   <button
                     type="button"
@@ -202,7 +193,7 @@ export function TelegramQrLinkModal({
                     onClick={() => void onSimulateStep("flood_wait")}
                     className="min-h-tap min-w-tap rounded-md border border-severity-critical-border bg-severity-critical-bg px-2.5 py-2 text-xs font-semibold text-severity-critical-ink"
                   >
-                    Simulate FLOOD_WAIT
+                    Simulate Cooldown
                   </button>
                 </div>
               </div>
@@ -216,11 +207,15 @@ export function TelegramQrLinkModal({
           <div data-testid="qr-state-pick-channel" className="space-y-4">
             <div className="rounded-lg border border-severity-verified-border bg-severity-verified-bg p-3 text-xs text-severity-verified-ink">
               <p className="font-semibold">
-                [VERIFIED] Zero-DM Firewall stripped all personal chats. Choose 1 broadcast channel:
+                Personal chats were ignored. Choose 1 Telegram channel to track:
               </p>
             </div>
 
-            <div role="radiogroup" aria-label="Broadcast channels available to bind" className="space-y-2">
+            <div
+              role="radiogroup"
+              aria-label="Telegram channels available to connect"
+              className="space-y-2"
+            >
               {status.channels.map((ch) => {
                 const selected = effectiveSelected === ch.channel_id;
                 return (
@@ -231,7 +226,7 @@ export function TelegramQrLinkModal({
                     aria-checked={selected}
                     data-testid={`pick-channel-${ch.channel_id}`}
                     onClick={() => setPickedChannelId(ch.channel_id)}
-                    className={`min-h-tap flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs ${
+                    className={`min-h-tap min-w-tap flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-left text-xs ${
                       selected
                         ? "border-ink-primary bg-subtle font-semibold text-ink-primary"
                         : "border-hairline bg-surface text-ink-secondary"
@@ -239,13 +234,13 @@ export function TelegramQrLinkModal({
                   >
                     <div>
                       <span className="block text-sm font-bold text-ink-primary">{ch.title}</span>
-                      <span className="font-mono text-[11px] text-ink-muted">
-                        {ch.handle ?? "Private VIP Invite"} ({ch.channel_id})
+                      <span className="text-[11px] text-ink-muted">
+                        {ch.handle ?? "Private invite channel"}
                       </span>
                     </div>
                     {ch.noforwards && (
-                      <span className="rounded border border-hairline bg-surface px-2 py-0.5 font-mono text-[10px] text-ink-muted">
-                        noforwards
+                      <span className="rounded-full border border-hairline bg-surface px-2.5 py-0.5 text-[10px] font-medium text-ink-muted">
+                        Copy-protected
                       </span>
                     )}
                   </button>
@@ -262,9 +257,9 @@ export function TelegramQrLinkModal({
                   void onBindChannel(effectiveSelected);
                 }
               }}
-              className="min-h-tap w-full rounded-lg bg-ink-primary px-4 py-2.5 text-sm font-semibold text-surface disabled:opacity-50"
+              className="min-h-tap min-w-tap w-full rounded-lg bg-ink-primary px-4 py-2.5 text-sm font-semibold text-surface disabled:opacity-50"
             >
-              Bind Selected Channel &amp; Snapshot Join Cohort
+              Connect Selected Channel
             </button>
           </div>
         );
@@ -273,13 +268,13 @@ export function TelegramQrLinkModal({
       case "BOUND":
         return (
           <div data-testid="qr-state-bound" className="space-y-4">
-            <div className="rounded-lg border border-severity-verified-border bg-severity-verified-bg p-4 text-xs text-severity-verified-ink space-y-1">
+            <div className="space-y-1 rounded-lg border border-severity-verified-border bg-severity-verified-bg p-4 text-xs text-severity-verified-ink">
               <div className="flex items-center gap-1.5 font-bold">
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                <span>[BOUND] Channel Scoped &amp; Cohort Baseline Locked</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Channel Connected</span>
               </div>
-              <p className="font-mono tabular-nums">
-                Channel: {status.channel_id} | Joined: {formatIstDateTime(status.joined_at_ist)}
+              <p className="tabular-nums">
+                Tracking started on {formatIstDateTime(status.joined_at_ist)}
               </p>
             </div>
 
@@ -288,11 +283,10 @@ export function TelegramQrLinkModal({
                 data-testid="quarantined-backfill-notice"
                 className="rounded-lg border border-severity-warning-border bg-severity-warning-bg p-3.5 text-xs text-severity-warning-ink"
               >
-                <p className="font-mono font-bold">[PARTIAL OR QUARANTINED]</p>
+                <p className="font-bold">Edited history skipped</p>
                 <p className="mt-1 tabular-nums">
-                  {status.quarantined_backfill_edits_count} pre-join message(s) carried post-post
-                  edit timestamps without live witness proof and were quarantined from profitable
-                  backfill claims.
+                  {status.quarantined_backfill_edits_count} older messages were edited before you
+                  connected, so they are skipped from profit totals.
                 </p>
               </div>
             )}
@@ -304,7 +298,7 @@ export function TelegramQrLinkModal({
                   onClick={() => onOpenBoundAudit(status.channel_id)}
                   className="min-h-tap min-w-tap flex-1 rounded-lg bg-ink-primary px-4 py-2.5 text-xs font-semibold text-surface"
                 >
-                  Open Channel Forensic Audit
+                  View Track Record →
                 </button>
               )}
               {onUnlinkChannel && (
@@ -314,8 +308,8 @@ export function TelegramQrLinkModal({
                   onClick={() => void onUnlinkChannel(status.channel_id)}
                   className="min-h-tap min-w-tap inline-flex items-center justify-center gap-1.5 rounded-lg border border-severity-critical-border bg-severity-critical-bg px-4 py-2.5 text-xs font-semibold text-severity-critical-ink"
                 >
-                  <Unlink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>1-Click Cryptographic Unlink</span>
+                  <Unlink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Disconnect Channel</span>
                 </button>
               )}
             </div>
@@ -324,26 +318,32 @@ export function TelegramQrLinkModal({
 
       case "EXPIRED":
         return (
-          <div data-testid="qr-state-expired" className="space-y-3 rounded-lg border border-severity-embargo-border bg-severity-embargo-bg p-4 text-xs text-severity-embargo-ink">
-            <p className="font-mono font-bold">[QR TOKEN EXPIRED]</p>
-            <p>The 30-second Telegram QR token expired before scanning. Generate a fresh token.</p>
+          <div
+            data-testid="qr-state-expired"
+            className="space-y-3 rounded-lg border border-severity-embargo-border bg-severity-embargo-bg p-4 text-xs text-severity-embargo-ink"
+          >
+            <p className="font-bold">QR code expired</p>
+            <p>The 30-second QR code expired before scanning. Generate a fresh code below.</p>
             <button
               type="button"
               onClick={() => void onStartSession()}
               className="min-h-tap min-w-tap inline-flex items-center gap-1.5 rounded-lg bg-ink-primary px-4 py-2 text-xs font-semibold text-surface"
             >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Refresh QR Token</span>
+              <RefreshCw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Show New QR Code</span>
             </button>
           </div>
         );
 
       case "FLOOD_WAIT_ERROR":
         return (
-          <div data-testid="qr-state-flood-wait" className="rounded-lg border border-severity-critical-border bg-severity-critical-bg p-4 text-xs text-severity-critical-ink">
-            <p className="font-mono font-bold">[FLOOD_WAIT COOLDOWN]</p>
+          <div
+            data-testid="qr-state-flood-wait"
+            className="rounded-lg border border-severity-critical-border bg-severity-critical-bg p-4 text-xs text-severity-critical-ink"
+          >
+            <p className="font-bold">Telegram cooldown active</p>
             <p className="mt-1 tabular-nums">
-              Telegram rate-limit active. Retry after {status.retry_after_sec} seconds.
+              Please wait {status.retry_after_sec} seconds before requesting another QR code.
             </p>
           </div>
         );
@@ -357,19 +357,30 @@ export function TelegramQrLinkModal({
 
   const renderModalBody = (): React.JSX.Element => {
     if (unlinkResult !== null) {
+      const checklistItems = [
+        { label: "Logged out of Telegram device", ok: unlinkResult.mtproto_logged_out },
+        { label: "Session encryption key deleted", ok: unlinkResult.dek_destroyed },
+        { label: "Channel link removed", ok: unlinkResult.unlinked },
+        { label: "Public trade history kept", ok: unlinkResult.channel_chain_preserved },
+      ] as const;
+
       return (
         <div
           data-testid="unlink-confirmation-card"
           className="space-y-3 rounded-lg border border-severity-verified-border bg-severity-verified-bg p-4 text-xs text-severity-verified-ink"
         >
-          <div className="flex items-center gap-2 font-bold">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>4-Step Cryptographic Unlink Completed</span>
-          </div>
-          <ul className="space-y-1 font-mono text-[11px]">
-            <li>MTProto auth.logOut: {String(unlinkResult.mtproto_logged_out)}</li>
-            <li>AES-256-GCM DEK Destroyed: {String(unlinkResult.dek_destroyed)}</li>
-            <li>Public Audit Chain Preserved: {String(unlinkResult.channel_chain_preserved)}</li>
+          <p className="text-sm font-bold">Channel Disconnected</p>
+          <ul className="space-y-2">
+            {checklistItems.map((item) => (
+              <li key={item.label} className="flex items-center gap-2 font-medium">
+                {item.ok ? (
+                  <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+                <span>{item.label}</span>
+              </li>
+            ))}
           </ul>
         </div>
       );
@@ -380,9 +391,14 @@ export function TelegramQrLinkModal({
         return renderConsentForm();
       case "loading":
         return (
-          <div role="status" aria-live="polite" data-testid="qr-modal-loading" className="space-y-3 py-6 text-center">
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="qr-modal-loading"
+            className="space-y-3 py-6 text-center"
+          >
             <div className="mx-auto h-36 w-36 animate-pulse rounded-lg bg-subtle" />
-            <p className="font-mono text-xs text-ink-muted">Negotiating scoped MTProto QR token...</p>
+            <p className="text-xs font-medium text-ink-muted">Preparing QR code...</p>
           </div>
         );
       case "stale_or_embargoed":
@@ -391,13 +407,13 @@ export function TelegramQrLinkModal({
         ) : (
           <div className="rounded-lg border border-severity-embargo-border bg-severity-embargo-bg p-4 text-xs text-severity-embargo-ink">
             <Lock className="mb-1 h-4 w-4" aria-hidden="true" />
-            <p>Session expired ({screenState.embargoLiftsAtIst}).</p>
+            <p>QR code expired.</p>
             <button
               type="button"
               onClick={() => void onStartSession()}
               className="mt-3 min-h-tap min-w-tap rounded-lg bg-ink-primary px-4 py-2 text-xs font-semibold text-surface"
             >
-              Refresh QR Token
+              Show New QR Code
             </button>
           </div>
         );
@@ -414,7 +430,7 @@ export function TelegramQrLinkModal({
             <div className="flex items-start gap-2">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div>
-                <p className="font-mono font-bold">[{screenState.errorCode}]</p>
+                <p className="font-bold">Connection issue</p>
                 <p className="mt-1">{screenState.message}</p>
               </div>
             </div>
@@ -424,11 +440,11 @@ export function TelegramQrLinkModal({
               onClick={() => void onStartSession()}
               className="min-h-tap min-w-tap inline-flex items-center gap-1.5 rounded-lg border border-severity-critical-ink bg-surface px-4 py-2 font-semibold text-severity-critical-ink"
             >
-              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <RefreshCw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>
                 {screenState.retryAfterSec !== undefined
-                  ? `Retry After ${screenState.retryAfterSec}s Cooldown`
-                  : "Retry Session"}
+                  ? `Try Again in ${screenState.retryAfterSec}s`
+                  : "Try Again"}
               </span>
             </button>
           </div>
@@ -449,18 +465,13 @@ export function TelegramQrLinkModal({
         className="w-full max-w-lg rounded-xl border border-hairline bg-surface p-5 shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-hairline pb-3.5">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">
-              Selected-Channel Scoped MTProto Bridge
-            </p>
-            <h2 id="telegram-qr-modal-title" className="text-base font-bold text-ink-primary">
-              Link Telegram VIP or Public Channel via QR
-            </h2>
-          </div>
+          <h2 id="telegram-qr-modal-title" className="text-base font-bold text-ink-primary">
+            Connect a Telegram Channel
+          </h2>
           <button
             ref={closeBtnRef}
             type="button"
-            aria-label="Close QR link modal"
+            aria-label="Close modal"
             data-testid="close-qr-modal-btn"
             onClick={onClose}
             className="min-h-tap min-w-tap inline-flex items-center justify-center rounded-lg border border-hairline bg-subtle text-ink-primary"

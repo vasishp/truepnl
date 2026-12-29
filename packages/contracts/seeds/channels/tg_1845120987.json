@@ -50,16 +50,16 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY NIFTY 27JAN 23800 CE CMP 118 SL 96 TGT 158 INTRADAY"
     },
     {
       "channel_id": "tg_1845120987",
       "event_id": "2002_MESSAGE_CREATED_0",
       "telegram_msg_id": 2002,
       "event_type": "MESSAGE_CREATED",
-      "server_ingested_at_ist": "2026-02-04T09:45:00+05:30",
-      "server_ingested_at_ms": 1770178500000,
-      "telegram_date": 1770178500,
+      "server_ingested_at_ist": "2026-02-05T10:05:00+05:30",
+      "server_ingested_at_ms": 1770266100000,
+      "telegram_date": 1770266100,
       "telegram_edit_date": null,
       "pts": 202,
       "verification_tier": "LIVE_STREAM_VERIFIED",
@@ -74,16 +74,16 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 10FEB 23900 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY SENSEX 12FEB 78600 PE CMP 225 SL 202 TGT 280 INTRADAY"
     },
     {
       "channel_id": "tg_1845120987",
       "event_id": "2003_MESSAGE_CREATED_0",
       "telegram_msg_id": 2003,
       "event_type": "MESSAGE_CREATED",
-      "server_ingested_at_ist": "2026-02-18T09:45:00+05:30",
-      "server_ingested_at_ms": 1771388100000,
-      "telegram_date": 1771388100,
+      "server_ingested_at_ist": "2026-02-19T10:10:00+05:30",
+      "server_ingested_at_ms": 1771476000000,
+      "telegram_date": 1771476000,
       "telegram_edit_date": null,
       "pts": 203,
       "verification_tier": "LIVE_STREAM_VERIFIED",
@@ -98,16 +98,16 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 24FEB 24000 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY BANKNIFTY 31MAR 51500 CE CMP 310 SL 265 TGT 395 INTRADAY"
     },
     {
       "channel_id": "tg_1845120987",
       "event_id": "2004_MESSAGE_CREATED_0",
       "telegram_msg_id": 2004,
       "event_type": "MESSAGE_CREATED",
-      "server_ingested_at_ist": "2026-03-05T09:45:00+05:30",
-      "server_ingested_at_ms": 1772684100000,
-      "telegram_date": 1772684100,
+      "server_ingested_at_ist": "2026-03-05T09:55:00+05:30",
+      "server_ingested_at_ms": 1772684700000,
+      "telegram_date": 1772684700,
       "telegram_edit_date": null,
       "pts": 204,
       "verification_tier": "LIVE_STREAM_VERIFIED",
@@ -122,16 +122,16 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 10MAR 24150 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY RELIANCE 31MAR 1300 CE CMP 28 SL 21 TGT 38 INTRADAY"
     },
     {
       "channel_id": "tg_1845120987",
       "event_id": "2005_MESSAGE_CREATED_0",
       "telegram_msg_id": 2005,
       "event_type": "MESSAGE_CREATED",
-      "server_ingested_at_ist": "2026-03-18T09:45:00+05:30",
-      "server_ingested_at_ms": 1773807300000,
-      "telegram_date": 1773807300,
+      "server_ingested_at_ist": "2026-03-18T10:20:00+05:30",
+      "server_ingested_at_ms": 1773809400000,
+      "telegram_date": 1773809400,
       "telegram_edit_date": null,
       "pts": 205,
       "verification_tier": "LIVE_STREAM_VERIFIED",
@@ -146,7 +146,7 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 24MAR 24300 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY NIFTY 24MAR 24300 PE CMP 135 SL 118 TGT 175 INTRADAY"
     },
     {
       "channel_id": "tg_1845120987",
@@ -170,7 +170,7 @@
       "media_type": "NONE",
       "sticker_emoji": null,
       "media_sha256": null,
-      "raw_text": "RA DESK: BUY NIFTY 07APR 24500 CE CMP 120 SL 96 TGT 155 INTRADAY"
+      "raw_text": "RA DESK: BUY SENSEX 09APR 79200 CE CMP 240 SL 198 TGT 330 INTRADAY"
     }
   ]
 }
