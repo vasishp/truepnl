@@ -11,7 +11,7 @@
 | `2` | `W2-API-BFF` | `41476be7-6d08-4730-b783-231bec61a35d` | `verified` | `0 (3 pytest suites, 2.86ms p95)` | `none` | `APPROVED` |
 | `2` | `W2-WEB-APP` | `9e5e3bfb-33cc-4b51-b60a-c88e28dba76c` | `verified` | `0 (tsc + 26 vitest + next build)` | `none` | `APPROVED` |
 | `3` | `W3-VERIFY` | `9e0f90c1-1a2c-4dae-8e87-9ba7afd01222` | `verified` | `0 (151 pytest + 27 vitest + 6/6 e2e)` | `R1 upstream UX fixes verified` | `APPROVED` |
-| `3` | `W3-SUBMISSION` | `pending` | `pending` | `pending` | `none` | `PENDING` |
+| `3` | `W3-SUBMISSION` | `a2fa4325-55ec-42ce-8732-fba0841f5a1a` | `verified` | `0 (smoke + pptx + unslop)` | `R1 resolved: Tailwind CSS 3.4 version note` | `APPROVED` |
 
 ## Wave checkpoint log
 
@@ -19,4 +19,5 @@
 - **Wave 1 (`CAPTAIN_WAVE_1_GO`):** Verified all 5 disjoint core packages (`144` Python tests + `tsc --noEmit` + `18` Vitest tests, `7,437`-byte 90d rollup, `71` AST infra policy checks, zero Wave 0 file mutations). Resolved Round 1 `tests/__init__.py` multi-package pytest namespace collision and Tailwind v3 hex-variable slash-alpha / `48px` badge tap-target findings.
 - **Wave 2 (`CAPTAIN_WAVE_2_GO`):** Verified FastAPI Read/Write BFF (`services/api`, 11/11 endpoints, `2.86 ms` p95 warm audit latency across 50 requests, SEBI `15:45 IST` embargo guard) and Next.js 15 App Router (`apps/web/src/app`, `tsc --noEmit`, `26` Vitest tests, offline `next build` + `NEXT_STANDALONE=1` build, header Demo Clock Switcher, zero Wave 0/1 file mutations).
 - **Wave 3a (`W3_VERIFY_GO`):** Verified `bash .agents/skills/verify-truepnl/scripts/run_verify.sh` (`EXIT 0` in `16s`: `151` Python + formal mutation tests, `27` Vitest tests, `6/6` Playwright Chromium E2E flows, `LCP = 148 ms`, `CLS = 0`, `INP = 32 ms`, `390px` mobile `scroll_width = 390` with `57/57` buttons `>= 48px`, `/audit p95 = 3.33 ms`, rollup `4,078 bytes`) and visually inspected all 9 high-resolution `.png` screenshots.
-- **Status:** `IN_PROGRESS` (Wave 3b `W3-SUBMISSION` starting)
+- **Wave 3b (`CAPTAIN_WAVE_3_GO`):** Verified `README.md`, `SUBMISSION.md`, `Makefile`, `scripts/start_demo.sh --smoke-test`, `.env.example`, `docs/screenshots/*.png`, and `submission/TruePnL_Buildathon_Pitch.pptx` (10 widescreen `16:9` slides visually inspected, `0` overlaps, `0` BNS 356 / `unslop` issues).
+- **Status:** `READY_FOR_DEMO`
