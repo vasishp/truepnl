@@ -17,7 +17,8 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     NODE_ENV=production \
     NEXT_STANDALONE=1 \
     NEXT_PUBLIC_TRUEPNL_ENV=local \
-    NEXT_PUBLIC_API_BASE_URL=""
+    NEXT_PUBLIC_API_BASE_URL="" \
+    INTERNAL_API_UPSTREAM="http://127.0.0.1:8081"
 
 RUN mkdir -p apps/web/public && npm --prefix apps/web run build
 

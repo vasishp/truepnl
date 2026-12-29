@@ -12,7 +12,7 @@ if (!timingPath || !outDir) {
 const timings = JSON.parse(fs.readFileSync(timingPath, "utf-8"));
 // timings = { d1_ms, d2_ms, d3_ms, d4_ms, total_ms }
 
-const VIEWPORT = { width: 1440, height: 810 }; // Exact 16:9 for crisp 1080p upscale
+const VIEWPORT = { width: 1920, height: 1080 }; // Exact 1080p full-bleed viewport (zero grey margin)
 const VIDEO_SIZE = { width: 1920, height: 1080 };
 const BASE_URL = process.env.DEMO_BASE_URL || "http://localhost:3000";
 
