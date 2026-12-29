@@ -80,6 +80,8 @@ Every audit card, entry-delay toggle, risk check tile, and ledger row reflows cl
 
 ## System architecture
 
+![TrueP&L System Architecture](docs/screenshots/00_architecture_diagram.png)
+
 ```mermaid
 flowchart LR
     subgraph Ingestion["Telegram-Only Ingestion"]
@@ -153,6 +155,10 @@ export IMAGE_TAG="v1"
 - `apps/web/`: Next.js 15 + React 19 + Tailwind CSS 3.4 audit interface, Vitest component tests, and Playwright E2E harness.
 - `infra/`: Cloud Firestore security rules, custom IAM roles, multi-stage Dockerfiles, and `asia-south1` Cloud Run manifests.
 - `tests/formal/`: Mutation-tested formal invariants covering rupee conservation, hash-chain tamper detection, embargo redaction, and Zero-DM filtering.
+
+## Open-source license
+
+Released under the Apache License 2.0. See `LICENSE` in the repository root for full terms.
 
 ## Statutory and regulatory disclosure
 
