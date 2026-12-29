@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ChannelIdSchema,
@@ -114,6 +114,7 @@ export function ChannelAuditClient({
   );
 
   const [audit, setAudit] = useState<ChannelAuditApiResponse | undefined>(undefined);
+  const loadedChannelIdRef = useRef<ChannelId | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<unknown>(undefined);
   const [auditRefreshNonce, setAuditRefreshNonce] = useState<number>(0);
@@ -131,13 +132,19 @@ export function ChannelAuditClient({
 
   useEffect(() => {
     if (validChannelId === null) {
+      loadedChannelIdRef.current = null;
+      setAudit(undefined);
       setIsLoading(false);
       return undefined;
     }
 
     const controller = new AbortController();
     let cancelled = false;
-    setIsLoading(true);
+    const isSameLoadedChannel = loadedChannelIdRef.current === validChannelId;
+    if (!isSameLoadedChannel) {
+      setAudit(undefined);
+      setIsLoading(true);
+    }
     setError(undefined);
 
     void fetchChannelAudit(validChannelId, {
@@ -150,6 +157,7 @@ export function ChannelAuditClient({
     })
       .then((res) => {
         if (!cancelled) {
+          loadedChannelIdRef.current = validChannelId;
           setAudit(res);
           setIsLoading(false);
         }

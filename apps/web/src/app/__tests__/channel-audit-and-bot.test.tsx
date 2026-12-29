@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_LOCAL_REF_CLOCK_IST,
+  STATUTORY_DISCLAIMER_TEXT,
   findBns356Violations,
 } from "@truepnl/contracts";
 import { DEMO_CLOCK_POST_MARKET_IST } from "../../components";
@@ -230,12 +231,11 @@ describe("Route /channels/[channelId]", () => {
     );
 
     // Open TamperProofDrawer -> first call returns 403 EMBARGO_ACTIVE -> stale_or_embargoed
-    await waitFor(() => {
-      expect(
-        screen.getByTestId("inspect-proof-trd_tg_1845120987_101_v1"),
-      ).toBeDefined();
-    });
-    fireEvent.click(screen.getByTestId("inspect-proof-trd_tg_1845120987_101_v1"));
+    const inspectBtn = await waitFor(() =>
+      screen.getByTestId("inspect-proof-trd_tg_1845120987_101_v1"),
+    );
+    inspectBtn.focus();
+    fireEvent.click(inspectBtn);
 
     await waitFor(() => {
       expect(screen.getByTestId("proof-state-embargoed")).toBeDefined();
@@ -253,7 +253,7 @@ describe("Route /channels/[channelId]", () => {
       expect(screen.getByTestId("proof-state-populated")).toBeDefined();
     });
 
-    // Submit 10..500 char dispute note -> refreshes both proof drawer and channel audit
+    // Submit 10..500 char dispute note -> refreshes both proof drawer and channel audit in place without unmounting
     const textarea = screen.getByLabelText(
       /Explain the parse discrepancy/i,
     );
@@ -263,6 +263,8 @@ describe("Route /channels/[channelId]", () => {
       },
     });
     fireEvent.click(screen.getByTestId("submit-dispute-btn"));
+    expect(screen.queryByTestId("audit-state-loading")).toBeNull();
+    expect(screen.getByTestId("tamper-proof-drawer")).toBeDefined();
 
     await waitFor(() => {
       expect(submitDisputeSpy).toHaveBeenCalledTimes(1);
@@ -270,8 +272,12 @@ describe("Route /channels/[channelId]", () => {
       expect(screen.getByTestId("audit-state-disputed_or_partial")).toBeDefined();
     });
 
-    // Close drawer and click Unlink Channel in header
-    fireEvent.click(screen.getByTestId("close-proof-drawer-btn"));
+    // Press Escape -> closes drawer and restores focus to the never-unmounted trigger button
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByTestId("tamper-proof-drawer")).toBeNull();
+    expect(document.activeElement).toBe(inspectBtn);
+
+    // Click Unlink Channel in header
     fireEvent.click(screen.getByTestId("header-unlink-channel-btn"));
 
     await waitFor(() => {
@@ -280,6 +286,7 @@ describe("Route /channels/[channelId]", () => {
     });
 
     const fullText = container.textContent ?? "";
+    expect(fullText.split(STATUTORY_DISCLAIMER_TEXT).length - 1).toBe(1);
     expect(findBns356Violations(fullText)).toEqual([]);
     expect(fullText).not.toContain("\u2014");
     expect(fullText).not.toContain("\u2013");
@@ -342,6 +349,7 @@ describe("Route /bot-check (@TruePnLBot 5s Verifier)", () => {
     });
 
     const fullText = container.textContent ?? "";
+    expect(fullText.split(STATUTORY_DISCLAIMER_TEXT).length - 1).toBe(1);
     expect(findBns356Violations(fullText)).toEqual([]);
     expect(fullText).not.toContain("\u2014");
     expect(fullText).not.toContain("\u2013");

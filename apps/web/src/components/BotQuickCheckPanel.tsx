@@ -39,6 +39,7 @@ export interface BotQuickCheckPanelProps {
   readonly onReset?: () => void;
   readonly evalClockIst?: string;
   readonly defaultForwardDateIst?: string;
+  readonly hideInlineDisclaimer?: boolean;
 }
 
 const CORE_PRESETS = BOT_CHECK_PRESETS.filter((p) => p.group === "CORE_BLUEPRINT");
@@ -50,6 +51,7 @@ export function BotQuickCheckPanel({
   onReset,
   evalClockIst,
   defaultForwardDateIst = DEFAULT_LOCAL_REF_CLOCK_IST,
+  hideInlineDisclaimer = false,
 }: BotQuickCheckPanelProps): React.JSX.Element {
   const [rawText, setRawText] = useState<string>("");
   const [sourceChannelTitle, setSourceChannelTitle] = useState<string>("");
@@ -517,9 +519,11 @@ export function BotQuickCheckPanel({
 
       {renderResultState()}
 
-      <footer className="text-[11px] leading-relaxed text-ink-muted">
-        {STATUTORY_DISCLAIMER_TEXT}
-      </footer>
+      {!hideInlineDisclaimer && (
+        <footer className="text-[11px] leading-relaxed text-ink-muted">
+          {STATUTORY_DISCLAIMER_TEXT}
+        </footer>
+      )}
     </section>
   );
 }

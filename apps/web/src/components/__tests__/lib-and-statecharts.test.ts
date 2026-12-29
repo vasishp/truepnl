@@ -62,6 +62,7 @@ describe("Indian financial formatters", () => {
     expect(formatSignedPct(-28.4, 1)).toBe("-28.4%");
     expect(formatSignedPct(0, 1)).toBe("+0.0%");
     expect(formatIstDateTime("2026-04-06T11:30:00+05:30")).toBe("06 Apr 2026, 11:30 IST");
+    expect(formatIstDateTime("9999-12-31T15:45:00+05:30")).toBe("15:45 IST Post-Market Close");
     expect(formatIstShortDate("2026-03-31")).toBe("31 Mar");
     expect(
       shortenSha256("8f3c0123456789abcdef0123456789abcdef0123456789abcdef01234567a91b"),

@@ -124,6 +124,53 @@ describe("TamperProofDrawer accessibility, Escape close, focus restore, and all 
     expect(document.activeElement).toBe(trigger);
   });
 
+  it("restores focus via data-testid fallback when original returnFocusEl was detached on re-render", () => {
+    function RemountingRowHarness(): React.JSX.Element {
+      const [open, setOpen] = useState(false);
+      const [rowVersion, setRowVersion] = useState(0);
+      const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null);
+      return (
+        <div>
+          <button
+            key={rowVersion}
+            type="button"
+            data-testid="remounted-inspect-btn"
+            onClick={(e) => {
+              setTriggerEl(e.currentTarget);
+              setOpen(true);
+            }}
+          >
+            Inspect Row v{rowVersion}
+          </button>
+          <button
+            type="button"
+            data-testid="force-remount-row"
+            onClick={() => setRowVersion((v) => v + 1)}
+          >
+            Remount Row
+          </button>
+          <TamperProofDrawer
+            isOpen={open}
+            onClose={() => setOpen(false)}
+            returnFocusEl={triggerEl}
+            screenState={{ kind: "populated", data: SAMPLE_PROOF }}
+          />
+        </div>
+      );
+    }
+
+    render(<RemountingRowHarness />);
+    const initialBtn = screen.getByTestId("remounted-inspect-btn");
+    fireEvent.click(initialBtn);
+    fireEvent.click(screen.getByTestId("force-remount-row"));
+    expect(initialBtn.isConnected).toBe(false);
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    const replacementBtn = screen.getByTestId("remounted-inspect-btn");
+    expect(replacementBtn.isConnected).toBe(true);
+    expect(document.activeElement).toBe(replacementBtn);
+  });
+
   it("renders loading, stale_or_embargoed, empty, error, and populated states plus dispute validation", async () => {
     const onSubmitDispute = vi.fn();
     const { rerender } = render(

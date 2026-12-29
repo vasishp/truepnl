@@ -9,7 +9,7 @@ import re
 
 import truepnl_contracts as c
 from truepnl_quant import IST_OFFSET, build_audited_trade_row, format_ist_iso, parse_ist_datetime
-from truepnl_telegram import ArchivedMessageEvent
+from truepnl_telegram import ArchivedMessageEvent, epoch_sec_to_ist_iso
 
 NOFORWARDS_MASK_TEXT: str = (
     "[Protected channel content masked due to Telegram noforwards setting]"
@@ -144,12 +144,17 @@ class EmbargoGuard:
         proof_events: list[c.ArchivedEventProofItem] = []
         for ev in sorted(events, key=lambda item: item.seq_no):
             mask_this = noforwards_active or ev.noforwards
+            obs_ist = (
+                epoch_sec_to_ist_iso(ev.telegram_edit_date)
+                if ev.event_type == "MESSAGE_EDITED" and ev.telegram_edit_date is not None
+                else ev.server_ingested_at_ist
+            )
             proof_events.append(
                 c.ArchivedEventProofItem(
                     event_id=ev.event_id,
                     seq_no=ev.seq_no,
                     event_type=ev.event_type,
-                    observed_at_ist=ev.server_ingested_at_ist,
+                    observed_at_ist=obs_ist,
                     raw_text_or_masked=NOFORWARDS_MASK_TEXT if mask_this else ev.raw_text,
                     is_text_masked_for_noforwards=mask_this,
                     prev_event_hash=ev.prev_event_hash,

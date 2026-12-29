@@ -162,6 +162,7 @@ export function HomeChannelsClient(): React.JSX.Element {
         onFilterChange={setSelectedFilter}
         onOpenBotQuickCheck={handleOpenBotCheck}
         onRetry={handleRetry}
+        hideInlineDisclaimer={true}
       />
     </div>
   );

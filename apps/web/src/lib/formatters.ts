@@ -78,8 +78,12 @@ export function formatUnsignedPct(pct: number, decimals = 1): string {
 }
 
 export function formatIstDateTime(isoIst: string): string {
+  const trimmed = isoIst.trim();
+  if (trimmed.startsWith("9999-")) {
+    return "15:45 IST Post-Market Close";
+  }
   const match =
-    /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(isoIst.trim());
+    /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(trimmed);
   if (match !== null) {
     const year = match[1] ?? "1970";
     const monthIdx = Number.parseInt(match[2] ?? "1", 10) - 1;

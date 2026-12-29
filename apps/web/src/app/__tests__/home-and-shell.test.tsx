@@ -111,6 +111,7 @@ describe("AppShell + Route / (Home Channel Selector)", () => {
     ).toContain(STATUTORY_DISCLAIMER_TEXT);
 
     const fullRenderedText = container.textContent ?? "";
+    expect(fullRenderedText.split(STATUTORY_DISCLAIMER_TEXT).length - 1).toBe(1);
     expect(findBns356Violations(fullRenderedText)).toEqual([]);
     expect(fullRenderedText).not.toContain("\u2014");
     expect(fullRenderedText).not.toContain("\u2013");

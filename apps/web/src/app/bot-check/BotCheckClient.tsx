@@ -145,6 +145,7 @@ export function BotCheckClient(): React.JSX.Element {
         onSubmitCheck={handleSubmitCheck}
         onReset={handleReset}
         evalClockIst={evalClockIst}
+        hideInlineDisclaimer={true}
       />
     </div>
   );

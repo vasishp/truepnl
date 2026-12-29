@@ -86,8 +86,17 @@ export function TamperProofDrawer({
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      const target = returnFocusEl ?? previousFocusRef.current;
-      target?.focus();
+      const candidate = returnFocusEl ?? previousFocusRef.current;
+      if (candidate) {
+        if (candidate.isConnected) {
+          candidate.focus();
+        } else {
+          const testId = candidate.getAttribute("data-testid");
+          if (testId) {
+            document.querySelector<HTMLElement>(`[data-testid="${testId}"]`)?.focus();
+          }
+        }
+      }
     };
   }, [isOpen, onClose, returnFocusEl]);
 

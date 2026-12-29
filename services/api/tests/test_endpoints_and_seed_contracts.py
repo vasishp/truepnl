@@ -157,6 +157,21 @@ async def _run_endpoint_suite(tmp_sqlite: Path) -> None:
             assert "MESSAGE_CREATED" in ev_types
             assert "MESSAGE_EDITED" in ev_types
             assert "MESSAGE_DELETED" in ev_types
+            created_ev = next(ev for ev in prf.events if ev.event_type == "MESSAGE_CREATED")
+            edited_ev = next(ev for ev in prf.events if ev.event_type == "MESSAGE_EDITED")
+            assert edited_ev.observed_at_ist > created_ev.observed_at_ist
+
+            prf_1007 = c.TradeTamperAndCostProof.model_validate(
+                (
+                    await client.get(
+                        "/api/v1/channels/tg_1987654321/trades/trd_tg_1987654321_1007_v1/proof"
+                    )
+                ).json()
+            )
+            c_1007 = next(ev for ev in prf_1007.events if ev.event_type == "MESSAGE_CREATED")
+            e_1007 = next(ev for ev in prf_1007.events if ev.event_type == "MESSAGE_EDITED")
+            assert c_1007.observed_at_ist == "2026-03-24T13:30:00+05:30"
+            assert e_1007.observed_at_ist == "2026-03-24T15:00:00+05:30"
             assert all(ev.is_text_masked_for_noforwards is True for ev in prf.events)
             assert all(
                 ev.raw_text_or_masked

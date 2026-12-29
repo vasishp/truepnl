@@ -32,6 +32,7 @@ export interface ChannelSelectorCardsProps {
   readonly onFilterChange?: (nextFilter: ChannelSebiFilter) => void;
   readonly onOpenBotQuickCheck?: () => void;
   readonly onRetry?: () => void;
+  readonly hideInlineDisclaimer?: boolean;
 }
 
 function filterChannels(
@@ -66,6 +67,7 @@ export function ChannelSelectorCards({
   onFilterChange,
   onOpenBotQuickCheck,
   onRetry,
+  hideInlineDisclaimer = false,
 }: ChannelSelectorCardsProps): React.JSX.Element {
   const [internalFilter, setInternalFilter] = useState<ChannelSebiFilter>("ALL");
   const [methodologyOpen, setMethodologyOpen] = useState<boolean>(false);
@@ -448,9 +450,11 @@ export function ChannelSelectorCards({
         )}
       </div>
 
-      <footer className="rounded-lg border border-hairline bg-subtle p-4 text-xs leading-relaxed text-ink-muted">
-        {STATUTORY_DISCLAIMER_TEXT}
-      </footer>
+      {!hideInlineDisclaimer && (
+        <footer className="rounded-lg border border-hairline bg-subtle p-4 text-xs leading-relaxed text-ink-muted">
+          {STATUTORY_DISCLAIMER_TEXT}
+        </footer>
+      )}
     </section>
   );
 }

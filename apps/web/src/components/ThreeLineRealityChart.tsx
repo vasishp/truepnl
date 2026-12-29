@@ -143,7 +143,7 @@ export function ThreeLineRealityChart({
     <section
       aria-labelledby="three-line-chart-heading"
       data-testid="three-line-reality-chart"
-      className="space-y-4 rounded-xl border border-hairline bg-surface p-4 shadow-sm sm:p-6"
+      className="relative space-y-4 overflow-hidden rounded-xl border border-hairline bg-surface p-4 shadow-sm sm:p-6"
     >
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
         <div>
@@ -273,9 +273,9 @@ export function ThreeLineRealityChart({
                 strokeDasharray="4,4"
               />
               <text
-                x={SVG_WIDTH - PAD_RIGHT}
+                x={PAD_LEFT + 8}
                 y={yAt(100000) - 6}
-                textAnchor="end"
+                textAnchor="start"
                 fontSize={10}
                 fill="#334155"
                 className="font-mono"
@@ -383,29 +383,31 @@ export function ThreeLineRealityChart({
         </svg>
       </div>
 
-      <table className="sr-only">
-        <caption>Daily Three-Line Reality Balances Starting From ₹1,00,000</caption>
-        <thead>
-          <tr>
-            <th scope="col">Date (IST)</th>
-            <th scope="col">Tipster Claimed Balance</th>
-            <th scope="col">Realistic Follower Balance</th>
-            <th scope="col">Took Tip and Forgot 15:15 Balance</th>
-            <th scope="col">Peak Open Capital</th>
-          </tr>
-        </thead>
-        <tbody>
-          {series.map((pt) => (
-            <tr key={pt.date_ist}>
-              <td>{pt.date_ist}</td>
-              <td>{formatInr(pt.claimed_balance_inr)}</td>
-              <td>{formatInr(pt.realistic_balance_inr)}</td>
-              <td>{formatInr(pt.forgot_1515_balance_inr)}</td>
-              <td>{formatInr(pt.peak_open_capital_inr)}</td>
+      <div className="sr-only">
+        <table>
+          <caption>Daily Three-Line Reality Balances Starting From ₹1,00,000</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date (IST)</th>
+              <th scope="col">Tipster Claimed Balance</th>
+              <th scope="col">Realistic Follower Balance</th>
+              <th scope="col">Took Tip and Forgot 15:15 Balance</th>
+              <th scope="col">Peak Open Capital</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {series.map((pt) => (
+              <tr key={pt.date_ist}>
+                <td>{pt.date_ist}</td>
+                <td>{formatInr(pt.claimed_balance_inr)}</td>
+                <td>{formatInr(pt.realistic_balance_inr)}</td>
+                <td>{formatInr(pt.forgot_1515_balance_inr)}</td>
+                <td>{formatInr(pt.peak_open_capital_inr)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

@@ -345,8 +345,16 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
     fireEvent.keyDown(chartFocus, { key: "ArrowLeft" });
     expect(screen.getByTestId("chart-crosshair-readout").textContent).toContain("25 Mar 2026");
 
-    const srTable = container.querySelector("table.sr-only");
+    const chartSection = screen.getByTestId("three-line-reality-chart");
+    expect(chartSection.className).toContain("relative");
+    expect(chartSection.className).toContain("overflow-hidden");
+
+    const srTable = container.querySelector("div.sr-only > table");
     expect(srTable).not.toBeNull();
+    expect(srTable?.className ?? "").not.toContain("sr-only");
+
+    const baselineLabel = screen.getByText("₹1,00,000 Baseline");
+    expect(baselineLabel.getAttribute("text-anchor")).toBe("start");
 
     const deliveryBadgeBtns = screen.getAllByText("Physical Delivery Margin Trap");
     if (deliveryBadgeBtns[0]) {
