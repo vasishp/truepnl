@@ -354,7 +354,7 @@ describe("AlertBanners, ForensicScorecardGrid, RupeeSimulatorHero, Chart, and Le
     expect(srTable?.className ?? "").not.toContain("sr-only");
 
     const baselineLabel = screen.getByText("₹1,00,000 Baseline");
-    expect(baselineLabel.getAttribute("text-anchor")).toBe("start");
+    expect(baselineLabel.getAttribute("text-anchor")).toBe("end");
 
     const deliveryBadgeBtns = screen.getAllByText("Physical Delivery Margin Trap");
     if (deliveryBadgeBtns[0]) {

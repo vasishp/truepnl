@@ -273,11 +273,14 @@ export function ThreeLineRealityChart({
                 strokeDasharray="4,4"
               />
               <text
-                x={PAD_LEFT + 8}
+                x={SVG_WIDTH - PAD_RIGHT - 8}
                 y={yAt(100000) - 6}
-                textAnchor="start"
+                textAnchor="end"
                 fontSize={10}
                 fill="#334155"
+                stroke="#FFFFFF"
+                strokeWidth={4}
+                paintOrder="stroke"
                 className="font-mono"
               >
                 ₹1,00,000 Baseline
