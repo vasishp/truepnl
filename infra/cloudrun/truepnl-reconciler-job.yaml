@@ -1,0 +1,66 @@
+apiVersion: run.googleapis.com/v1
+kind: Job
+metadata:
+  name: truepnl-reconciler
+  labels:
+    cloud.googleapis.com/location: asia-south1
+    app.kubernetes.io/part-of: truepnl
+    app.kubernetes.io/component: reconciler
+  annotations:
+    run.googleapis.com/launch-stage: GA
+    run.googleapis.com/description: "TruePnL scheduled market master sync, intraday square-off, EOD 3-line rollup, and WORM Merkle job in asia-south1"
+    truepnl.io/scheduler-timezone: "Asia/Kolkata"
+    truepnl.io/cron-0914-master-sync: "14 9 * * 1-5"
+    truepnl.io/cron-1500-pending-cutoff: "0 15 * * 1-5"
+    truepnl.io/cron-1515-intraday-squareoff: "15 15 * * 1-5"
+    truepnl.io/cron-1529-expiry-settlement: "29 15 * * 1-5"
+    truepnl.io/cron-1531-eod-rollup: "31 15 * * 1-5"
+    truepnl.io/cron-0005-worm-anchor: "5 0 * * *"
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/network-interfaces: '[{"network":"truepnl-vpc","subnetwork":"truepnl-mumbai-subnet"}]'
+        run.googleapis.com/vpc-access-egress: all-traffic
+    spec:
+      taskCount: 1
+      template:
+        spec:
+          maxRetries: 3
+          timeoutSeconds: 600
+          serviceAccountName: sa-reconciler@PROJECT_ID.iam.gserviceaccount.com
+          containers:
+            - name: reconciler
+              image: asia-south1-docker.pkg.dev/PROJECT_ID/truepnl/truepnl-ingestor:v1
+              command:
+                - python
+                - -m
+                - truepnl_telegram.reconciler
+              args:
+                - --mode=eod-rollup
+              env:
+                - name: TRUEPNL_ENV
+                  value: "cloud"
+                - name: TRUEPNL_REGION
+                  value: "asia-south1"
+                - name: TZ
+                  value: "Asia/Kolkata"
+                - name: TRUEPNL_WORM_BUCKET
+                  value: "gs://truepnl-worm-anchors-prod"
+                - name: TRUEPNL_KMS_KEY_NAME
+                  value: "projects/PROJECT_ID/locations/asia-south1/keyRings/user-auth/cryptoKeys/session-kek"
+                - name: UPSTOX_ACCESS_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: upstox-market-data-token
+                      key: "1"
+                - name: BREEZE_SESSION_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: icici-breeze-session-token
+                      key: "1"
+              resources:
+                limits:
+                  cpu: "2"
+                  memory: "2Gi"

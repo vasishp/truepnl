@@ -1,0 +1,69 @@
+apiVersion: run.googleapis.com/v1
+kind: WorkerPool
+metadata:
+  name: truepnl-ingestor
+  labels:
+    cloud.googleapis.com/location: asia-south1
+    app.kubernetes.io/part-of: truepnl
+    app.kubernetes.io/component: ingestor
+  annotations:
+    run.googleapis.com/launch-stage: GA
+    run.googleapis.com/manual-instance-count: "1"
+    run.googleapis.com/description: "TruePnL non-HTTP MTProto Worker Pool in asia-south1 with Direct VPC Cloud NAT and Indian ISP SOCKS5 egress"
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/network-interfaces: '[{"network":"truepnl-vpc","subnetwork":"truepnl-mumbai-subnet"}]'
+        run.googleapis.com/vpc-access-egress: all-traffic
+        truepnl.io/cloud-nat-router: "truepnl-mumbai-router"
+        truepnl.io/cloud-nat-static-ipv4: "truepnl-mumbai-nat-ipv4"
+    spec:
+      serviceAccountName: sa-ingestor@PROJECT_ID.iam.gserviceaccount.com
+      terminationGracePeriodSeconds: 10
+      volumes:
+        - name: isp-socks5-volume
+          secret:
+            secretName: indian-isp-socks5-proxy-pool
+            items:
+              - key: "1"
+                path: proxies.json
+      containers:
+        - name: ingestor
+          image: asia-south1-docker.pkg.dev/PROJECT_ID/truepnl/truepnl-ingestor:v1
+          env:
+            - name: TRUEPNL_ENV
+              value: "cloud"
+            - name: TRUEPNL_REGION
+              value: "asia-south1"
+            - name: TRUEPNL_SHARD_COUNT
+              value: "16"
+            - name: TRUEPNL_LEASE_TTL_MS
+              value: "90000"
+            - name: TRUEPNL_HEARTBEAT_INTERVAL_SEC
+              value: "30"
+            - name: TRUEPNL_SOCKET_DRAIN_COOLDOWN_SEC
+              value: "10"
+            - name: TRUEPNL_ISP_SOCKS5_CONFIG_PATH
+              value: "/var/secrets/isp-socks5/proxies.json"
+            - name: TRUEPNL_KMS_KEY_NAME
+              value: "projects/PROJECT_ID/locations/asia-south1/keyRings/user-auth/cryptoKeys/session-kek"
+            - name: TELEGRAM_API_ID
+              valueFrom:
+                secretKeyRef:
+                  name: telegram-mtproto-api-id
+                  key: "1"
+            - name: TELEGRAM_API_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: telegram-mtproto-api-hash
+                  key: "1"
+          volumeMounts:
+            - name: isp-socks5-volume
+              mountPath: /var/secrets/isp-socks5
+              readOnly: true
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"

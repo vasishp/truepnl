@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function hasActiveChannelLink(channelId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/channel_links/$(channelId))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)/channel_links/$(channelId)).data.status == 'ACTIVE';
+    }
+
+    function isPastEmbargo() {
+      return 'embargo_until' in resource.data
+        && request.time >= resource.data.embargo_until;
+    }
+
+    // User profile and channel link metadata are read-only to the authenticated owner.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create, update, delete: if false;
+
+      match /channel_links/{channelId} {
+        allow read: if isOwner(uid);
+        allow create, update, delete: if false;
+      }
+
+      // KMS-wrapped MTProto session envelopes are inaccessible to all clients.
+      match /secrets/{secretId} {
+        allow read: if false;
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Worker pool shard and fencing token leases are strictly server-internal.
+    match /shard_leases/{shardId} {
+      allow read: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Daily cross-channel RFC 6962 Merkle roots are read-only to signed-in clients.
+    match /daily_merkle_roots/{dateIst} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if false;
+    }
+
+    // Channel audit metadata, rollups, raw events, signals, and trades forbid client writes.
+    match /channels/{channelId} {
+      allow read: if hasActiveChannelLink(channelId);
+      allow create, update, delete: if false;
+
+      match /rollups/{windowId} {
+        allow read: if hasActiveChannelLink(channelId);
+        allow create, update, delete: if false;
+      }
+
+      // Raw events block client reads when noforwards is true and before the 15:45 IST embargo lifts.
+      match /message_events/{eventId} {
+        allow read: if hasActiveChannelLink(channelId)
+          && isPastEmbargo()
+          && resource.data.noforwards == false;
+        allow create, update, delete: if false;
+      }
+
+      match /signals/{signalId} {
+        allow read: if hasActiveChannelLink(channelId)
+          && isPastEmbargo();
+        allow create, update, delete: if false;
+      }
+
+      match /trades/{tradeId} {
+        allow read: if hasActiveChannelLink(channelId)
+          && isPastEmbargo()
+          && resource.data.execution_status == 'CLOSED';
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Default deny on all unmatched paths.
+    match /{document=**} {
+      allow read: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

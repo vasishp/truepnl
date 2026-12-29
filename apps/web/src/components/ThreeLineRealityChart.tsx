@@ -1,0 +1,411 @@
+"use client";
+
+import React, { useState } from "react";
+import type { ReactionLagSec, ThreeLineSeriesPoint } from "@truepnl/contracts";
+import { DESIGN_TOKENS } from "../../tokens/ui-states";
+import {
+  formatInr,
+  formatIstDateTime,
+  formatIstShortDate,
+  formatSignedInr,
+} from "../lib/formatters";
+
+export interface ThreeLineRealityChartProps {
+  readonly series: readonly ThreeLineSeriesPoint[];
+  readonly reactionLagSec?: ReactionLagSec;
+}
+
+const SVG_WIDTH = 800;
+const SVG_HEIGHT = 320;
+const PAD_LEFT = 88;
+const PAD_RIGHT = 24;
+const PAD_TOP = 24;
+const PAD_BOTTOM = 40;
+const PLOT_W = SVG_WIDTH - PAD_LEFT - PAD_RIGHT;
+const PLOT_H = SVG_HEIGHT - PAD_TOP - PAD_BOTTOM;
+
+export function ThreeLineRealityChart({
+  series,
+  reactionLagSec = 60,
+}: ThreeLineRealityChartProps): React.JSX.Element {
+  const [activeIndex, setActiveIndex] = useState<number>(() =>
+    series.length > 0 ? series.length - 1 : 0,
+  );
+
+  if (series.length === 0) {
+    return (
+      <section
+        aria-label="Three-Line Reality Chart"
+        data-testid="three-line-chart-empty"
+        className="rounded-xl border border-hairline bg-surface p-6 text-sm text-ink-secondary"
+      >
+        Zero daily equity curve points available for the selected audit window.
+      </section>
+    );
+  }
+
+  const clampedIdx = Math.min(Math.max(0, activeIndex), series.length - 1);
+  const activePoint = series[clampedIdx] ?? series[0];
+
+  const allValues: number[] = [100000];
+  for (const pt of series) {
+    allValues.push(
+      pt.claimed_balance_inr,
+      pt.realistic_balance_inr,
+      pt.forgot_1515_balance_inr,
+    );
+  }
+  const rawMin = Math.min(...allValues);
+  const rawMax = Math.max(...allValues);
+  const span = Math.max(4000, rawMax - rawMin);
+  const yMin = Math.floor((rawMin - span * 0.1) / 1000) * 1000;
+  const yMax = Math.ceil((rawMax + span * 0.1) / 1000) * 1000;
+  const yRange = Math.max(1000, yMax - yMin);
+
+  const xAt = (idx: number): number => {
+    if (series.length === 1) {
+      return PAD_LEFT + PLOT_W / 2;
+    }
+    return PAD_LEFT + (idx / (series.length - 1)) * PLOT_W;
+  };
+
+  const yAt = (val: number): number =>
+    PAD_TOP + PLOT_H - ((val - yMin) / yRange) * PLOT_H;
+
+  const lastPt = series[series.length - 1];
+  const realisticIsPositive = (lastPt?.realistic_balance_inr ?? 100000) >= 100000;
+  const realisticStroke = realisticIsPositive
+    ? DESIGN_TOKENS.threeLineStyles.realisticPos.stroke
+    : DESIGN_TOKENS.threeLineStyles.realisticNeg.stroke;
+
+  const claimedPolyline = series
+    .map((pt, i) => `${xAt(i).toFixed(1)},${yAt(pt.claimed_balance_inr).toFixed(1)}`)
+    .join(" ");
+  const realisticPolyline = series
+    .map((pt, i) => `${xAt(i).toFixed(1)},${yAt(pt.realistic_balance_inr).toFixed(1)}`)
+    .join(" ");
+  const forgotPolyline = series
+    .map((pt, i) => `${xAt(i).toFixed(1)},${yAt(pt.forgot_1515_balance_inr).toFixed(1)}`)
+    .join(" ");
+
+  const areaPathPoints: string[] = [];
+  series.forEach((pt, i) => {
+    areaPathPoints.push(`${xAt(i).toFixed(1)},${yAt(pt.claimed_balance_inr).toFixed(1)}`);
+  });
+  for (let i = series.length - 1; i >= 0; i -= 1) {
+    const pt = series[i];
+    if (pt !== undefined) {
+      areaPathPoints.push(
+        `${xAt(i).toFixed(1)},${yAt(pt.forgot_1515_balance_inr).toFixed(1)}`,
+      );
+    }
+  }
+
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => Math.round(yMin + t * yRange));
+  const markerStride = Math.max(1, Math.ceil(series.length / 12));
+  const xTickIndices: number[] = [];
+  const xStride = Math.max(1, Math.ceil(series.length / 5));
+  for (let i = 0; i < series.length; i += xStride) {
+    xTickIndices.push(i);
+  }
+  if (xTickIndices[xTickIndices.length - 1] !== series.length - 1) {
+    xTickIndices.push(series.length - 1);
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>): void => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveIndex((prev) => Math.max(0, prev - 1));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveIndex((prev) => Math.min(series.length - 1, prev + 1));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActiveIndex(series.length - 1);
+    }
+  };
+
+  const handlePointerMove = (e: React.MouseEvent<SVGSVGElement>): void => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0 || series.length <= 1) return;
+    const svgX = ((e.clientX - rect.left) / rect.width) * SVG_WIDTH;
+    const ratio = Math.min(1, Math.max(0, (svgX - PAD_LEFT) / PLOT_W));
+    const idx = Math.round(ratio * (series.length - 1));
+    setActiveIndex(idx);
+  };
+
+  const lagLabel = reactionLagSec === 180 ? "t+3m" : `t+${reactionLagSec}s`;
+
+  return (
+    <section
+      aria-labelledby="three-line-chart-heading"
+      data-testid="three-line-reality-chart"
+      className="space-y-4 rounded-xl border border-hairline bg-surface p-4 shadow-sm sm:p-6"
+    >
+      <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+        <div>
+          <h2 id="three-line-chart-heading" className="text-base font-bold text-ink-primary">
+            Three-Line Reality Equity Curve (Starting ₹1,00,000)
+          </h2>
+          <p className="text-xs text-ink-muted">
+            Hover or focus chart and press Left or Right arrow keys to inspect daily IST balances
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-ink-secondary">
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 rounded-full border-2 border-chart-claimed bg-surface"
+            />
+            <span>Claimed (t+0s, dashed)</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 rotate-45"
+              style={{ backgroundColor: realisticStroke }}
+            />
+            <span>Realistic ({lagLabel}, diamond)</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 bg-chart-forgot"
+            />
+            <span>Forgot (15:15 IST, square)</span>
+          </span>
+        </div>
+      </div>
+
+      {activePoint !== undefined && (
+        <div
+          aria-live="polite"
+          data-testid="chart-crosshair-readout"
+          className="grid grid-cols-2 gap-2 rounded-lg border border-hairline bg-subtle px-3.5 py-2.5 text-xs sm:grid-cols-4"
+        >
+          <div>
+            <span className="block text-[11px] text-ink-muted">Date (IST)</span>
+            <strong className="font-mono text-ink-primary tabular-nums">
+              {formatIstDateTime(activePoint.date_ist)}
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[11px] text-ink-muted">Line 1: Claimed</span>
+            <strong className="font-mono text-ink-secondary tabular-nums">
+              {formatInr(activePoint.claimed_balance_inr)} (
+              {formatSignedInr(activePoint.claimed_balance_inr - 100000)})
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[11px] text-ink-muted">Line 2: Realistic</span>
+            <strong
+              className="font-mono tabular-nums"
+              style={{ color: realisticStroke }}
+            >
+              {formatInr(activePoint.realistic_balance_inr)} (
+              {formatSignedInr(activePoint.realistic_balance_inr - 100000)})
+            </strong>
+          </div>
+          <div>
+            <span className="block text-[11px] text-ink-muted">Line 3: Forgot 15:15</span>
+            <strong className="font-mono text-chart-forgot tabular-nums">
+              {formatInr(activePoint.forgot_1515_balance_inr)} (
+              {formatSignedInr(activePoint.forgot_1515_balance_inr - 100000)})
+            </strong>
+          </div>
+        </div>
+      )}
+
+      <div
+        tabIndex={0}
+        role="application"
+        aria-label="Interactive Three-Line Reality Equity Chart. Use Left and Right arrow keys to move across dates."
+        data-testid="chart-interactive-focus"
+        onKeyDown={handleKeyDown}
+        className="rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        <svg
+          viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
+          onMouseMove={handlePointerMove}
+          className="h-auto w-full select-none overflow-visible"
+          role="img"
+          aria-label="SVG comparison of Tipster Claimed, Realistic Follower, and Took Tip and Forgot rupee curves"
+        >
+          {yTicks.map((tickVal) => {
+            const y = yAt(tickVal);
+            return (
+              <g key={tickVal}>
+                <line
+                  x1={PAD_LEFT}
+                  y1={y}
+                  x2={SVG_WIDTH - PAD_RIGHT}
+                  y2={y}
+                  stroke="#E2E8F0"
+                  strokeWidth={1}
+                />
+                <text
+                  x={PAD_LEFT - 10}
+                  y={y + 4}
+                  textAnchor="end"
+                  fontSize={11}
+                  fill="#475569"
+                  className="font-mono tabular-nums"
+                >
+                  {formatInr(tickVal)}
+                </text>
+              </g>
+            );
+          })}
+
+          {100000 >= yMin && 100000 <= yMax && (
+            <g>
+              <line
+                x1={PAD_LEFT}
+                y1={yAt(100000)}
+                x2={SVG_WIDTH - PAD_RIGHT}
+                y2={yAt(100000)}
+                stroke="#94A3B8"
+                strokeWidth={1.5}
+                strokeDasharray="4,4"
+              />
+              <text
+                x={SVG_WIDTH - PAD_RIGHT}
+                y={yAt(100000) - 6}
+                textAnchor="end"
+                fontSize={10}
+                fill="#334155"
+                className="font-mono"
+              >
+                ₹1,00,000 Baseline
+              </text>
+            </g>
+          )}
+
+          {series.length > 1 && (
+            <polygon
+              points={areaPathPoints.join(" ")}
+              fill={DESIGN_TOKENS.threeLineStyles.forgot1515.fillArea}
+            />
+          )}
+
+          {series.length > 1 && (
+            <>
+              <polyline
+                fill="none"
+                stroke={DESIGN_TOKENS.threeLineStyles.claimed.stroke}
+                strokeWidth={DESIGN_TOKENS.threeLineStyles.claimed.strokeWidth}
+                strokeDasharray={DESIGN_TOKENS.threeLineStyles.claimed.strokeDasharray}
+                points={claimedPolyline}
+              />
+              <polyline
+                fill="none"
+                stroke={realisticStroke}
+                strokeWidth={DESIGN_TOKENS.threeLineStyles.realisticPos.strokeWidth}
+                points={realisticPolyline}
+              />
+              <polyline
+                fill="none"
+                stroke={DESIGN_TOKENS.threeLineStyles.forgot1515.stroke}
+                strokeWidth={DESIGN_TOKENS.threeLineStyles.forgot1515.strokeWidth}
+                points={forgotPolyline}
+              />
+            </>
+          )}
+
+          {activePoint !== undefined && (
+            <line
+              x1={xAt(clampedIdx)}
+              y1={PAD_TOP}
+              x2={xAt(clampedIdx)}
+              y2={SVG_HEIGHT - PAD_BOTTOM}
+              stroke="#0F172A"
+              strokeWidth={1}
+              strokeDasharray="2,2"
+            />
+          )}
+
+          {series.map((pt, i) => {
+            if (i % markerStride !== 0 && i !== series.length - 1 && i !== clampedIdx) {
+              return null;
+            }
+            const cx = xAt(i);
+            const cyClaimed = yAt(pt.claimed_balance_inr);
+            const cyRealistic = yAt(pt.realistic_balance_inr);
+            const cyForgot = yAt(pt.forgot_1515_balance_inr);
+            const r = i === clampedIdx ? 4.5 : 3.2;
+
+            return (
+              <g key={pt.date_ist}>
+                <circle
+                  cx={cx}
+                  cy={cyClaimed}
+                  r={r}
+                  fill="#FFFFFF"
+                  stroke={DESIGN_TOKENS.threeLineStyles.claimed.stroke}
+                  strokeWidth={2}
+                />
+                <polygon
+                  points={`${cx},${cyRealistic - (r + 1)} ${cx + (r + 1)},${cyRealistic} ${cx},${cyRealistic + (r + 1)} ${cx - (r + 1)},${cyRealistic}`}
+                  fill={realisticStroke}
+                />
+                <rect
+                  x={cx - r}
+                  y={cyForgot - r}
+                  width={r * 2}
+                  height={r * 2}
+                  fill={DESIGN_TOKENS.threeLineStyles.forgot1515.stroke}
+                />
+              </g>
+            );
+          })}
+
+          {xTickIndices.map((idx) => {
+            const pt = series[idx];
+            if (!pt) return null;
+            return (
+              <text
+                key={pt.date_ist}
+                x={xAt(idx)}
+                y={SVG_HEIGHT - 12}
+                textAnchor="middle"
+                fontSize={11}
+                fill="#475569"
+                className="font-mono tabular-nums"
+              >
+                {formatIstShortDate(pt.date_ist)}
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+
+      <table className="sr-only">
+        <caption>Daily Three-Line Reality Balances Starting From ₹1,00,000</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date (IST)</th>
+            <th scope="col">Tipster Claimed Balance</th>
+            <th scope="col">Realistic Follower Balance</th>
+            <th scope="col">Took Tip and Forgot 15:15 Balance</th>
+            <th scope="col">Peak Open Capital</th>
+          </tr>
+        </thead>
+        <tbody>
+          {series.map((pt) => (
+            <tr key={pt.date_ist}>
+              <td>{pt.date_ist}</td>
+              <td>{formatInr(pt.claimed_balance_inr)}</td>
+              <td>{formatInr(pt.realistic_balance_inr)}</td>
+              <td>{formatInr(pt.forgot_1515_balance_inr)}</td>
+              <td>{formatInr(pt.peak_open_capital_inr)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}

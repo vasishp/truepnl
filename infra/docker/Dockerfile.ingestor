@@ -1,0 +1,56 @@
+# syntax=docker/dockerfile:1.7
+FROM python:3.12-slim AS builder
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /build
+
+RUN python -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY pyproject.toml ./pyproject.toml
+COPY packages/contracts ./packages/contracts
+
+RUN pip install --upgrade pip setuptools wheel && \
+    pip install \
+      "pydantic>=2.7" \
+      "httpx>=0.27" \
+      "cryptography>=42.0" \
+      "telethon>=1.36" \
+      "PySocks>=1.7.1" \
+      "google-genai" \
+      "google-cloud-firestore>=2.16" \
+      "google-cloud-kms>=2.24" \
+      "google-cloud-pubsub>=2.21" \
+      "google-cloud-secret-manager>=2.20" \
+      "google-cloud-storage>=2.17"
+
+FROM python:3.12-slim AS runtime
+
+RUN groupadd --system --gid 10001 nonroot && \
+    useradd --system --uid 10001 --gid nonroot --no-create-home nonroot
+
+WORKDIR /app
+
+COPY --from=builder /opt/venv /opt/venv
+COPY --chown=nonroot:nonroot packages/contracts /app/packages/contracts
+COPY --chown=nonroot:nonroot packages/quant_engine /app/packages/quant_engine
+COPY --chown=nonroot:nonroot packages/parser_fsm /app/packages/parser_fsm
+COPY --chown=nonroot:nonroot packages/telegram_archive /app/packages/telegram_archive
+
+ENV PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH="/app/packages/contracts/py:/app/packages/quant_engine:/app/packages/parser_fsm:/app/packages/telegram_archive" \
+    TRUEPNL_ENV="cloud" \
+    TRUEPNL_REGION="asia-south1" \
+    TRUEPNL_SHARD_COUNT="16" \
+    TRUEPNL_SOCKET_DRAIN_COOLDOWN_SEC="10"
+
+# Cloud Run Worker Pool workload runs outbound MTProto streams without a public HTTP port.
+USER nonroot
+
+ENTRYPOINT ["python", "-m", "truepnl_telegram"]

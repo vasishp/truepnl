@@ -1,0 +1,13 @@
+# Custom GCP IAM role definition for gcloud iam roles create archiveWriter.
+# Strictly excludes datastore.entities.delete and datastore.entities.update
+# so append-only archive writers cannot mutate or erase historical Firestore records.
+title: "TruePnL Append-Only Archive Writer"
+description: "Append-only Firestore custom IAM role for message_events, signals, trades, and daily_merkle_roots creation in asia-south1 without update or delete permissions."
+stage: "GA"
+includedPermissions:
+  - datastore.databases.get
+  - datastore.entities.create
+  - datastore.entities.get
+  - datastore.entities.list
+  - datastore.indexes.get
+  - datastore.indexes.list

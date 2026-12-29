@@ -1,0 +1,88 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: truepnl-api
+  labels:
+    cloud.googleapis.com/location: asia-south1
+    app.kubernetes.io/part-of: truepnl
+    app.kubernetes.io/component: api
+  annotations:
+    run.googleapis.com/ingress: all
+    run.googleapis.com/description: "TruePnL FastAPI read/write BFF and 15:45 IST SEBI embargo boundary in asia-south1 Mumbai"
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "20"
+        run.googleapis.com/cpu-throttling: "true"
+        run.googleapis.com/execution-environment: gen2
+        run.googleapis.com/startup-cpu-boost: "true"
+        run.googleapis.com/network-interfaces: '[{"network":"truepnl-vpc","subnetwork":"truepnl-mumbai-subnet"}]'
+        run.googleapis.com/vpc-access-egress: private-ranges-only
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 30
+      serviceAccountName: sa-api@PROJECT_ID.iam.gserviceaccount.com
+      containers:
+        - name: api
+          image: asia-south1-docker.pkg.dev/PROJECT_ID/truepnl/truepnl-api:v1
+          ports:
+            - name: http1
+              containerPort: 8080
+          env:
+            - name: TRUEPNL_ENV
+              value: "cloud"
+            - name: TRUEPNL_REGION
+              value: "asia-south1"
+            - name: TRUEPNL_FIRESTORE_DATABASE
+              value: "(default)"
+            - name: TRUEPNL_VERTEX_LOCATION
+              value: "asia-south1"
+            - name: TRUEPNL_WORM_BUCKET
+              value: "gs://truepnl-worm-anchors-prod"
+            - name: TRUEPNL_KMS_KEY_NAME
+              value: "projects/PROJECT_ID/locations/asia-south1/keyRings/user-auth/cryptoKeys/session-kek"
+            - name: TRUEPNL_CORS_ORIGINS
+              value: "https://truepnl.in,https://www.truepnl.in"
+            - name: TELEGRAM_API_ID
+              valueFrom:
+                secretKeyRef:
+                  name: telegram-mtproto-api-id
+                  key: "1"
+            - name: TELEGRAM_API_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: telegram-mtproto-api-hash
+                  key: "1"
+            - name: TELEGRAM_BOT_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: telegram-bot-webhook-secret
+                  key: "1"
+            - name: UPSTOX_ACCESS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: upstox-market-data-token
+                  key: "1"
+            - name: BREEZE_SESSION_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: icici-breeze-session-token
+                  key: "1"
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          startupProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8080
+            periodSeconds: 15

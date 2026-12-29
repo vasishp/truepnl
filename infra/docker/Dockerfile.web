@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1.7
+FROM node:22-alpine AS deps
+
+WORKDIR /repo/apps/web
+COPY apps/web/package.json apps/web/package-lock.json ./
+RUN npm ci
+
+FROM node:22-alpine AS builder
+
+WORKDIR /repo
+COPY --from=deps /repo/apps/web/node_modules ./apps/web/node_modules
+COPY packages/contracts/ts ./packages/contracts/ts
+COPY apps/web ./apps/web
+
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    NODE_ENV=production \
+    NEXT_STANDALONE=1
+
+RUN npm --prefix apps/web run build
+
+FROM node:22-alpine AS runtime
+
+RUN addgroup -S -g 10001 nonroot && \
+    adduser -S -u 10001 -G nonroot nonroot
+
+WORKDIR /app
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    NEXT_STANDALONE=1 \
+    HOSTNAME=0.0.0.0 \
+    PORT=8080
+
+COPY --from=builder --chown=nonroot:nonroot /repo/apps/web/.next/standalone ./
+COPY --from=builder --chown=nonroot:nonroot /repo/apps/web/.next/static ./apps/web/.next/static
+COPY --from=builder --chown=nonroot:nonroot /repo/apps/web/public ./apps/web/public
+
+EXPOSE 8080
+
+USER nonroot
+
+CMD ["sh", "-c", "if [ -f /app/apps/web/server.js ]; then exec node /app/apps/web/server.js; else exec node /app/server.js; fi"]
