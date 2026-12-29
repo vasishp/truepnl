@@ -1,0 +1,278 @@
+{
+  "$defs": {
+    "RawTelegramEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^tg_[1-9][0-9]{4,18}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "event_id": {
+          "pattern": "^([1-9][0-9]*_(MESSAGE_CREATED|MESSAGE_DELETED)_0|[1-9][0-9]*_MESSAGE_EDITED_[1-9][0-9]*|0_AUDIT_GAP_DETECTED_[1-9][0-9]*|0_CHANNEL_BIO_UPDATED_[0-9]+_[0-9a-f]{12})$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "MESSAGE_CREATED",
+            "MESSAGE_EDITED",
+            "MESSAGE_DELETED",
+            "AUDIT_GAP_DETECTED",
+            "CHANNEL_BIO_UPDATED"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "forward_date": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forward Date"
+        },
+        "forward_from_channel_id": {
+          "anyOf": [
+            {
+              "pattern": "^tg_[1-9][0-9]{4,18}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forward From Channel Id"
+        },
+        "forward_from_msg_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Forward From Msg Id"
+        },
+        "grouped_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grouped Id"
+        },
+        "ingestion_tier": {
+          "default": "TIER_A_PUBLIC_POOL",
+          "enum": [
+            "TIER_A_PUBLIC_POOL",
+            "TIER_B_BOT_FORWARD",
+            "TIER_C_SCOPED_VIP_MTPROTO"
+          ],
+          "title": "Ingestion Tier",
+          "type": "string"
+        },
+        "is_forwarded": {
+          "default": false,
+          "title": "Is Forwarded",
+          "type": "boolean"
+        },
+        "media_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Sha256"
+        },
+        "media_type": {
+          "default": "NONE",
+          "enum": [
+            "NONE",
+            "TEXT",
+            "PHOTO",
+            "VOICE",
+            "VIDEO_NOTE",
+            "AUDIO",
+            "VIDEO",
+            "DOCUMENT",
+            "STICKER",
+            "POLL",
+            "WEB_PAGE"
+          ],
+          "title": "Media Type",
+          "type": "string"
+        },
+        "noforwards": {
+          "default": false,
+          "title": "Noforwards",
+          "type": "boolean"
+        },
+        "pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pts"
+        },
+        "raw_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Text"
+        },
+        "reply_to_msg_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reply To Msg Id"
+        },
+        "server_ingested_at_ist": {
+          "title": "Server Ingested At Ist",
+          "type": "string"
+        },
+        "server_ingested_at_ms": {
+          "title": "Server Ingested At Ms",
+          "type": "integer"
+        },
+        "sticker_emoji": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sticker Emoji"
+        },
+        "telegram_date": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Telegram Date"
+        },
+        "telegram_edit_date": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Telegram Edit Date"
+        },
+        "telegram_msg_id": {
+          "title": "Telegram Msg Id",
+          "type": "integer"
+        },
+        "verification_tier": {
+          "default": "LIVE_STREAM_VERIFIED",
+          "enum": [
+            "LIVE_STREAM_VERIFIED",
+            "GAP_RECOVERED_BACKFILL",
+            "HISTORICAL_BACKFILL_UNWITNESSED",
+            "BOT_FORWARD_SPOT_CHECK",
+            "BOT_FORWARD_UNATTESTED_ORIGIN"
+          ],
+          "title": "Verification Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "event_id",
+        "telegram_msg_id",
+        "event_type",
+        "server_ingested_at_ist",
+        "server_ingested_at_ms"
+      ],
+      "title": "RawTelegramEvent",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "channel_id": {
+      "pattern": "^tg_[1-9][0-9]{4,18}$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/RawTelegramEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "handle": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Handle"
+    },
+    "noforwards_default": {
+      "title": "Noforwards Default",
+      "type": "boolean"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    }
+  },
+  "required": [
+    "channel_id",
+    "title",
+    "handle",
+    "noforwards_default",
+    "events"
+  ],
+  "title": "SeedChannelBundle",
+  "type": "object"
+}

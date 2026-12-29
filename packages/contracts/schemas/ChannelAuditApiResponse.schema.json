@@ -1,0 +1,880 @@
+{
+  "$defs": {
+    "Badge1EditDelete": {
+      "additionalProperties": false,
+      "properties": {
+        "deleted_losing_count": {
+          "title": "Deleted Losing Count",
+          "type": "integer"
+        },
+        "deleted_signal_count": {
+          "title": "Deleted Signal Count",
+          "type": "integer"
+        },
+        "edit_delete_rate_pct": {
+          "title": "Edit Delete Rate Pct",
+          "type": "number"
+        },
+        "retroactive_edit_count": {
+          "title": "Retroactive Edit Count",
+          "type": "integer"
+        },
+        "total_audited_signals": {
+          "title": "Total Audited Signals",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "edit_delete_rate_pct",
+        "retroactive_edit_count",
+        "deleted_signal_count",
+        "deleted_losing_count",
+        "total_audited_signals"
+      ],
+      "title": "Badge1EditDelete",
+      "type": "object"
+    },
+    "Badge2FakePrice": {
+      "additionalProperties": false,
+      "properties": {
+        "fake_price_count": {
+          "title": "Fake Price Count",
+          "type": "integer"
+        },
+        "fake_price_mismatch_pct": {
+          "title": "Fake Price Mismatch Pct",
+          "type": "number"
+        },
+        "mean_entry_inflation_inr": {
+          "title": "Mean Entry Inflation Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fake_price_mismatch_pct",
+        "fake_price_count",
+        "mean_entry_inflation_inr"
+      ],
+      "title": "Badge2FakePrice",
+      "type": "object"
+    },
+    "Badge3NoSlHeroZero": {
+      "additionalProperties": false,
+      "properties": {
+        "averaging_down_no_sl_count": {
+          "title": "Averaging Down No Sl Count",
+          "type": "integer"
+        },
+        "hero_zero_count": {
+          "title": "Hero Zero Count",
+          "type": "integer"
+        },
+        "missing_expiry_quarantine_count": {
+          "title": "Missing Expiry Quarantine Count",
+          "type": "integer"
+        },
+        "missing_sl_count": {
+          "title": "Missing Sl Count",
+          "type": "integer"
+        },
+        "no_sl_or_hero_zero_ratio_pct": {
+          "title": "No Sl Or Hero Zero Ratio Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "no_sl_or_hero_zero_ratio_pct",
+        "missing_sl_count",
+        "hero_zero_count",
+        "averaging_down_no_sl_count",
+        "missing_expiry_quarantine_count"
+      ],
+      "title": "Badge3NoSlHeroZero",
+      "type": "object"
+    },
+    "Badge4BrokerageBurn": {
+      "additionalProperties": false,
+      "properties": {
+        "calls_per_trading_day": {
+          "title": "Calls Per Trading Day",
+          "type": "number"
+        },
+        "has_affiliate_demat_link": {
+          "title": "Has Affiliate Demat Link",
+          "type": "boolean"
+        },
+        "tax_and_brokerage_burn_inr": {
+          "title": "Tax And Brokerage Burn Inr",
+          "type": "number"
+        },
+        "tax_and_brokerage_burn_pct_of_100k": {
+          "title": "Tax And Brokerage Burn Pct Of 100K",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tax_and_brokerage_burn_pct_of_100k",
+        "tax_and_brokerage_burn_inr",
+        "calls_per_trading_day",
+        "has_affiliate_demat_link"
+      ],
+      "title": "Badge4BrokerageBurn",
+      "type": "object"
+    },
+    "Badge5ScamAndSebi": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_sebi_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Claimed Sebi Id"
+        },
+        "detected_upi_handles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detected Upi Handles",
+          "type": "array"
+        },
+        "malicious_apk_count": {
+          "title": "Malicious Apk Count",
+          "type": "integer"
+        },
+        "non_valid_upi_count": {
+          "title": "Non Valid Upi Count",
+          "type": "integer"
+        },
+        "registered_entity_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Registered Entity Name"
+        },
+        "sebi_status": {
+          "enum": [
+            "UNREGISTERED",
+            "REGISTRY_MATCH",
+            "SEBI_IMPERSONATION_MISMATCH"
+          ],
+          "title": "Sebi Status",
+          "type": "string"
+        },
+        "vip_paywall_domains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vip Paywall Domains",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sebi_status",
+        "claimed_sebi_id",
+        "registered_entity_name",
+        "malicious_apk_count",
+        "non_valid_upi_count",
+        "detected_upi_handles",
+        "vip_paywall_domains"
+      ],
+      "title": "Badge5ScamAndSebi",
+      "type": "object"
+    },
+    "EmbargoedIntradayTradeRow": {
+      "additionalProperties": false,
+      "properties": {
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "embargo_until_ist": {
+          "title": "Embargo Until Ist",
+          "type": "string"
+        },
+        "kind": {
+          "const": "EMBARGOED_INTRADAY_TRADE",
+          "default": "EMBARGOED_INTRADAY_TRADE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        },
+        "signal_ts_ist": {
+          "title": "Signal Ts Ist",
+          "type": "string"
+        },
+        "trade_id": {
+          "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Trade Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trade_id",
+        "signal_ts_ist",
+        "embargo_until_ist",
+        "segment",
+        "danger_badges"
+      ],
+      "title": "EmbargoedIntradayTradeRow",
+      "type": "object"
+    },
+    "EmptyChannelAuditResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^tg_[1-9][0-9]{4,18}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Handle"
+        },
+        "last_ingested_at_ist": {
+          "title": "Last Ingested At Ist",
+          "type": "string"
+        },
+        "latest_chain_head_sha256": {
+          "title": "Latest Chain Head Sha256",
+          "type": "string"
+        },
+        "message_events_count": {
+          "title": "Message Events Count",
+          "type": "integer"
+        },
+        "sebi_status": {
+          "enum": [
+            "UNREGISTERED",
+            "REGISTRY_MATCH",
+            "SEBI_IMPERSONATION_MISMATCH"
+          ],
+          "title": "Sebi Status",
+          "type": "string"
+        },
+        "status": {
+          "const": "EMPTY_CHANNEL",
+          "default": "EMPTY_CHANNEL",
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "title",
+        "handle",
+        "sebi_status",
+        "last_ingested_at_ist",
+        "message_events_count",
+        "latest_chain_head_sha256"
+      ],
+      "title": "EmptyChannelAuditResponse",
+      "type": "object"
+    },
+    "ForensicScorecard5Badges": {
+      "additionalProperties": false,
+      "properties": {
+        "badge_1_edit_delete": {
+          "$ref": "#/$defs/Badge1EditDelete"
+        },
+        "badge_2_fake_price": {
+          "$ref": "#/$defs/Badge2FakePrice"
+        },
+        "badge_3_no_sl_hero_zero": {
+          "$ref": "#/$defs/Badge3NoSlHeroZero"
+        },
+        "badge_4_brokerage_burn": {
+          "$ref": "#/$defs/Badge4BrokerageBurn"
+        },
+        "badge_5_scam_and_sebi": {
+          "$ref": "#/$defs/Badge5ScamAndSebi"
+        }
+      },
+      "required": [
+        "badge_1_edit_delete",
+        "badge_2_fake_price",
+        "badge_3_no_sl_hero_zero",
+        "badge_4_brokerage_burn",
+        "badge_5_scam_and_sebi"
+      ],
+      "title": "ForensicScorecard5Badges",
+      "type": "object"
+    },
+    "PopulatedChannelAuditResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^tg_[1-9][0-9]{4,18}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "danger_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ]
+          },
+          "title": "Danger Counts",
+          "type": "object"
+        },
+        "effective_joined_at_ist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Effective Joined At Ist"
+        },
+        "embargoed_open_trades_count": {
+          "title": "Embargoed Open Trades Count",
+          "type": "integer"
+        },
+        "exclude_no_sl": {
+          "title": "Exclude No Sl",
+          "type": "boolean"
+        },
+        "forensic_5_badges": {
+          "$ref": "#/$defs/ForensicScorecard5Badges"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Handle"
+        },
+        "has_stream_gap_warning": {
+          "title": "Has Stream Gap Warning",
+          "type": "boolean"
+        },
+        "is_demo_seed": {
+          "title": "Is Demo Seed",
+          "type": "boolean"
+        },
+        "is_user_linked": {
+          "title": "Is User Linked",
+          "type": "boolean"
+        },
+        "latest_chain_head_sha256": {
+          "title": "Latest Chain Head Sha256",
+          "type": "string"
+        },
+        "max_drawdown_forgot_pct": {
+          "title": "Max Drawdown Forgot Pct",
+          "type": "number"
+        },
+        "max_drawdown_realistic_pct": {
+          "title": "Max Drawdown Realistic Pct",
+          "type": "number"
+        },
+        "reaction_lag_sec": {
+          "enum": [
+            30,
+            60,
+            180
+          ],
+          "title": "Reaction Lag Sec",
+          "type": "integer"
+        },
+        "rupee_simulator_100k": {
+          "$ref": "#/$defs/RupeeSimulator100k"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/ThreeLineSeriesPoint"
+          },
+          "title": "Series",
+          "type": "array"
+        },
+        "status": {
+          "const": "POPULATED_AUDIT",
+          "default": "POPULATED_AUDIT",
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "trades": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "EMBARGOED_INTRADAY_TRADE": "#/$defs/EmbargoedIntradayTradeRow",
+                "SETTLED_INSPECTABLE_TRADE": "#/$defs/SettledInspectableTradeRow"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/EmbargoedIntradayTradeRow"
+              },
+              {
+                "$ref": "#/$defs/SettledInspectableTradeRow"
+              }
+            ]
+          },
+          "title": "Trades",
+          "type": "array"
+        },
+        "unparsed_media": {
+          "$ref": "#/$defs/UnparsedMediaTelemetry"
+        },
+        "window": {
+          "enum": [
+            "7d",
+            "30d",
+            "90d",
+            "Q1",
+            "Q2",
+            "last_100_trades",
+            "since_joined"
+          ],
+          "title": "Window",
+          "type": "string"
+        },
+        "worm_merkle_root_sha256": {
+          "title": "Worm Merkle Root Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "title",
+        "handle",
+        "is_demo_seed",
+        "is_user_linked",
+        "window",
+        "effective_joined_at_ist",
+        "reaction_lag_sec",
+        "exclude_no_sl",
+        "embargoed_open_trades_count",
+        "has_stream_gap_warning",
+        "latest_chain_head_sha256",
+        "worm_merkle_root_sha256",
+        "rupee_simulator_100k",
+        "max_drawdown_realistic_pct",
+        "max_drawdown_forgot_pct",
+        "series",
+        "forensic_5_badges",
+        "unparsed_media",
+        "danger_counts",
+        "trades"
+      ],
+      "title": "PopulatedChannelAuditResponse",
+      "type": "object"
+    },
+    "RupeeSimulator100k": {
+      "additionalProperties": false,
+      "properties": {
+        "brokerage_and_statutory_tax_burn_inr": {
+          "title": "Brokerage And Statutory Tax Burn Inr",
+          "type": "number"
+        },
+        "claimed_ending_inr": {
+          "title": "Claimed Ending Inr",
+          "type": "number"
+        },
+        "effective_capital_denom_inr": {
+          "title": "Effective Capital Denom Inr",
+          "type": "number"
+        },
+        "lag_and_slippage_loss_inr": {
+          "title": "Lag And Slippage Loss Inr",
+          "type": "number"
+        },
+        "missed_chat_exit_and_theta_loss_inr": {
+          "title": "Missed Chat Exit And Theta Loss Inr",
+          "type": "number"
+        },
+        "realistic_180s_ending_inr": {
+          "title": "Realistic 180S Ending Inr",
+          "type": "number"
+        },
+        "realistic_30s_ending_inr": {
+          "title": "Realistic 30S Ending Inr",
+          "type": "number"
+        },
+        "realistic_60s_ending_inr": {
+          "title": "Realistic 60S Ending Inr",
+          "type": "number"
+        },
+        "reconciliation_residual_inr": {
+          "title": "Reconciliation Residual Inr",
+          "type": "number"
+        },
+        "selected_lag_sec": {
+          "enum": [
+            30,
+            60,
+            180
+          ],
+          "title": "Selected Lag Sec",
+          "type": "integer"
+        },
+        "selected_realistic_ending_inr": {
+          "title": "Selected Realistic Ending Inr",
+          "type": "number"
+        },
+        "starting_inr": {
+          "const": 100000,
+          "default": 100000,
+          "title": "Starting Inr",
+          "type": "integer"
+        },
+        "took_and_forgot_1515_ending_inr": {
+          "title": "Took And Forgot 1515 Ending Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "effective_capital_denom_inr",
+        "selected_lag_sec",
+        "claimed_ending_inr",
+        "selected_realistic_ending_inr",
+        "realistic_30s_ending_inr",
+        "realistic_60s_ending_inr",
+        "realistic_180s_ending_inr",
+        "took_and_forgot_1515_ending_inr",
+        "lag_and_slippage_loss_inr",
+        "brokerage_and_statutory_tax_burn_inr",
+        "missed_chat_exit_and_theta_loss_inr",
+        "reconciliation_residual_inr"
+      ],
+      "title": "RupeeSimulator100k",
+      "type": "object"
+    },
+    "SettledInspectableTradeRow": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_entry_inr": {
+          "title": "Claimed Entry Inr",
+          "type": "number"
+        },
+        "claimed_pnl_inr": {
+          "title": "Claimed Pnl Inr",
+          "type": "number"
+        },
+        "closed_ts_ist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Closed Ts Ist"
+        },
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "execution_status": {
+          "enum": [
+            "CLOSED",
+            "UNTRIGGERED_EXPIRED",
+            "UNEXECUTABLE_CHASING",
+            "UNEXECUTABLE_MISSING_EXPIRY",
+            "UNEXECUTABLE_OFF_MARKET",
+            "UNEXECUTABLE_AMBIGUOUS",
+            "STALE_OR_FAKE_EXPIRY_CLAIM",
+            "DISQUALIFIED_FORWARDED_CALL",
+            "ILLIQUID_STRIKE_REJECTED",
+            "CANCELLED_BEFORE_FILL",
+            "QUARANTINED_BACKFILL_EDIT"
+          ],
+          "title": "Execution Status",
+          "type": "string"
+        },
+        "forgot_1515_exit_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Forgot 1515 Exit Inr"
+        },
+        "forgot_1515_net_pnl_inr": {
+          "title": "Forgot 1515 Net Pnl Inr",
+          "type": "number"
+        },
+        "instrument_display": {
+          "title": "Instrument Display",
+          "type": "string"
+        },
+        "is_deleted_by_admin": {
+          "title": "Is Deleted By Admin",
+          "type": "boolean"
+        },
+        "is_disputed_parse": {
+          "title": "Is Disputed Parse",
+          "type": "boolean"
+        },
+        "is_edited_after_post": {
+          "title": "Is Edited After Post",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "SETTLED_INSPECTABLE_TRADE",
+          "default": "SETTLED_INSPECTABLE_TRADE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lots": {
+          "title": "Lots",
+          "type": "integer"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "realistic_exit_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realistic Exit Inr"
+        },
+        "realistic_fill_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realistic Fill Inr"
+        },
+        "realistic_net_pnl_inr": {
+          "title": "Realistic Net Pnl Inr",
+          "type": "number"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "signal_ts_ist": {
+          "title": "Signal Ts Ist",
+          "type": "string"
+        },
+        "total_slippage_inr": {
+          "title": "Total Slippage Inr",
+          "type": "number"
+        },
+        "total_statutory_and_brokerage_inr": {
+          "title": "Total Statutory And Brokerage Inr",
+          "type": "number"
+        },
+        "trade_id": {
+          "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Trade Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trade_id",
+        "signal_id",
+        "signal_ts_ist",
+        "closed_ts_ist",
+        "instrument_display",
+        "segment",
+        "execution_status",
+        "claimed_entry_inr",
+        "realistic_fill_inr",
+        "realistic_exit_inr",
+        "forgot_1515_exit_inr",
+        "lots",
+        "quantity",
+        "claimed_pnl_inr",
+        "realistic_net_pnl_inr",
+        "forgot_1515_net_pnl_inr",
+        "total_statutory_and_brokerage_inr",
+        "total_slippage_inr",
+        "is_edited_after_post",
+        "is_deleted_by_admin",
+        "is_disputed_parse",
+        "danger_badges"
+      ],
+      "title": "SettledInspectableTradeRow",
+      "type": "object"
+    },
+    "ThreeLineSeriesPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_balance_inr": {
+          "title": "Claimed Balance Inr",
+          "type": "number"
+        },
+        "date_ist": {
+          "title": "Date Ist",
+          "type": "string"
+        },
+        "forgot_1515_balance_inr": {
+          "title": "Forgot 1515 Balance Inr",
+          "type": "number"
+        },
+        "peak_open_capital_inr": {
+          "title": "Peak Open Capital Inr",
+          "type": "number"
+        },
+        "realistic_balance_inr": {
+          "title": "Realistic Balance Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "date_ist",
+        "claimed_balance_inr",
+        "realistic_balance_inr",
+        "forgot_1515_balance_inr",
+        "peak_open_capital_inr"
+      ],
+      "title": "ThreeLineSeriesPoint",
+      "type": "object"
+    },
+    "UnparsedMediaTelemetry": {
+      "additionalProperties": false,
+      "properties": {
+        "executable_text_signal_count": {
+          "title": "Executable Text Signal Count",
+          "type": "integer"
+        },
+        "open_trade_celebration_sticker_count": {
+          "title": "Open Trade Celebration Sticker Count",
+          "type": "integer"
+        },
+        "unparsed_media_call_rate_pct": {
+          "title": "Unparsed Media Call Rate Pct",
+          "type": "number"
+        },
+        "unparsed_photo_count": {
+          "title": "Unparsed Photo Count",
+          "type": "integer"
+        },
+        "unparsed_voice_or_video_note_count": {
+          "title": "Unparsed Voice Or Video Note Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "unparsed_media_call_rate_pct",
+        "unparsed_photo_count",
+        "unparsed_voice_or_video_note_count",
+        "open_trade_celebration_sticker_count",
+        "executable_text_signal_count"
+      ],
+      "title": "UnparsedMediaTelemetry",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "EMPTY_CHANNEL": "#/$defs/EmptyChannelAuditResponse",
+      "POPULATED_AUDIT": "#/$defs/PopulatedChannelAuditResponse"
+    },
+    "propertyName": "status"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EmptyChannelAuditResponse"
+    },
+    {
+      "$ref": "#/$defs/PopulatedChannelAuditResponse"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "channel_id": {
+      "pattern": "^tg_[1-9][0-9]{4,18}$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "embargoed_open_trades_count": {
+      "title": "Embargoed Open Trades Count",
+      "type": "integer"
+    },
+    "handle": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Handle"
+    },
+    "has_scam_alert": {
+      "title": "Has Scam Alert",
+      "type": "boolean"
+    },
+    "is_demo_seed": {
+      "title": "Is Demo Seed",
+      "type": "boolean"
+    },
+    "is_user_linked": {
+      "title": "Is User Linked",
+      "type": "boolean"
+    },
+    "sebi_status": {
+      "enum": [
+        "UNREGISTERED",
+        "REGISTRY_MATCH",
+        "SEBI_IMPERSONATION_MISMATCH"
+      ],
+      "title": "Sebi Status",
+      "type": "string"
+    },
+    "settled_signals_count": {
+      "title": "Settled Signals Count",
+      "type": "integer"
+    },
+    "summary_90d_claimed_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Summary 90D Claimed Inr"
+    },
+    "summary_90d_forgot_1515_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Summary 90D Forgot 1515 Inr"
+    },
+    "summary_90d_realistic_60s_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Summary 90D Realistic 60S Inr"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "unparsed_media_call_rate_pct": {
+      "title": "Unparsed Media Call Rate Pct",
+      "type": "number"
+    }
+  },
+  "required": [
+    "channel_id",
+    "title",
+    "handle",
+    "is_demo_seed",
+    "is_user_linked",
+    "sebi_status",
+    "has_scam_alert",
+    "unparsed_media_call_rate_pct",
+    "embargoed_open_trades_count",
+    "settled_signals_count",
+    "summary_90d_claimed_inr",
+    "summary_90d_realistic_60s_inr",
+    "summary_90d_forgot_1515_inr"
+  ],
+  "title": "ChannelSummaryCard",
+  "type": "object"
+}

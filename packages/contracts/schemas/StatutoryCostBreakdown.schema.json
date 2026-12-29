@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "ancillary_dp_rms_inr": {
+      "default": 0.0,
+      "title": "Ancillary Dp Rms Inr",
+      "type": "number"
+    },
+    "brokerage_inr": {
+      "default": 0.0,
+      "title": "Brokerage Inr",
+      "type": "number"
+    },
+    "exchange_txn_inr": {
+      "default": 0.0,
+      "title": "Exchange Txn Inr",
+      "type": "number"
+    },
+    "gst_inr": {
+      "default": 0.0,
+      "title": "Gst Inr",
+      "type": "number"
+    },
+    "regime_id": {
+      "title": "Regime Id",
+      "type": "string"
+    },
+    "sebi_turnover_inr": {
+      "default": 0.0,
+      "title": "Sebi Turnover Inr",
+      "type": "number"
+    },
+    "slippage_inr": {
+      "default": 0.0,
+      "title": "Slippage Inr",
+      "type": "number"
+    },
+    "stamp_duty_inr": {
+      "default": 0.0,
+      "title": "Stamp Duty Inr",
+      "type": "number"
+    },
+    "stt_inr": {
+      "default": 0.0,
+      "title": "Stt Inr",
+      "type": "number"
+    },
+    "total_cost_inr": {
+      "default": 0.0,
+      "title": "Total Cost Inr",
+      "type": "number"
+    }
+  },
+  "required": [
+    "regime_id"
+  ],
+  "title": "StatutoryCostBreakdown",
+  "type": "object"
+}

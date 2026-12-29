@@ -1,0 +1,264 @@
+{
+  "$defs": {
+    "EmbargoedIntradayTradeRow": {
+      "additionalProperties": false,
+      "properties": {
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "embargo_until_ist": {
+          "title": "Embargo Until Ist",
+          "type": "string"
+        },
+        "kind": {
+          "const": "EMBARGOED_INTRADAY_TRADE",
+          "default": "EMBARGOED_INTRADAY_TRADE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        },
+        "signal_ts_ist": {
+          "title": "Signal Ts Ist",
+          "type": "string"
+        },
+        "trade_id": {
+          "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Trade Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trade_id",
+        "signal_ts_ist",
+        "embargo_until_ist",
+        "segment",
+        "danger_badges"
+      ],
+      "title": "EmbargoedIntradayTradeRow",
+      "type": "object"
+    },
+    "SettledInspectableTradeRow": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_entry_inr": {
+          "title": "Claimed Entry Inr",
+          "type": "number"
+        },
+        "claimed_pnl_inr": {
+          "title": "Claimed Pnl Inr",
+          "type": "number"
+        },
+        "closed_ts_ist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Closed Ts Ist"
+        },
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "execution_status": {
+          "enum": [
+            "CLOSED",
+            "UNTRIGGERED_EXPIRED",
+            "UNEXECUTABLE_CHASING",
+            "UNEXECUTABLE_MISSING_EXPIRY",
+            "UNEXECUTABLE_OFF_MARKET",
+            "UNEXECUTABLE_AMBIGUOUS",
+            "STALE_OR_FAKE_EXPIRY_CLAIM",
+            "DISQUALIFIED_FORWARDED_CALL",
+            "ILLIQUID_STRIKE_REJECTED",
+            "CANCELLED_BEFORE_FILL",
+            "QUARANTINED_BACKFILL_EDIT"
+          ],
+          "title": "Execution Status",
+          "type": "string"
+        },
+        "forgot_1515_exit_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Forgot 1515 Exit Inr"
+        },
+        "forgot_1515_net_pnl_inr": {
+          "title": "Forgot 1515 Net Pnl Inr",
+          "type": "number"
+        },
+        "instrument_display": {
+          "title": "Instrument Display",
+          "type": "string"
+        },
+        "is_deleted_by_admin": {
+          "title": "Is Deleted By Admin",
+          "type": "boolean"
+        },
+        "is_disputed_parse": {
+          "title": "Is Disputed Parse",
+          "type": "boolean"
+        },
+        "is_edited_after_post": {
+          "title": "Is Edited After Post",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "SETTLED_INSPECTABLE_TRADE",
+          "default": "SETTLED_INSPECTABLE_TRADE",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lots": {
+          "title": "Lots",
+          "type": "integer"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "realistic_exit_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realistic Exit Inr"
+        },
+        "realistic_fill_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realistic Fill Inr"
+        },
+        "realistic_net_pnl_inr": {
+          "title": "Realistic Net Pnl Inr",
+          "type": "number"
+        },
+        "segment": {
+          "title": "Segment",
+          "type": "string"
+        },
+        "signal_id": {
+          "pattern": "^[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Signal Id",
+          "type": "string"
+        },
+        "signal_ts_ist": {
+          "title": "Signal Ts Ist",
+          "type": "string"
+        },
+        "total_slippage_inr": {
+          "title": "Total Slippage Inr",
+          "type": "number"
+        },
+        "total_statutory_and_brokerage_inr": {
+          "title": "Total Statutory And Brokerage Inr",
+          "type": "number"
+        },
+        "trade_id": {
+          "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+          "title": "Trade Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trade_id",
+        "signal_id",
+        "signal_ts_ist",
+        "closed_ts_ist",
+        "instrument_display",
+        "segment",
+        "execution_status",
+        "claimed_entry_inr",
+        "realistic_fill_inr",
+        "realistic_exit_inr",
+        "forgot_1515_exit_inr",
+        "lots",
+        "quantity",
+        "claimed_pnl_inr",
+        "realistic_net_pnl_inr",
+        "forgot_1515_net_pnl_inr",
+        "total_statutory_and_brokerage_inr",
+        "total_slippage_inr",
+        "is_edited_after_post",
+        "is_deleted_by_admin",
+        "is_disputed_parse",
+        "danger_badges"
+      ],
+      "title": "SettledInspectableTradeRow",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "EMBARGOED_INTRADAY_TRADE": "#/$defs/EmbargoedIntradayTradeRow",
+      "SETTLED_INSPECTABLE_TRADE": "#/$defs/SettledInspectableTradeRow"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/EmbargoedIntradayTradeRow"
+    },
+    {
+      "$ref": "#/$defs/SettledInspectableTradeRow"
+    }
+  ]
+}

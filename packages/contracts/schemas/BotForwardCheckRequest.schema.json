@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "eval_clock_ist": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eval Clock Ist"
+    },
+    "forward_date_ist": {
+      "title": "Forward Date Ist",
+      "type": "string"
+    },
+    "raw_text": {
+      "minLength": 1,
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "source_channel_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Source Channel Title"
+    }
+  },
+  "required": [
+    "raw_text",
+    "forward_date_ist",
+    "source_channel_title"
+  ],
+  "title": "BotForwardCheckRequest",
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+# Python virtual environments and caches
+.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+**/*.egg-info/
+.pytest_cache/
+**/.pytest_cache/
+
+# Node / Next.js / TypeScript build outputs
+**/node_modules/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Playwright E2E runtime outputs
+apps/web/e2e/artifacts/
+apps/web/playwright-report/
+apps/web/test-results/
+
+# Local SQLite databases and WAL/SHM files
+*.sqlite*
+**/*.sqlite*
+
+# Local environment secrets and macOS metadata
+.env
+.env.*
+!.env.example
+.DS_Store

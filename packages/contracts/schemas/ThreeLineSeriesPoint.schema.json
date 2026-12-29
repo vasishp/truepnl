@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "claimed_balance_inr": {
+      "title": "Claimed Balance Inr",
+      "type": "number"
+    },
+    "date_ist": {
+      "title": "Date Ist",
+      "type": "string"
+    },
+    "forgot_1515_balance_inr": {
+      "title": "Forgot 1515 Balance Inr",
+      "type": "number"
+    },
+    "peak_open_capital_inr": {
+      "title": "Peak Open Capital Inr",
+      "type": "number"
+    },
+    "realistic_balance_inr": {
+      "title": "Realistic Balance Inr",
+      "type": "number"
+    }
+  },
+  "required": [
+    "date_ist",
+    "claimed_balance_inr",
+    "realistic_balance_inr",
+    "forgot_1515_balance_inr",
+    "peak_open_capital_inr"
+  ],
+  "title": "ThreeLineSeriesPoint",
+  "type": "object"
+}

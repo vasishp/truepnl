@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "array"
+    },
+    "category": {
+      "enum": [
+        "RA",
+        "IA"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "legal_entity_name": {
+      "title": "Legal Entity Name",
+      "type": "string"
+    },
+    "reg_no": {
+      "pattern": "^IN[HA][0-9]{9}$",
+      "title": "Reg No",
+      "type": "string"
+    },
+    "valid_upi_handle": {
+      "title": "Valid Upi Handle",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reg_no",
+    "legal_entity_name",
+    "category",
+    "valid_upi_handle"
+  ],
+  "title": "SebiRegistryEntry",
+  "type": "object"
+}

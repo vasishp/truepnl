@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "executable_text_signal_count": {
+      "title": "Executable Text Signal Count",
+      "type": "integer"
+    },
+    "open_trade_celebration_sticker_count": {
+      "title": "Open Trade Celebration Sticker Count",
+      "type": "integer"
+    },
+    "unparsed_media_call_rate_pct": {
+      "title": "Unparsed Media Call Rate Pct",
+      "type": "number"
+    },
+    "unparsed_photo_count": {
+      "title": "Unparsed Photo Count",
+      "type": "integer"
+    },
+    "unparsed_voice_or_video_note_count": {
+      "title": "Unparsed Voice Or Video Note Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "unparsed_media_call_rate_pct",
+    "unparsed_photo_count",
+    "unparsed_voice_or_video_note_count",
+    "open_trade_celebration_sticker_count",
+    "executable_text_signal_count"
+  ],
+  "title": "UnparsedMediaTelemetry",
+  "type": "object"
+}

@@ -1,0 +1,180 @@
+{
+  "$defs": {
+    "QrAwaitingScanStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "expires_in_sec": {
+          "title": "Expires In Sec",
+          "type": "integer"
+        },
+        "qr_login_uri": {
+          "title": "Qr Login Uri",
+          "type": "string"
+        },
+        "state": {
+          "const": "AWAITING_SCAN",
+          "default": "AWAITING_SCAN",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "qr_login_uri",
+        "expires_in_sec"
+      ],
+      "title": "QrAwaitingScanStatus",
+      "type": "object"
+    },
+    "QrBoundStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^tg_[1-9][0-9]{4,18}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "joined_at_ist": {
+          "title": "Joined At Ist",
+          "type": "string"
+        },
+        "quarantined_backfill_edits_count": {
+          "title": "Quarantined Backfill Edits Count",
+          "type": "integer"
+        },
+        "state": {
+          "const": "BOUND",
+          "default": "BOUND",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "joined_at_ist",
+        "quarantined_backfill_edits_count"
+      ],
+      "title": "QrBoundStatus",
+      "type": "object"
+    },
+    "QrExpiredStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "EXPIRED",
+          "default": "EXPIRED",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "title": "QrExpiredStatus",
+      "type": "object"
+    },
+    "QrFloodWaitErrorStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "retry_after_sec": {
+          "title": "Retry After Sec",
+          "type": "integer"
+        },
+        "state": {
+          "const": "FLOOD_WAIT_ERROR",
+          "default": "FLOOD_WAIT_ERROR",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "retry_after_sec"
+      ],
+      "title": "QrFloodWaitErrorStatus",
+      "type": "object"
+    },
+    "QrScannedPickChannelStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "channels": {
+          "items": {
+            "$ref": "#/$defs/SanitizedChannelOption"
+          },
+          "title": "Channels",
+          "type": "array"
+        },
+        "state": {
+          "const": "SCANNED_PICK_CHANNEL",
+          "default": "SCANNED_PICK_CHANNEL",
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channels"
+      ],
+      "title": "QrScannedPickChannelStatus",
+      "type": "object"
+    },
+    "SanitizedChannelOption": {
+      "additionalProperties": false,
+      "properties": {
+        "channel_id": {
+          "pattern": "^tg_[1-9][0-9]{4,18}$",
+          "title": "Channel Id",
+          "type": "string"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Handle"
+        },
+        "noforwards": {
+          "title": "Noforwards",
+          "type": "boolean"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "channel_id",
+        "title",
+        "handle",
+        "noforwards"
+      ],
+      "title": "SanitizedChannelOption",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "AWAITING_SCAN": "#/$defs/QrAwaitingScanStatus",
+      "BOUND": "#/$defs/QrBoundStatus",
+      "EXPIRED": "#/$defs/QrExpiredStatus",
+      "FLOOD_WAIT_ERROR": "#/$defs/QrFloodWaitErrorStatus",
+      "SCANNED_PICK_CHANNEL": "#/$defs/QrScannedPickChannelStatus"
+    },
+    "propertyName": "state"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/QrAwaitingScanStatus"
+    },
+    {
+      "$ref": "#/$defs/QrScannedPickChannelStatus"
+    },
+    {
+      "$ref": "#/$defs/QrBoundStatus"
+    },
+    {
+      "$ref": "#/$defs/QrExpiredStatus"
+    },
+    {
+      "$ref": "#/$defs/QrFloodWaitErrorStatus"
+    }
+  ]
+}

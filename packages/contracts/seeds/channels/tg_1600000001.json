@@ -1,0 +1,32 @@
+{
+  "channel_id": "tg_1600000001",
+  "title": "Newly Linked VIP Room",
+  "handle": null,
+  "noforwards_default": true,
+  "events": [
+    {
+      "channel_id": "tg_1600000001",
+      "event_id": "0_CHANNEL_BIO_UPDATED_82196_a8fcec5e0d8c",
+      "telegram_msg_id": 0,
+      "event_type": "CHANNEL_BIO_UPDATED",
+      "server_ingested_at_ist": "2026-04-06T11:00:00+05:30",
+      "server_ingested_at_ms": 1775453400000,
+      "telegram_date": null,
+      "telegram_edit_date": null,
+      "pts": null,
+      "verification_tier": "LIVE_STREAM_VERIFIED",
+      "ingestion_tier": "TIER_A_PUBLIC_POOL",
+      "noforwards": true,
+      "is_forwarded": false,
+      "forward_date": null,
+      "forward_from_channel_id": null,
+      "forward_from_msg_id": null,
+      "reply_to_msg_id": null,
+      "grouped_id": null,
+      "media_type": "NONE",
+      "sticker_emoji": null,
+      "media_sha256": null,
+      "raw_text": "Newly Linked VIP Room | Scoped read-only archive initialized."
+    }
+  ]
+}

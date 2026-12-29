@@ -1,0 +1,80 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "brokerage_and_statutory_tax_burn_inr": {
+      "title": "Brokerage And Statutory Tax Burn Inr",
+      "type": "number"
+    },
+    "claimed_ending_inr": {
+      "title": "Claimed Ending Inr",
+      "type": "number"
+    },
+    "effective_capital_denom_inr": {
+      "title": "Effective Capital Denom Inr",
+      "type": "number"
+    },
+    "lag_and_slippage_loss_inr": {
+      "title": "Lag And Slippage Loss Inr",
+      "type": "number"
+    },
+    "missed_chat_exit_and_theta_loss_inr": {
+      "title": "Missed Chat Exit And Theta Loss Inr",
+      "type": "number"
+    },
+    "realistic_180s_ending_inr": {
+      "title": "Realistic 180S Ending Inr",
+      "type": "number"
+    },
+    "realistic_30s_ending_inr": {
+      "title": "Realistic 30S Ending Inr",
+      "type": "number"
+    },
+    "realistic_60s_ending_inr": {
+      "title": "Realistic 60S Ending Inr",
+      "type": "number"
+    },
+    "reconciliation_residual_inr": {
+      "title": "Reconciliation Residual Inr",
+      "type": "number"
+    },
+    "selected_lag_sec": {
+      "enum": [
+        30,
+        60,
+        180
+      ],
+      "title": "Selected Lag Sec",
+      "type": "integer"
+    },
+    "selected_realistic_ending_inr": {
+      "title": "Selected Realistic Ending Inr",
+      "type": "number"
+    },
+    "starting_inr": {
+      "const": 100000,
+      "default": 100000,
+      "title": "Starting Inr",
+      "type": "integer"
+    },
+    "took_and_forgot_1515_ending_inr": {
+      "title": "Took And Forgot 1515 Ending Inr",
+      "type": "number"
+    }
+  },
+  "required": [
+    "effective_capital_denom_inr",
+    "selected_lag_sec",
+    "claimed_ending_inr",
+    "selected_realistic_ending_inr",
+    "realistic_30s_ending_inr",
+    "realistic_60s_ending_inr",
+    "realistic_180s_ending_inr",
+    "took_and_forgot_1515_ending_inr",
+    "lag_and_slippage_loss_inr",
+    "brokerage_and_statutory_tax_burn_inr",
+    "missed_chat_exit_and_theta_loss_inr",
+    "reconciliation_residual_inr"
+  ],
+  "title": "RupeeSimulator100k",
+  "type": "object"
+}

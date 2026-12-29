@@ -1,0 +1,243 @@
+{
+  "$defs": {
+    "ArchivedEventProofItem": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^([1-9][0-9]*_(MESSAGE_CREATED|MESSAGE_DELETED)_0|[1-9][0-9]*_MESSAGE_EDITED_[1-9][0-9]*|0_AUDIT_GAP_DETECTED_[1-9][0-9]*|0_CHANNEL_BIO_UPDATED_[0-9]+_[0-9a-f]{12})$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_sha256": {
+          "title": "Event Sha256",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "is_text_masked_for_noforwards": {
+          "title": "Is Text Masked For Noforwards",
+          "type": "boolean"
+        },
+        "observed_at_ist": {
+          "title": "Observed At Ist",
+          "type": "string"
+        },
+        "prev_event_hash": {
+          "title": "Prev Event Hash",
+          "type": "string"
+        },
+        "raw_text_or_masked": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Raw Text Or Masked"
+        },
+        "seq_no": {
+          "title": "Seq No",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "seq_no",
+        "event_type",
+        "observed_at_ist",
+        "raw_text_or_masked",
+        "is_text_masked_for_noforwards",
+        "prev_event_hash",
+        "event_sha256"
+      ],
+      "title": "ArchivedEventProofItem",
+      "type": "object"
+    },
+    "MerkleSiblingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "hash_hex": {
+          "title": "Hash Hex",
+          "type": "string"
+        },
+        "position": {
+          "enum": [
+            "LEFT",
+            "RIGHT"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "position",
+        "hash_hex"
+      ],
+      "title": "MerkleSiblingItem",
+      "type": "object"
+    },
+    "StatutoryCostBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "ancillary_dp_rms_inr": {
+          "default": 0.0,
+          "title": "Ancillary Dp Rms Inr",
+          "type": "number"
+        },
+        "brokerage_inr": {
+          "default": 0.0,
+          "title": "Brokerage Inr",
+          "type": "number"
+        },
+        "exchange_txn_inr": {
+          "default": 0.0,
+          "title": "Exchange Txn Inr",
+          "type": "number"
+        },
+        "gst_inr": {
+          "default": 0.0,
+          "title": "Gst Inr",
+          "type": "number"
+        },
+        "regime_id": {
+          "title": "Regime Id",
+          "type": "string"
+        },
+        "sebi_turnover_inr": {
+          "default": 0.0,
+          "title": "Sebi Turnover Inr",
+          "type": "number"
+        },
+        "slippage_inr": {
+          "default": 0.0,
+          "title": "Slippage Inr",
+          "type": "number"
+        },
+        "stamp_duty_inr": {
+          "default": 0.0,
+          "title": "Stamp Duty Inr",
+          "type": "number"
+        },
+        "stt_inr": {
+          "default": 0.0,
+          "title": "Stt Inr",
+          "type": "number"
+        },
+        "total_cost_inr": {
+          "default": 0.0,
+          "title": "Total Cost Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "regime_id"
+      ],
+      "title": "StatutoryCostBreakdown",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "channel_id": {
+      "pattern": "^tg_[1-9][0-9]{4,18}$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "claimed_pnl_inr": {
+      "title": "Claimed Pnl Inr",
+      "type": "number"
+    },
+    "cost_breakdown": {
+      "$ref": "#/$defs/StatutoryCostBreakdown"
+    },
+    "dispute_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dispute Notes",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/ArchivedEventProofItem"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "execution_status": {
+      "enum": [
+        "CLOSED",
+        "UNTRIGGERED_EXPIRED",
+        "UNEXECUTABLE_CHASING",
+        "UNEXECUTABLE_MISSING_EXPIRY",
+        "UNEXECUTABLE_OFF_MARKET",
+        "UNEXECUTABLE_AMBIGUOUS",
+        "STALE_OR_FAKE_EXPIRY_CLAIM",
+        "DISQUALIFIED_FORWARDED_CALL",
+        "ILLIQUID_STRIKE_REJECTED",
+        "CANCELLED_BEFORE_FILL",
+        "QUARANTINED_BACKFILL_EDIT"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "forgot_1515_net_pnl_inr": {
+      "title": "Forgot 1515 Net Pnl Inr",
+      "type": "number"
+    },
+    "instrument_display": {
+      "title": "Instrument Display",
+      "type": "string"
+    },
+    "is_disputed_parse": {
+      "title": "Is Disputed Parse",
+      "type": "boolean"
+    },
+    "merkle_root_sha256": {
+      "title": "Merkle Root Sha256",
+      "type": "string"
+    },
+    "merkle_siblings": {
+      "items": {
+        "$ref": "#/$defs/MerkleSiblingItem"
+      },
+      "title": "Merkle Siblings",
+      "type": "array"
+    },
+    "noforwards_active": {
+      "title": "Noforwards Active",
+      "type": "boolean"
+    },
+    "realistic_60s_net_pnl_inr": {
+      "title": "Realistic 60S Net Pnl Inr",
+      "type": "number"
+    },
+    "trade_id": {
+      "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+      "title": "Trade Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trade_id",
+    "channel_id",
+    "instrument_display",
+    "execution_status",
+    "noforwards_active",
+    "is_disputed_parse",
+    "dispute_notes",
+    "events",
+    "merkle_root_sha256",
+    "merkle_siblings",
+    "cost_breakdown",
+    "claimed_pnl_inr",
+    "realistic_60s_net_pnl_inr",
+    "forgot_1515_net_pnl_inr"
+  ],
+  "title": "TradeTamperAndCostProof",
+  "type": "object"
+}

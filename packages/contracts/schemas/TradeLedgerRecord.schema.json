@@ -1,0 +1,511 @@
+{
+  "$defs": {
+    "DailyMtmPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "cumulative_net_equity_contribution_inr": {
+          "title": "Cumulative Net Equity Contribution Inr",
+          "type": "number"
+        },
+        "mark_price": {
+          "title": "Mark Price",
+          "type": "number"
+        },
+        "realized_net_inr": {
+          "title": "Realized Net Inr",
+          "type": "number"
+        },
+        "trading_date": {
+          "title": "Trading Date",
+          "type": "string"
+        },
+        "unrealized_mtm_net_inr": {
+          "title": "Unrealized Mtm Net Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "trading_date",
+        "mark_price",
+        "realized_net_inr",
+        "unrealized_mtm_net_inr",
+        "cumulative_net_equity_contribution_inr"
+      ],
+      "title": "DailyMtmPoint",
+      "type": "object"
+    },
+    "LagExecutionOutcome": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_breakdown": {
+          "$ref": "#/$defs/StatutoryCostBreakdown"
+        },
+        "daily_mtm_curve": {
+          "items": {
+            "$ref": "#/$defs/DailyMtmPoint"
+          },
+          "title": "Daily Mtm Curve",
+          "type": "array"
+        },
+        "deployed_capital_inr": {
+          "default": 0.0,
+          "title": "Deployed Capital Inr",
+          "type": "number"
+        },
+        "effective_slot_denom_inr": {
+          "default": 20000.0,
+          "title": "Effective Slot Denom Inr",
+          "type": "number"
+        },
+        "entry_fill_ts_ist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Fill Ts Ist"
+        },
+        "execution_status": {
+          "enum": [
+            "CLOSED",
+            "OPEN_MTM",
+            "UNTRIGGERED_EXPIRED",
+            "UNEXECUTABLE_CHASING",
+            "UNEXECUTABLE_MISSING_EXPIRY",
+            "UNEXECUTABLE_OFF_MARKET",
+            "UNEXECUTABLE_AMBIGUOUS",
+            "STALE_OR_FAKE_EXPIRY_CLAIM",
+            "DISQUALIFIED_FORWARDED_CALL",
+            "ILLIQUID_STRIKE_REJECTED",
+            "CANCELLED_BEFORE_FILL",
+            "QUARANTINED_BACKFILL_EDIT"
+          ],
+          "title": "Execution Status",
+          "type": "string"
+        },
+        "final_exit_ts_ist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final Exit Ts Ist"
+        },
+        "gross_pnl_inr": {
+          "default": 0.0,
+          "title": "Gross Pnl Inr",
+          "type": "number"
+        },
+        "lag_sec": {
+          "enum": [
+            30,
+            60,
+            180
+          ],
+          "title": "Lag Sec",
+          "type": "integer"
+        },
+        "lots": {
+          "default": 0,
+          "title": "Lots",
+          "type": "integer"
+        },
+        "net_pnl_inr": {
+          "default": 0.0,
+          "title": "Net Pnl Inr",
+          "type": "number"
+        },
+        "quantity": {
+          "default": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "tranche_exits": {
+          "items": {
+            "$ref": "#/$defs/TrancheExitRecord"
+          },
+          "title": "Tranche Exits",
+          "type": "array"
+        },
+        "verified_entry_fill_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified Entry Fill Inr"
+        },
+        "verified_exit_fill_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified Exit Fill Inr"
+        }
+      },
+      "required": [
+        "lag_sec",
+        "execution_status",
+        "cost_breakdown"
+      ],
+      "title": "LagExecutionOutcome",
+      "type": "object"
+    },
+    "StatutoryCostBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "ancillary_dp_rms_inr": {
+          "default": 0.0,
+          "title": "Ancillary Dp Rms Inr",
+          "type": "number"
+        },
+        "brokerage_inr": {
+          "default": 0.0,
+          "title": "Brokerage Inr",
+          "type": "number"
+        },
+        "exchange_txn_inr": {
+          "default": 0.0,
+          "title": "Exchange Txn Inr",
+          "type": "number"
+        },
+        "gst_inr": {
+          "default": 0.0,
+          "title": "Gst Inr",
+          "type": "number"
+        },
+        "regime_id": {
+          "title": "Regime Id",
+          "type": "string"
+        },
+        "sebi_turnover_inr": {
+          "default": 0.0,
+          "title": "Sebi Turnover Inr",
+          "type": "number"
+        },
+        "slippage_inr": {
+          "default": 0.0,
+          "title": "Slippage Inr",
+          "type": "number"
+        },
+        "stamp_duty_inr": {
+          "default": 0.0,
+          "title": "Stamp Duty Inr",
+          "type": "number"
+        },
+        "stt_inr": {
+          "default": 0.0,
+          "title": "Stt Inr",
+          "type": "number"
+        },
+        "total_cost_inr": {
+          "default": 0.0,
+          "title": "Total Cost Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "regime_id"
+      ],
+      "title": "StatutoryCostBreakdown",
+      "type": "object"
+    },
+    "TrancheExitRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "exit_cost": {
+          "$ref": "#/$defs/StatutoryCostBreakdown"
+        },
+        "exit_reason": {
+          "title": "Exit Reason",
+          "type": "string"
+        },
+        "exit_ts_ist": {
+          "title": "Exit Ts Ist",
+          "type": "string"
+        },
+        "gross_pnl_inr": {
+          "title": "Gross Pnl Inr",
+          "type": "number"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "raw_exit_price": {
+          "title": "Raw Exit Price",
+          "type": "number"
+        },
+        "slipped_exit_price": {
+          "title": "Slipped Exit Price",
+          "type": "number"
+        },
+        "tranche_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tranche Indices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tranche_indices",
+        "exit_ts_ist",
+        "exit_reason",
+        "quantity",
+        "raw_exit_price",
+        "slipped_exit_price",
+        "gross_pnl_inr",
+        "exit_cost"
+      ],
+      "title": "TrancheExitRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "channel_id": {
+      "pattern": "^tg_[1-9][0-9]{4,18}$",
+      "title": "Channel Id",
+      "type": "string"
+    },
+    "claimed_daily_mtm_curve": {
+      "items": {
+        "$ref": "#/$defs/DailyMtmPoint"
+      },
+      "title": "Claimed Daily Mtm Curve",
+      "type": "array"
+    },
+    "claimed_entry_inr": {
+      "title": "Claimed Entry Inr",
+      "type": "number"
+    },
+    "claimed_pnl_inr": {
+      "title": "Claimed Pnl Inr",
+      "type": "number"
+    },
+    "closed_ts_ist": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Closed Ts Ist"
+    },
+    "danger_badges": {
+      "items": {
+        "enum": [
+          "OTM_EXPIRY_WIPEOUT",
+          "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+          "BTST_GAP_THROUGH_SL",
+          "AVERAGING_DOWN_NO_SL",
+          "HERO_ZERO_LOTTERY",
+          "MISSING_EXPIRY_DATE",
+          "MISSING_STOP_LOSS",
+          "STALE_OR_FAKE_EXPIRY_CLAIM",
+          "DISQUALIFIED_FORWARDED_CALL",
+          "ILLIQUID_STRIKE_REJECTED",
+          "ILLIQUID_FRONT_RUN_RISK",
+          "FAKE_RUNNING_PRICE",
+          "SAFE_RISKY_FORK_PENALTY"
+        ],
+        "type": "string"
+      },
+      "title": "Danger Badges",
+      "type": "array"
+    },
+    "dispute_notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Dispute Notes",
+      "type": "array"
+    },
+    "embargo_until_ist": {
+      "title": "Embargo Until Ist",
+      "type": "string"
+    },
+    "entry_price_inflation_inr": {
+      "default": 0.0,
+      "title": "Entry Price Inflation Inr",
+      "type": "number"
+    },
+    "execution_status": {
+      "enum": [
+        "CLOSED",
+        "OPEN_MTM",
+        "UNTRIGGERED_EXPIRED",
+        "UNEXECUTABLE_CHASING",
+        "UNEXECUTABLE_MISSING_EXPIRY",
+        "UNEXECUTABLE_OFF_MARKET",
+        "UNEXECUTABLE_AMBIGUOUS",
+        "STALE_OR_FAKE_EXPIRY_CLAIM",
+        "DISQUALIFIED_FORWARDED_CALL",
+        "ILLIQUID_STRIKE_REJECTED",
+        "CANCELLED_BEFORE_FILL",
+        "QUARANTINED_BACKFILL_EDIT"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "forgot_1515_cost_breakdown": {
+      "$ref": "#/$defs/StatutoryCostBreakdown"
+    },
+    "forgot_1515_daily_mtm_curve": {
+      "items": {
+        "$ref": "#/$defs/DailyMtmPoint"
+      },
+      "title": "Forgot 1515 Daily Mtm Curve",
+      "type": "array"
+    },
+    "forgot_1515_exit_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Forgot 1515 Exit Inr"
+    },
+    "forgot_1515_gross_pnl_inr": {
+      "default": 0.0,
+      "title": "Forgot 1515 Gross Pnl Inr",
+      "type": "number"
+    },
+    "forgot_1515_net_pnl_inr": {
+      "default": 0.0,
+      "title": "Forgot 1515 Net Pnl Inr",
+      "type": "number"
+    },
+    "instrument_display": {
+      "title": "Instrument Display",
+      "type": "string"
+    },
+    "instrument_key": {
+      "title": "Instrument Key",
+      "type": "string"
+    },
+    "is_deleted_by_admin": {
+      "default": false,
+      "title": "Is Deleted By Admin",
+      "type": "boolean"
+    },
+    "is_disputed_parse": {
+      "default": false,
+      "title": "Is Disputed Parse",
+      "type": "boolean"
+    },
+    "is_edited_after_post": {
+      "default": false,
+      "title": "Is Edited After Post",
+      "type": "boolean"
+    },
+    "physical_delivery_margin_required_inr": {
+      "default": 0.0,
+      "title": "Physical Delivery Margin Required Inr",
+      "type": "number"
+    },
+    "realistic_by_lag_sec": {
+      "additionalProperties": {
+        "$ref": "#/$defs/LagExecutionOutcome"
+      },
+      "title": "Realistic By Lag Sec",
+      "type": "object"
+    },
+    "segment": {
+      "enum": [
+        "NSE_EQ_INTRADAY",
+        "NSE_EQ_DELIVERY",
+        "NFO_OPTIDX",
+        "NFO_OPTSTK",
+        "NFO_FUT",
+        "BFO_OPTIDX",
+        "MCX_OPT",
+        "MCX_FUT"
+      ],
+      "title": "Segment",
+      "type": "string"
+    },
+    "signal_id": {
+      "pattern": "^[1-9][0-9]*_v[1-9][0-9]*$",
+      "title": "Signal Id",
+      "type": "string"
+    },
+    "signal_ts_ist": {
+      "title": "Signal Ts Ist",
+      "type": "string"
+    },
+    "source_event_ids": {
+      "items": {
+        "pattern": "^([1-9][0-9]*_(MESSAGE_CREATED|MESSAGE_DELETED)_0|[1-9][0-9]*_MESSAGE_EDITED_[1-9][0-9]*|0_AUDIT_GAP_DETECTED_[1-9][0-9]*|0_CHANNEL_BIO_UPDATED_[0-9]+_[0-9a-f]{12})$",
+        "type": "string"
+      },
+      "title": "Source Event Ids",
+      "type": "array"
+    },
+    "stop_loss_defined": {
+      "title": "Stop Loss Defined",
+      "type": "boolean"
+    },
+    "trade_id": {
+      "pattern": "^trd_tg_[1-9][0-9]{4,18}_[1-9][0-9]*_v[1-9][0-9]*$",
+      "title": "Trade Id",
+      "type": "string"
+    },
+    "verification_tier": {
+      "enum": [
+        "LIVE_STREAM_VERIFIED",
+        "GAP_RECOVERED_BACKFILL",
+        "HISTORICAL_BACKFILL_UNWITNESSED",
+        "BOT_FORWARD_SPOT_CHECK",
+        "BOT_FORWARD_UNATTESTED_ORIGIN"
+      ],
+      "title": "Verification Tier",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trade_id",
+    "signal_id",
+    "channel_id",
+    "source_event_ids",
+    "verification_tier",
+    "instrument_key",
+    "instrument_display",
+    "segment",
+    "signal_ts_ist",
+    "embargo_until_ist",
+    "execution_status",
+    "claimed_entry_inr",
+    "claimed_pnl_inr",
+    "stop_loss_defined",
+    "realistic_by_lag_sec",
+    "forgot_1515_cost_breakdown"
+  ],
+  "title": "TradeLedgerRecord",
+  "type": "object"
+}

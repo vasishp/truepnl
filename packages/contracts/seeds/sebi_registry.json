@@ -1,0 +1,36 @@
+[
+  {
+    "reg_no": "INH000008421",
+    "legal_entity_name": "Alpha Quant Research Services Pvt. Ltd.",
+    "category": "RA",
+    "valid_upi_handle": "alphadesk.ra@validhdfc",
+    "aliases": [
+      "Alpha Quant Index Desk"
+    ]
+  },
+  {
+    "reg_no": "INH100001849",
+    "legal_entity_name": "SMC Global Securities Ltd.",
+    "category": "RA",
+    "valid_upi_handle": "smcglobal.ra@validhdfc",
+    "aliases": [
+      "SMC Global Official"
+    ]
+  },
+  {
+    "reg_no": "INH000000412",
+    "legal_entity_name": "Motilal Oswal Financial Services Ltd.",
+    "category": "RA",
+    "valid_upi_handle": "motilaloswal.ra@validicici",
+    "aliases": [
+      "Motilal Oswal - Official"
+    ]
+  },
+  {
+    "reg_no": "INH000013457",
+    "legal_entity_name": "Registered Research Analyst Entity",
+    "category": "RA",
+    "valid_upi_handle": "registered.ra@validhdfc",
+    "aliases": []
+  }
+]

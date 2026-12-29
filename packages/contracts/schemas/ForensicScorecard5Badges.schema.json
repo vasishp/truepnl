@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "Badge1EditDelete": {
+      "additionalProperties": false,
+      "properties": {
+        "deleted_losing_count": {
+          "title": "Deleted Losing Count",
+          "type": "integer"
+        },
+        "deleted_signal_count": {
+          "title": "Deleted Signal Count",
+          "type": "integer"
+        },
+        "edit_delete_rate_pct": {
+          "title": "Edit Delete Rate Pct",
+          "type": "number"
+        },
+        "retroactive_edit_count": {
+          "title": "Retroactive Edit Count",
+          "type": "integer"
+        },
+        "total_audited_signals": {
+          "title": "Total Audited Signals",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "edit_delete_rate_pct",
+        "retroactive_edit_count",
+        "deleted_signal_count",
+        "deleted_losing_count",
+        "total_audited_signals"
+      ],
+      "title": "Badge1EditDelete",
+      "type": "object"
+    },
+    "Badge2FakePrice": {
+      "additionalProperties": false,
+      "properties": {
+        "fake_price_count": {
+          "title": "Fake Price Count",
+          "type": "integer"
+        },
+        "fake_price_mismatch_pct": {
+          "title": "Fake Price Mismatch Pct",
+          "type": "number"
+        },
+        "mean_entry_inflation_inr": {
+          "title": "Mean Entry Inflation Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fake_price_mismatch_pct",
+        "fake_price_count",
+        "mean_entry_inflation_inr"
+      ],
+      "title": "Badge2FakePrice",
+      "type": "object"
+    },
+    "Badge3NoSlHeroZero": {
+      "additionalProperties": false,
+      "properties": {
+        "averaging_down_no_sl_count": {
+          "title": "Averaging Down No Sl Count",
+          "type": "integer"
+        },
+        "hero_zero_count": {
+          "title": "Hero Zero Count",
+          "type": "integer"
+        },
+        "missing_expiry_quarantine_count": {
+          "title": "Missing Expiry Quarantine Count",
+          "type": "integer"
+        },
+        "missing_sl_count": {
+          "title": "Missing Sl Count",
+          "type": "integer"
+        },
+        "no_sl_or_hero_zero_ratio_pct": {
+          "title": "No Sl Or Hero Zero Ratio Pct",
+          "type": "number"
+        }
+      },
+      "required": [
+        "no_sl_or_hero_zero_ratio_pct",
+        "missing_sl_count",
+        "hero_zero_count",
+        "averaging_down_no_sl_count",
+        "missing_expiry_quarantine_count"
+      ],
+      "title": "Badge3NoSlHeroZero",
+      "type": "object"
+    },
+    "Badge4BrokerageBurn": {
+      "additionalProperties": false,
+      "properties": {
+        "calls_per_trading_day": {
+          "title": "Calls Per Trading Day",
+          "type": "number"
+        },
+        "has_affiliate_demat_link": {
+          "title": "Has Affiliate Demat Link",
+          "type": "boolean"
+        },
+        "tax_and_brokerage_burn_inr": {
+          "title": "Tax And Brokerage Burn Inr",
+          "type": "number"
+        },
+        "tax_and_brokerage_burn_pct_of_100k": {
+          "title": "Tax And Brokerage Burn Pct Of 100K",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tax_and_brokerage_burn_pct_of_100k",
+        "tax_and_brokerage_burn_inr",
+        "calls_per_trading_day",
+        "has_affiliate_demat_link"
+      ],
+      "title": "Badge4BrokerageBurn",
+      "type": "object"
+    },
+    "Badge5ScamAndSebi": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_sebi_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Claimed Sebi Id"
+        },
+        "detected_upi_handles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detected Upi Handles",
+          "type": "array"
+        },
+        "malicious_apk_count": {
+          "title": "Malicious Apk Count",
+          "type": "integer"
+        },
+        "non_valid_upi_count": {
+          "title": "Non Valid Upi Count",
+          "type": "integer"
+        },
+        "registered_entity_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Registered Entity Name"
+        },
+        "sebi_status": {
+          "enum": [
+            "UNREGISTERED",
+            "REGISTRY_MATCH",
+            "SEBI_IMPERSONATION_MISMATCH"
+          ],
+          "title": "Sebi Status",
+          "type": "string"
+        },
+        "vip_paywall_domains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vip Paywall Domains",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sebi_status",
+        "claimed_sebi_id",
+        "registered_entity_name",
+        "malicious_apk_count",
+        "non_valid_upi_count",
+        "detected_upi_handles",
+        "vip_paywall_domains"
+      ],
+      "title": "Badge5ScamAndSebi",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "badge_1_edit_delete": {
+      "$ref": "#/$defs/Badge1EditDelete"
+    },
+    "badge_2_fake_price": {
+      "$ref": "#/$defs/Badge2FakePrice"
+    },
+    "badge_3_no_sl_hero_zero": {
+      "$ref": "#/$defs/Badge3NoSlHeroZero"
+    },
+    "badge_4_brokerage_burn": {
+      "$ref": "#/$defs/Badge4BrokerageBurn"
+    },
+    "badge_5_scam_and_sebi": {
+      "$ref": "#/$defs/Badge5ScamAndSebi"
+    }
+  },
+  "required": [
+    "badge_1_edit_delete",
+    "badge_2_fake_price",
+    "badge_3_no_sl_hero_zero",
+    "badge_4_brokerage_burn",
+    "badge_5_scam_and_sebi"
+  ],
+  "title": "ForensicScorecard5Badges",
+  "type": "object"
+}

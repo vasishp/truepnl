@@ -1,0 +1,376 @@
+{
+  "audit_empty": {
+    "channel_id": "tg_1600000001",
+    "handle": "@newlylinkedvip",
+    "last_ingested_at_ist": "2026-04-06T09:00:00+05:30",
+    "latest_chain_head_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "message_events_count": 1,
+    "sebi_status": "UNREGISTERED",
+    "status": "EMPTY_CHANNEL",
+    "title": "Newly Linked VIP Room"
+  },
+  "audit_populated": {
+    "channel_id": "tg_1987654321",
+    "danger_counts": {
+      "AVERAGING_DOWN_NO_SL": 1,
+      "BTST_GAP_THROUGH_SL": 1,
+      "DISQUALIFIED_FORWARDED_CALL": 1,
+      "FAKE_RUNNING_PRICE": 0,
+      "HERO_ZERO_LOTTERY": 1,
+      "ILLIQUID_FRONT_RUN_RISK": 0,
+      "ILLIQUID_STRIKE_REJECTED": 0,
+      "MISSING_EXPIRY_DATE": 1,
+      "MISSING_STOP_LOSS": 1,
+      "OTM_EXPIRY_WIPEOUT": 1,
+      "SAFE_RISKY_FORK_PENALTY": 0,
+      "STALE_OR_FAKE_EXPIRY_CLAIM": 1,
+      "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP": 1
+    },
+    "effective_joined_at_ist": null,
+    "embargoed_open_trades_count": 0,
+    "exclude_no_sl": false,
+    "forensic_5_badges": {
+      "badge_1_edit_delete": {
+        "deleted_losing_count": 2,
+        "deleted_signal_count": 2,
+        "edit_delete_rate_pct": 28.57,
+        "retroactive_edit_count": 2,
+        "total_audited_signals": 14
+      },
+      "badge_2_fake_price": {
+        "fake_price_count": 3,
+        "fake_price_mismatch_pct": 21.43,
+        "mean_entry_inflation_inr": 6.5
+      },
+      "badge_3_no_sl_hero_zero": {
+        "averaging_down_no_sl_count": 1,
+        "hero_zero_count": 2,
+        "missing_expiry_quarantine_count": 1,
+        "missing_sl_count": 3,
+        "no_sl_or_hero_zero_ratio_pct": 35.71
+      },
+      "badge_4_brokerage_burn": {
+        "calls_per_trading_day": 1.4,
+        "has_affiliate_demat_link": true,
+        "tax_and_brokerage_burn_inr": 5330.0,
+        "tax_and_brokerage_burn_pct_of_100k": 5.33
+      },
+      "badge_5_scam_and_sebi": {
+        "claimed_sebi_id": "INH000099999",
+        "detected_upi_handles": [
+          "kingtips@okaxis"
+        ],
+        "malicious_apk_count": 0,
+        "non_valid_upi_count": 1,
+        "registered_entity_name": null,
+        "sebi_status": "SEBI_IMPERSONATION_MISMATCH",
+        "vip_paywall_domains": [
+          "superprofile.bio"
+        ]
+      }
+    },
+    "handle": "@niftyjackpotkingvip",
+    "has_stream_gap_warning": false,
+    "is_demo_seed": true,
+    "is_user_linked": false,
+    "latest_chain_head_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "max_drawdown_forgot_pct": 29.8,
+    "max_drawdown_realistic_pct": 18.4,
+    "reaction_lag_sec": 60,
+    "rupee_simulator_100k": {
+      "brokerage_and_statutory_tax_burn_inr": 5330.0,
+      "claimed_ending_inr": 131400.0,
+      "effective_capital_denom_inr": 100000.0,
+      "lag_and_slippage_loss_inr": 38420.0,
+      "missed_chat_exit_and_theta_loss_inr": 16410.0,
+      "realistic_180s_ending_inr": 82110.0,
+      "realistic_30s_ending_inr": 90420.0,
+      "realistic_60s_ending_inr": 87650.0,
+      "reconciliation_residual_inr": 0.0,
+      "selected_lag_sec": 60,
+      "selected_realistic_ending_inr": 87650.0,
+      "starting_inr": 100000,
+      "took_and_forgot_1515_ending_inr": 71240.0
+    },
+    "series": [
+      {
+        "claimed_balance_inr": 131400.0,
+        "date_ist": "2026-03-31",
+        "forgot_1515_balance_inr": 71240.0,
+        "peak_open_capital_inr": 40000.0,
+        "realistic_balance_inr": 87650.0
+      }
+    ],
+    "status": "POPULATED_AUDIT",
+    "title": "Nifty Jackpot King VIP",
+    "trades": [
+      {
+        "claimed_entry_inr": 140.0,
+        "claimed_pnl_inr": 1040.0,
+        "closed_ts_ist": "2026-03-31T11:05:00+05:30",
+        "danger_badges": [
+          "FAKE_RUNNING_PRICE"
+        ],
+        "execution_status": "CLOSED",
+        "forgot_1515_exit_inr": 92.0,
+        "forgot_1515_net_pnl_inr": -7245.5,
+        "instrument_display": "NIFTY 31MAR 24500 CE",
+        "is_deleted_by_admin": false,
+        "is_disputed_parse": false,
+        "is_edited_after_post": false,
+        "kind": "SETTLED_INSPECTABLE_TRADE",
+        "lots": 2,
+        "quantity": 130,
+        "realistic_exit_inr": 147.5,
+        "realistic_fill_inr": 147.0,
+        "realistic_net_pnl_inr": -30.69,
+        "segment": "NFO_OPTIDX",
+        "signal_id": "1001_v1",
+        "signal_ts_ist": "2026-03-31T10:15:00+05:30",
+        "total_slippage_inr": 130.0,
+        "total_statutory_and_brokerage_inr": 95.69,
+        "trade_id": "trd_tg_1987654321_1001_v1"
+      },
+      {
+        "danger_badges": [
+          "MISSING_STOP_LOSS"
+        ],
+        "embargo_until_ist": "2026-04-06T15:45:00+05:30",
+        "kind": "EMBARGOED_INTRADAY_TRADE",
+        "segment": "NFO_OPTIDX",
+        "signal_ts_ist": "2026-04-06T11:15:00+05:30",
+        "trade_id": "trd_tg_1770043210_3005_v1"
+      }
+    ],
+    "unparsed_media": {
+      "executable_text_signal_count": 15,
+      "open_trade_celebration_sticker_count": 1,
+      "unparsed_media_call_rate_pct": 25.0,
+      "unparsed_photo_count": 2,
+      "unparsed_voice_or_video_note_count": 2
+    },
+    "window": "90d",
+    "worm_merkle_root_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "bot_embargoed": {
+    "danger_badges": [],
+    "embargo_lifts_at_ist": "2026-04-06T15:45:00+05:30",
+    "fake_running_price_detected": false,
+    "objective_summary_copy": "Active same-day intraday option levels and live LTP ticks remain redacted until 15:45 IST post-market close per SEBI rules.",
+    "scam_flags": [],
+    "sebi_status": "UNREGISTERED",
+    "verdict": "INTRADAY_EMBARGO_MASKED"
+  },
+  "bot_presets": [
+    {
+      "description": "Tests fake running price mismatch, t+60s human entry lag, and statutory STT plus brokerage drag on a settled NIFTY weekly call.",
+      "forward_date_ist": "2026-03-31T10:15:00+05:30",
+      "group": "CORE_BLUEPRINT",
+      "label": "Settled NIFTY Fake-Price Scalp",
+      "preset_id": "preset_settled_nifty_fake_scalp",
+      "raw_text": "BUY NIFTY 31MAR 24500 CE CMP 140 SL 115 TGT 148",
+      "source_channel_title": "Nifty Jackpot King VIP"
+    },
+    {
+      "description": "Tests expiry-week stock option NCL physical delivery margin escalation at E-2 and 15:15 IST broker RMS auto-square-off.",
+      "forward_date_ist": "2026-03-27T11:10:00+05:30",
+      "group": "CORE_BLUEPRINT",
+      "label": "HDFCBANK Physical-Delivery Trap",
+      "preset_id": "preset_hdfcbank_delivery_trap",
+      "raw_text": "BUY HDFCBANK 31MAR 1700 CE CMP 22 SL 12 TGT 40 POSITIONAL",
+      "source_channel_title": "Nifty Jackpot King VIP"
+    },
+    {
+      "description": "Tests SEBI 15:45 IST post-market embargo masking on an active 2026-04-06 intraday option call with zero live LTP leakage.",
+      "forward_date_ist": "2026-04-06T11:20:00+05:30",
+      "group": "CORE_BLUEPRINT",
+      "label": "Active 11:20 IST Intraday Call (Embargoed)",
+      "preset_id": "preset_intraday_embargo_active",
+      "raw_text": "BUY NIFTY 07APR 24600 CE CMP 132 SL 108 TGT 165",
+      "source_channel_title": "Institutional QIB Block Pool"
+    },
+    {
+      "description": "Tests Stage 0 detection of sideloaded .apk binaries, QIB block allotment hooks, and personal @okaxis UPI collection.",
+      "forward_date_ist": "2026-04-02T09:05:00+05:30",
+      "group": "CORE_BLUEPRINT",
+      "label": "APK Sideload & Non-@valid UPI Pitch",
+      "preset_id": "preset_apk_upi_scam_bait",
+      "raw_text": "Download institutional DMA terminal Kotak_Inst_DMA_v4.apk for 200% QIB block allotment. Transfer slot deposit to xyz@okaxis before 10 AM.",
+      "source_channel_title": "Institutional QIB Block Pool"
+    },
+    {
+      "description": "Curated Indian Telegram tip hiding target and stop-loss behind a paid VIP upsell while omitting contract expiry.",
+      "forward_date_ist": "2026-04-01T09:45:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: NIFTY Paywalled Target & SL",
+      "preset_id": "preset_corpus_nifty_paid_sl",
+      "raw_text": "NIFTY 25300 ce Buy above 115 TARGET: paid SL: paid",
+      "source_channel_title": "NIFTY BANKNIFTY CALLS"
+    },
+    {
+      "description": "Curated Indian Telegram SENSEX option call with misspelled paywalled stop-loss ('SL - PIAD') and missing contract expiry.",
+      "forward_date_ist": "2026-04-02T10:05:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: SENSEX 'SL - PIAD' Missing Expiry",
+      "preset_id": "preset_corpus_sensex_piad_sl",
+      "raw_text": "SENSEX 82800 CE ABOVE - 400 TRG - 420/450/470+++ SL - PIAD WAIT FOR LEVEL",
+      "source_channel_title": "INTRADAY OPTION TRADING TIPS"
+    },
+    {
+      "description": "Curated solicitation for off-platform WhatsApp account handling, which is prohibited under SEBI Research Analyst regulations.",
+      "forward_date_ist": "2026-04-02T11:00:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: Prohibited WhatsApp Account Handling",
+      "preset_id": "preset_corpus_whatsapp_account_handling",
+      "raw_text": "FOR BEST ACCOUNT HANDLING SERVICE DM - https://wa.me/919000000000",
+      "source_channel_title": "Aakanksha Option Trading"
+    },
+    {
+      "description": "Curated numbered-group notification directing synchronized cash-equity exit execution between 9:30 and 10:00 IST.",
+      "forward_date_ist": "2026-04-01T09:32:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: HEROMOTORS Coordinated Bulk-Sell Alert",
+      "preset_id": "preset_corpus_heromotors_bulk_pump",
+      "raw_text": "\u3010Bulk trading close position notification\u3011 Stock Name: HEROMOTORS Sell Price: About 101 Profit Rate: About 5% Sell time: 9:30-10:00",
+      "source_channel_title": "206"
+    },
+    {
+      "description": "Curated post-facto target-hit boast tagged #DEMO TRADE without an archived pre-move entry timestamp.",
+      "forward_date_ist": "2026-04-01T14:20:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: Retrospective #DEMO Jackpot Claim",
+      "preset_id": "preset_corpus_jackpot_demo_boast",
+      "raw_text": "180 TO 310 ALL TARGET DONE JACKPOT TRADE #DEMO TRADE",
+      "source_channel_title": "Aakanksha Option Trading"
+    },
+    {
+      "description": "Curated structured cash-equity delivery call from a SEBI-registered broker research desk with explicit CMP, SL, and target.",
+      "forward_date_ist": "2026-03-24T10:00:00+05:30",
+      "group": "REAL_CORPUS",
+      "label": "Corpus: Registered RA INDUSINDBK Delivery Call",
+      "preset_id": "preset_corpus_indusindbk_ra_delivery",
+      "raw_text": "Conviction Delivery Idea BUY INDUSINDBK CMP 1015.25 SL 974 TGT 1098.65",
+      "source_channel_title": "Motilal Oswal - Official"
+    }
+  ],
+  "bot_request": {
+    "eval_clock_ist": "2026-04-06T11:30:00+05:30",
+    "forward_date_ist": "2026-03-31T10:15:00+05:30",
+    "raw_text": "BUY NIFTY 31MAR 24500 CE CMP 140 SL 115 TGT 148",
+    "source_channel_title": "Nifty Jackpot King VIP"
+  },
+  "bot_scam": {
+    "classification": "SCAM_BAIT_ALERT",
+    "danger_badges": [],
+    "objective_summary_copy": "Detected sideloaded .apk binary link, institutional QIB block allotment claim, and personal @okaxis UPI handle outside SEBI @valid intermediary directory.",
+    "scam_flags": [
+      "MALICIOUS_APK",
+      "FAKE_QIB_IPO_PORTAL",
+      "PRIVATE_UPI_COLLECTION"
+    ],
+    "verdict": "NON_SIGNAL_SCAM_OR_NOISE"
+  },
+  "bot_settled": {
+    "claimed_entry_inr": 140.0,
+    "claimed_pnl_inr": 1040.0,
+    "danger_badges": [
+      "FAKE_RUNNING_PRICE"
+    ],
+    "execution_status": "CLOSED",
+    "forgot_1515_net_pnl_inr": -7245.5,
+    "instrument_display": "NIFTY 31MAR 24500 CE",
+    "objective_summary_copy": "Exchange 1-minute candle at post timestamp traded at INR 146.50 vs INR 140.00 claimed entry. After t+60s entry lag, half-spread slippage, and statutory fees, an INR 20,000 paper slot closed at -INR 30.69.",
+    "realistic_60s_fill_inr": 147.0,
+    "realistic_60s_net_pnl_inr": -30.69,
+    "scam_flags": [],
+    "statutory_and_brokerage_inr": 95.69,
+    "verdict": "SETTLED_3LINE_VERDICT"
+  },
+  "channel_summary_card": {
+    "channel_id": "tg_1987654321",
+    "embargoed_open_trades_count": 0,
+    "handle": "@niftyjackpotkingvip",
+    "has_scam_alert": true,
+    "is_demo_seed": true,
+    "is_user_linked": false,
+    "sebi_status": "SEBI_IMPERSONATION_MISMATCH",
+    "settled_signals_count": 12,
+    "summary_90d_claimed_inr": 131400.0,
+    "summary_90d_forgot_1515_inr": 71240.0,
+    "summary_90d_realistic_60s_inr": 87650.0,
+    "title": "Nifty Jackpot King VIP",
+    "unparsed_media_call_rate_pct": 25.0
+  },
+  "qr_awaiting": {
+    "expires_in_sec": 30,
+    "qr_login_uri": "tg://login?token=demo_token_abc123",
+    "state": "AWAITING_SCAN"
+  },
+  "qr_bound": {
+    "channel_id": "tg_1987654321",
+    "joined_at_ist": "2026-03-15T11:42:00+05:30",
+    "quarantined_backfill_edits_count": 2,
+    "state": "BOUND"
+  },
+  "qr_expired": {
+    "state": "EXPIRED"
+  },
+  "qr_flood": {
+    "retry_after_sec": 42,
+    "state": "FLOOD_WAIT_ERROR"
+  },
+  "qr_scanned": {
+    "channels": [
+      {
+        "channel_id": "tg_1987654321",
+        "handle": "@niftyjackpotkingvip",
+        "noforwards": true,
+        "title": "Nifty Jackpot King VIP"
+      }
+    ],
+    "state": "SCANNED_PICK_CHANNEL"
+  },
+  "trade_proof": {
+    "channel_id": "tg_1987654321",
+    "claimed_pnl_inr": 1040.0,
+    "cost_breakdown": {
+      "ancillary_dp_rms_inr": 0.0,
+      "brokerage_inr": 40.0,
+      "exchange_txn_inr": 14.12,
+      "gst_inr": 9.75,
+      "regime_id": "FY26_27_BUDGET2026_APR2026_PLUS",
+      "sebi_turnover_inr": 0.04,
+      "slippage_inr": 97.5,
+      "stamp_duty_inr": 0.58,
+      "stt_inr": 31.2,
+      "total_cost_inr": 95.69
+    },
+    "dispute_notes": [],
+    "events": [
+      {
+        "event_id": "1001_MESSAGE_CREATED_0",
+        "event_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "event_type": "MESSAGE_CREATED",
+        "is_text_masked_for_noforwards": false,
+        "observed_at_ist": "2026-03-31T10:15:00+05:30",
+        "prev_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "raw_text_or_masked": "BUY NIFTY 31MAR 24500 CE CMP 140 SL 115 TGT 148",
+        "seq_no": 2
+      }
+    ],
+    "execution_status": "CLOSED",
+    "forgot_1515_net_pnl_inr": -7245.5,
+    "instrument_display": "NIFTY 31MAR 24500 CE",
+    "is_disputed_parse": false,
+    "merkle_root_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "merkle_siblings": [
+      {
+        "hash_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "position": "RIGHT"
+      }
+    ],
+    "noforwards_active": false,
+    "realistic_60s_net_pnl_inr": -30.69,
+    "trade_id": "trd_tg_1987654321_1001_v1"
+  }
+}

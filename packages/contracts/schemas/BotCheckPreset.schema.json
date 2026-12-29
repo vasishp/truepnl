@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "forward_date_ist": {
+      "title": "Forward Date Ist",
+      "type": "string"
+    },
+    "group": {
+      "enum": [
+        "CORE_BLUEPRINT",
+        "REAL_CORPUS"
+      ],
+      "title": "Group",
+      "type": "string"
+    },
+    "label": {
+      "title": "Label",
+      "type": "string"
+    },
+    "preset_id": {
+      "title": "Preset Id",
+      "type": "string"
+    },
+    "raw_text": {
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "source_channel_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Source Channel Title"
+    }
+  },
+  "required": [
+    "preset_id",
+    "group",
+    "label",
+    "description",
+    "raw_text",
+    "forward_date_ist",
+    "source_channel_title"
+  ],
+  "title": "BotCheckPreset",
+  "type": "object"
+}

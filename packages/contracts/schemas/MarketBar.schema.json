@@ -1,0 +1,173 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bar_ts_ist": {
+      "title": "Bar Ts Ist",
+      "type": "string"
+    },
+    "close": {
+      "title": "Close",
+      "type": "number"
+    },
+    "contract_expiry": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contract Expiry"
+    },
+    "high": {
+      "title": "High",
+      "type": "number"
+    },
+    "instrument_key": {
+      "title": "Instrument Key",
+      "type": "string"
+    },
+    "interval": {
+      "default": "1m",
+      "enum": [
+        "1m",
+        "1s"
+      ],
+      "title": "Interval",
+      "type": "string"
+    },
+    "lot_size": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lot Size"
+    },
+    "low": {
+      "title": "Low",
+      "type": "number"
+    },
+    "one_sec_prices": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "One Sec Prices"
+    },
+    "open": {
+      "title": "Open",
+      "type": "number"
+    },
+    "open_interest": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Open Interest"
+    },
+    "option_right": {
+      "anyOf": [
+        {
+          "enum": [
+            "CE",
+            "PE"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Option Right"
+    },
+    "option_strike": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Option Strike"
+    },
+    "segment": {
+      "anyOf": [
+        {
+          "enum": [
+            "NSE_EQ_INTRADAY",
+            "NSE_EQ_DELIVERY",
+            "NFO_OPTIDX",
+            "NFO_OPTSTK",
+            "NFO_FUT",
+            "BFO_OPTIDX",
+            "MCX_OPT",
+            "MCX_FUT"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Segment"
+    },
+    "spot_close": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spot Close"
+    },
+    "volume": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Volume"
+    }
+  },
+  "required": [
+    "instrument_key",
+    "bar_ts_ist",
+    "open",
+    "high",
+    "low",
+    "close"
+  ],
+  "title": "MarketBar",
+  "type": "object"
+}

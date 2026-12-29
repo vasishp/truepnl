@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "DailyMtmPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "cumulative_net_equity_contribution_inr": {
+          "title": "Cumulative Net Equity Contribution Inr",
+          "type": "number"
+        },
+        "mark_price": {
+          "title": "Mark Price",
+          "type": "number"
+        },
+        "realized_net_inr": {
+          "title": "Realized Net Inr",
+          "type": "number"
+        },
+        "trading_date": {
+          "title": "Trading Date",
+          "type": "string"
+        },
+        "unrealized_mtm_net_inr": {
+          "title": "Unrealized Mtm Net Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "trading_date",
+        "mark_price",
+        "realized_net_inr",
+        "unrealized_mtm_net_inr",
+        "cumulative_net_equity_contribution_inr"
+      ],
+      "title": "DailyMtmPoint",
+      "type": "object"
+    },
+    "StatutoryCostBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "ancillary_dp_rms_inr": {
+          "default": 0.0,
+          "title": "Ancillary Dp Rms Inr",
+          "type": "number"
+        },
+        "brokerage_inr": {
+          "default": 0.0,
+          "title": "Brokerage Inr",
+          "type": "number"
+        },
+        "exchange_txn_inr": {
+          "default": 0.0,
+          "title": "Exchange Txn Inr",
+          "type": "number"
+        },
+        "gst_inr": {
+          "default": 0.0,
+          "title": "Gst Inr",
+          "type": "number"
+        },
+        "regime_id": {
+          "title": "Regime Id",
+          "type": "string"
+        },
+        "sebi_turnover_inr": {
+          "default": 0.0,
+          "title": "Sebi Turnover Inr",
+          "type": "number"
+        },
+        "slippage_inr": {
+          "default": 0.0,
+          "title": "Slippage Inr",
+          "type": "number"
+        },
+        "stamp_duty_inr": {
+          "default": 0.0,
+          "title": "Stamp Duty Inr",
+          "type": "number"
+        },
+        "stt_inr": {
+          "default": 0.0,
+          "title": "Stt Inr",
+          "type": "number"
+        },
+        "total_cost_inr": {
+          "default": 0.0,
+          "title": "Total Cost Inr",
+          "type": "number"
+        }
+      },
+      "required": [
+        "regime_id"
+      ],
+      "title": "StatutoryCostBreakdown",
+      "type": "object"
+    },
+    "TrancheExitRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "exit_cost": {
+          "$ref": "#/$defs/StatutoryCostBreakdown"
+        },
+        "exit_reason": {
+          "title": "Exit Reason",
+          "type": "string"
+        },
+        "exit_ts_ist": {
+          "title": "Exit Ts Ist",
+          "type": "string"
+        },
+        "gross_pnl_inr": {
+          "title": "Gross Pnl Inr",
+          "type": "number"
+        },
+        "quantity": {
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "raw_exit_price": {
+          "title": "Raw Exit Price",
+          "type": "number"
+        },
+        "slipped_exit_price": {
+          "title": "Slipped Exit Price",
+          "type": "number"
+        },
+        "tranche_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Tranche Indices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tranche_indices",
+        "exit_ts_ist",
+        "exit_reason",
+        "quantity",
+        "raw_exit_price",
+        "slipped_exit_price",
+        "gross_pnl_inr",
+        "exit_cost"
+      ],
+      "title": "TrancheExitRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "cost_breakdown": {
+      "$ref": "#/$defs/StatutoryCostBreakdown"
+    },
+    "daily_mtm_curve": {
+      "items": {
+        "$ref": "#/$defs/DailyMtmPoint"
+      },
+      "title": "Daily Mtm Curve",
+      "type": "array"
+    },
+    "deployed_capital_inr": {
+      "default": 0.0,
+      "title": "Deployed Capital Inr",
+      "type": "number"
+    },
+    "effective_slot_denom_inr": {
+      "default": 20000.0,
+      "title": "Effective Slot Denom Inr",
+      "type": "number"
+    },
+    "entry_fill_ts_ist": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entry Fill Ts Ist"
+    },
+    "execution_status": {
+      "enum": [
+        "CLOSED",
+        "OPEN_MTM",
+        "UNTRIGGERED_EXPIRED",
+        "UNEXECUTABLE_CHASING",
+        "UNEXECUTABLE_MISSING_EXPIRY",
+        "UNEXECUTABLE_OFF_MARKET",
+        "UNEXECUTABLE_AMBIGUOUS",
+        "STALE_OR_FAKE_EXPIRY_CLAIM",
+        "DISQUALIFIED_FORWARDED_CALL",
+        "ILLIQUID_STRIKE_REJECTED",
+        "CANCELLED_BEFORE_FILL",
+        "QUARANTINED_BACKFILL_EDIT"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "final_exit_ts_ist": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Final Exit Ts Ist"
+    },
+    "gross_pnl_inr": {
+      "default": 0.0,
+      "title": "Gross Pnl Inr",
+      "type": "number"
+    },
+    "lag_sec": {
+      "enum": [
+        30,
+        60,
+        180
+      ],
+      "title": "Lag Sec",
+      "type": "integer"
+    },
+    "lots": {
+      "default": 0,
+      "title": "Lots",
+      "type": "integer"
+    },
+    "net_pnl_inr": {
+      "default": 0.0,
+      "title": "Net Pnl Inr",
+      "type": "number"
+    },
+    "quantity": {
+      "default": 0,
+      "title": "Quantity",
+      "type": "integer"
+    },
+    "tranche_exits": {
+      "items": {
+        "$ref": "#/$defs/TrancheExitRecord"
+      },
+      "title": "Tranche Exits",
+      "type": "array"
+    },
+    "verified_entry_fill_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified Entry Fill Inr"
+    },
+    "verified_exit_fill_inr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verified Exit Fill Inr"
+    }
+  },
+  "required": [
+    "lag_sec",
+    "execution_status",
+    "cost_breakdown"
+  ],
+  "title": "LagExecutionOutcome",
+  "type": "object"
+}

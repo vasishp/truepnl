@@ -1,0 +1,267 @@
+{
+  "$defs": {
+    "BotIntradayEmbargoMaskedVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "embargo_lifts_at_ist": {
+          "title": "Embargo Lifts At Ist",
+          "type": "string"
+        },
+        "fake_running_price_detected": {
+          "title": "Fake Running Price Detected",
+          "type": "boolean"
+        },
+        "objective_summary_copy": {
+          "title": "Objective Summary Copy",
+          "type": "string"
+        },
+        "scam_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scam Flags",
+          "type": "array"
+        },
+        "sebi_status": {
+          "enum": [
+            "UNREGISTERED",
+            "REGISTRY_MATCH",
+            "SEBI_IMPERSONATION_MISMATCH"
+          ],
+          "title": "Sebi Status",
+          "type": "string"
+        },
+        "verdict": {
+          "const": "INTRADAY_EMBARGO_MASKED",
+          "default": "INTRADAY_EMBARGO_MASKED",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "embargo_lifts_at_ist",
+        "fake_running_price_detected",
+        "danger_badges",
+        "scam_flags",
+        "sebi_status",
+        "objective_summary_copy"
+      ],
+      "title": "BotIntradayEmbargoMaskedVerdict",
+      "type": "object"
+    },
+    "BotNonSignalScamOrNoiseVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "classification": {
+          "enum": [
+            "SCAM_BAIT_ALERT",
+            "UNVERIFIED_BOAST",
+            "UNEXECUTABLE_INCOMPLETE",
+            "PROMO_NOISE"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "objective_summary_copy": {
+          "title": "Objective Summary Copy",
+          "type": "string"
+        },
+        "scam_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scam Flags",
+          "type": "array"
+        },
+        "verdict": {
+          "const": "NON_SIGNAL_SCAM_OR_NOISE",
+          "default": "NON_SIGNAL_SCAM_OR_NOISE",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "classification",
+        "danger_badges",
+        "scam_flags",
+        "objective_summary_copy"
+      ],
+      "title": "BotNonSignalScamOrNoiseVerdict",
+      "type": "object"
+    },
+    "BotSettled3LineVerdict": {
+      "additionalProperties": false,
+      "properties": {
+        "claimed_entry_inr": {
+          "title": "Claimed Entry Inr",
+          "type": "number"
+        },
+        "claimed_pnl_inr": {
+          "title": "Claimed Pnl Inr",
+          "type": "number"
+        },
+        "danger_badges": {
+          "items": {
+            "enum": [
+              "OTM_EXPIRY_WIPEOUT",
+              "STOCK_OPTION_PHYSICAL_DELIVERY_TRAP",
+              "BTST_GAP_THROUGH_SL",
+              "AVERAGING_DOWN_NO_SL",
+              "HERO_ZERO_LOTTERY",
+              "MISSING_EXPIRY_DATE",
+              "MISSING_STOP_LOSS",
+              "STALE_OR_FAKE_EXPIRY_CLAIM",
+              "DISQUALIFIED_FORWARDED_CALL",
+              "ILLIQUID_STRIKE_REJECTED",
+              "ILLIQUID_FRONT_RUN_RISK",
+              "FAKE_RUNNING_PRICE",
+              "SAFE_RISKY_FORK_PENALTY"
+            ],
+            "type": "string"
+          },
+          "title": "Danger Badges",
+          "type": "array"
+        },
+        "execution_status": {
+          "enum": [
+            "CLOSED",
+            "UNTRIGGERED_EXPIRED",
+            "UNEXECUTABLE_CHASING",
+            "UNEXECUTABLE_MISSING_EXPIRY",
+            "UNEXECUTABLE_OFF_MARKET",
+            "UNEXECUTABLE_AMBIGUOUS",
+            "STALE_OR_FAKE_EXPIRY_CLAIM",
+            "DISQUALIFIED_FORWARDED_CALL",
+            "ILLIQUID_STRIKE_REJECTED",
+            "CANCELLED_BEFORE_FILL",
+            "QUARANTINED_BACKFILL_EDIT"
+          ],
+          "title": "Execution Status",
+          "type": "string"
+        },
+        "forgot_1515_net_pnl_inr": {
+          "title": "Forgot 1515 Net Pnl Inr",
+          "type": "number"
+        },
+        "instrument_display": {
+          "title": "Instrument Display",
+          "type": "string"
+        },
+        "objective_summary_copy": {
+          "title": "Objective Summary Copy",
+          "type": "string"
+        },
+        "realistic_60s_fill_inr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Realistic 60S Fill Inr"
+        },
+        "realistic_60s_net_pnl_inr": {
+          "title": "Realistic 60S Net Pnl Inr",
+          "type": "number"
+        },
+        "scam_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scam Flags",
+          "type": "array"
+        },
+        "statutory_and_brokerage_inr": {
+          "title": "Statutory And Brokerage Inr",
+          "type": "number"
+        },
+        "verdict": {
+          "const": "SETTLED_3LINE_VERDICT",
+          "default": "SETTLED_3LINE_VERDICT",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "instrument_display",
+        "execution_status",
+        "claimed_entry_inr",
+        "realistic_60s_fill_inr",
+        "claimed_pnl_inr",
+        "realistic_60s_net_pnl_inr",
+        "forgot_1515_net_pnl_inr",
+        "statutory_and_brokerage_inr",
+        "danger_badges",
+        "scam_flags",
+        "objective_summary_copy"
+      ],
+      "title": "BotSettled3LineVerdict",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "INTRADAY_EMBARGO_MASKED": "#/$defs/BotIntradayEmbargoMaskedVerdict",
+      "NON_SIGNAL_SCAM_OR_NOISE": "#/$defs/BotNonSignalScamOrNoiseVerdict",
+      "SETTLED_3LINE_VERDICT": "#/$defs/BotSettled3LineVerdict"
+    },
+    "propertyName": "verdict"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/BotIntradayEmbargoMaskedVerdict"
+    },
+    {
+      "$ref": "#/$defs/BotSettled3LineVerdict"
+    },
+    {
+      "$ref": "#/$defs/BotNonSignalScamOrNoiseVerdict"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "pattern": "^([1-9][0-9]*_(MESSAGE_CREATED|MESSAGE_DELETED)_0|[1-9][0-9]*_MESSAGE_EDITED_[1-9][0-9]*|0_AUDIT_GAP_DETECTED_[1-9][0-9]*|0_CHANNEL_BIO_UPDATED_[0-9]+_[0-9a-f]{12})$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_sha256": {
+      "title": "Event Sha256",
+      "type": "string"
+    },
+    "event_type": {
+      "title": "Event Type",
+      "type": "string"
+    },
+    "is_text_masked_for_noforwards": {
+      "title": "Is Text Masked For Noforwards",
+      "type": "boolean"
+    },
+    "observed_at_ist": {
+      "title": "Observed At Ist",
+      "type": "string"
+    },
+    "prev_event_hash": {
+      "title": "Prev Event Hash",
+      "type": "string"
+    },
+    "raw_text_or_masked": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Text Or Masked"
+    },
+    "seq_no": {
+      "title": "Seq No",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "event_id",
+    "seq_no",
+    "event_type",
+    "observed_at_ist",
+    "raw_text_or_masked",
+    "is_text_masked_for_noforwards",
+    "prev_event_hash",
+    "event_sha256"
+  ],
+  "title": "ArchivedEventProofItem",
+  "type": "object"
+}
