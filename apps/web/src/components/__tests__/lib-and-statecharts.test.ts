@@ -21,6 +21,7 @@ import {
   pnlColorClass,
   shortenSha256,
 } from "../../lib/formatters";
+import { encodeQrMatrix } from "../../lib/qr-encoder";
 import {
   DANGER_BADGE_EXPLANATIONS,
   DANGER_BADGE_META,
@@ -570,5 +571,19 @@ describe("Deterministic screen-state derivation across all 6 UI states", () => {
     expect(unlinkRes.dek_destroyed).toBe(true);
 
     vi.unstubAllGlobals();
+  });
+
+  it("encodes ISO/IEC 18004 QR matrices with hollow 7x7 finder rings and timing strips", () => {
+    const m = encodeQrMatrix("tg://login?token=demo_scoped_token_1234567890");
+    expect(m.length).toBe(29);
+    // Hollow 7x7 top-left finder: outer border true, inner ring (1,1) false, bullseye (3,3) true, separator (7,0) false
+    expect(m[0]?.[0]).toBe(true);
+    expect(m[1]?.[1]).toBe(false);
+    expect(m[3]?.[3]).toBe(true);
+    expect(m[7]?.[0]).toBe(false);
+    // Alternating timing strip on row 6
+    expect(m[6]?.[8]).toBe(true);
+    expect(m[6]?.[9]).toBe(false);
+    expect(m[6]?.[10]).toBe(true);
   });
 });

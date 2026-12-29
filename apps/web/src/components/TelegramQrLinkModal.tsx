@@ -18,6 +18,7 @@ import type {
 } from "@truepnl/contracts";
 import { assertNeverUiState, type UiScreenState } from "../../tokens/ui-states";
 import { formatIstDateTime } from "../lib/formatters";
+import { encodeQrMatrix } from "../lib/qr-encoder";
 
 export interface TelegramQrLinkModalProps {
   readonly isOpen: boolean;
@@ -33,23 +34,23 @@ export interface TelegramQrLinkModalProps {
 }
 
 function renderDeterministicQrSvg(uri: string): React.JSX.Element {
+  const matrix = encodeQrMatrix(uri);
+  const size = matrix.length;
+  const quiet = 4;
+  const total = size + quiet * 2;
   const cells: React.JSX.Element[] = [];
-  const grid = 15;
-  for (let r = 0; r < grid; r += 1) {
-    for (let c = 0; c < grid; c += 1) {
-      const isCornerFinder =
-        (r < 4 && c < 4) || (r < 4 && c >= grid - 4) || (r >= grid - 4 && c < 4);
-      const charCode = uri.charCodeAt((r * grid + c) % Math.max(1, uri.length));
-      const filled = isCornerFinder || (charCode + r * 7 + c * 13) % 3 === 0;
-      if (filled) {
+  for (let r = 0; r < size; r += 1) {
+    const row = matrix[r];
+    if (!row) continue;
+    for (let c = 0; c < size; c += 1) {
+      if (row[c]) {
         cells.push(
           <rect
             key={`${r}-${c}`}
-            x={c * 10 + 10}
-            y={r * 10 + 10}
-            width={8}
-            height={8}
-            rx={1.5}
+            x={c + quiet}
+            y={r + quiet}
+            width={1}
+            height={1}
             fill="#0F172A"
           />,
         );
@@ -58,12 +59,13 @@ function renderDeterministicQrSvg(uri: string): React.JSX.Element {
   }
   return (
     <svg
-      viewBox="0 0 170 170"
+      viewBox={`0 0 ${total} ${total}`}
+      shapeRendering="crispEdges"
       role="img"
       aria-label="Telegram channel connection QR code"
-      className="mx-auto h-40 w-40 rounded-lg border border-hairline bg-surface p-2"
+      className="mx-auto h-44 w-44 rounded-lg border border-hairline bg-surface p-2"
     >
-      <rect width="170" height="170" fill="#FFFFFF" />
+      <rect width={total} height={total} fill="#FFFFFF" />
       {cells}
     </svg>
   );
