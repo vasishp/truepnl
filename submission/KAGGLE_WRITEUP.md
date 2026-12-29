@@ -62,7 +62,11 @@ Indian Telegram tip channels write unstructured Hinglish, Devanagari, and shorth
 - **Automated suite:** Python & formal mutation tests passed (`0` mutation survivors), Vitest + Playwright Chromium E2E flows passed, `p95 = 10.64 ms` audit latency (`p50 = 4.90 ms`), `4,077`-byte rollup (`<= 12,288 B`), `LCP = 188 ms`, `CLS = 0`, `INP = 24 ms`, `60/60` mobile buttons `>= 48x48 px`.
 
 ### How judges can test the live deployed app (zero login required)
-1. Open the **Live Cloud Run App URL** (no account or Telegram login needed).
+- **Live Cloud Run App:** https://truepnl-994696280964.asia-south1.run.app
+- **1080p Demo Video (YouTube):** https://youtu.be/OaUgPKlsJec
+- **Public GitHub Repo:** https://github.com/vasishp/truepnl
+
+1. Open the **Live Cloud Run App URL** above (no account or Telegram login needed).
 2. Click **`View Track Record`** on **`Nifty Jackpot King VIP`** to explore the `₹1,00,000` 3-line chart, toggle Entry Delay (`30s` / `60s` / `3m`), switch to `Since Joined`, and click **`Proof`** on the March 24 deleted call to inspect the SHA-256 chain and statutory tax receipt.
 3. Open **`Institutional QIB Block Pool`** at `Live · 11:30 AM` (`Live option call · Hidden till 3:45 PM`), then click **`Closed · 4:00 PM`** in the top Market clock bar to watch the live SEBI embargo unlock.
 4. Open **`Check a Tip`** (`/tip-check`, with `/bot-check` redirecting automatically) and click any of the **10 preset chips** (including 6 real Indian Telegram corpus samples: `"SL - PIAD"` missing expiry, prohibited WhatsApp account handling, and `HEROMOTORS` coordinated bulk-sell alerts).

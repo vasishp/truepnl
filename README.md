@@ -1,5 +1,9 @@
 # TrueP&L: Consumer fraud-detection paper-trade reality engine for Indian Telegram tip channels
 
+- **Live Deployed App (Google Cloud Run Mumbai `asia-south1`):** https://truepnl-994696280964.asia-south1.run.app
+- **1080p Narrated Demo Video (YouTube):** https://youtu.be/OaUgPKlsJec
+- **Public GitHub Repository:** https://github.com/vasishp/truepnl
+
 TrueP&L is a consumer fraud-detection and forensic paper-trade audit engine built for Indian retail investors evaluating Telegram stock and options tip channels. Retail followers either forward a single Telegram message to `@TruePnLBot` for a 5-second reality check with zero login, or link a selected public or `noforwards` VIP Telegram channel via a QR-scoped MTProto bridge backed by an append-only SHA-256 event log.
 
 TrueP&L replays every archived Telegram call against historical NSE and BSE 1-minute market candles, human execution delay (`t + 60s`), April 2026 Indian statutory trading taxes (`0.15%` options sell STT, `INR 20` per-order brokerage, exchange turnover fees, stamp duty, and `18%` GST), passive `"Took Tip & Forgot"` (`15:15 IST` intraday auto-square-off or `15:29 IST` expiry) behavior, and cryptographic edit or deletion proofs. Every channel starts from a standardized `₹1,00,000` fixed-slot capital baseline and reconciles claimed paper gains to actual net follower outcomes with `₹0.00` residual error.

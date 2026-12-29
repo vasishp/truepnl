@@ -1,6 +1,9 @@
 # TrueP&L Buildathon submission brief
 
 **Project:** TrueP&L: Consumer fraud-detection paper-trade reality engine for Indian Telegram tip channels  
+**Live Cloud Run App (`asia-south1`):** https://truepnl-994696280964.asia-south1.run.app  
+**1080p Demo Video (YouTube):** https://youtu.be/OaUgPKlsJec  
+**Public GitHub Repository:** https://github.com/vasishp/truepnl  
 **Cloud & AI Region:** Google Cloud `asia-south1` Mumbai (Cloud Run Services, Worker Pool, Jobs, Firestore Native, Cloud KMS, Vertex AI Gemini 2.5 Flash & Pro)  
 **One-Command Demo:** `make demo` (`http://localhost:3000` and `http://localhost:8080/api/v1/health`)  
 **Verification Gate:** `make verify` (`p95 = 10.64 ms` audit BFF, `4,077 B` rollup, `LCP = 188 ms`, `0` formal mutation survivors)
