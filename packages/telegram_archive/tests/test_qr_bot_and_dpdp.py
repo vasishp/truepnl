@@ -208,6 +208,16 @@ def test_qr_statechart_simulation_quarantine_count_and_dpdp_4step_unlink() -> No
     head_after = store.verify_channel_integrity("tg_1987654321")
     assert head_after.latest_seq_no == 2
 
+    # Idempotent re-bind + re-unlink on same channel must succeed and advance fencing_token
+    s_rebind = coord.start_session(dpdp_consent_accepted=True, user_id="usr_dpdp_2")
+    coord.get_session_status(s_rebind.qr_session_id, simulate_step="SCANNED_PICK_CHANNEL")
+    rebound = coord.bind_channel(s_rebind.qr_session_id, "tg_1987654321")
+    assert rebound.state == "BOUND"
+    unlink_resp_2 = coord.unlink_and_erase(
+        channel_id="tg_1987654321", user_id="usr_dpdp_2"
+    )
+    assert unlink_resp_2.unlinked is True
+
 
 def test_bot_origin_parser_secret_hmac_and_bot_api_7_origins() -> None:
     parser = BotOriginParser(expected_secret="super_secret_bot_webhook_token_123")

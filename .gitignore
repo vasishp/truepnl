@@ -28,3 +28,8 @@ apps/web/test-results/
 .env.*
 !.env.example
 .DS_Store
+
+# Generated demo video/audio binaries (uploaded to YouTube / Kaggle directly)
+submission/*.mp4
+submission/*.mp3
+submission/*.webm

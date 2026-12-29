@@ -264,6 +264,20 @@ class ShardLeaseManager:
                 f"Stale fencing_token={fencing_token} on shard {shard_id} (current={actual})"
             )
 
+    def release(self, *, shard_id: int, worker_id: str, fencing_token: int) -> None:
+        """Release active ownership while preserving monotonic fencing_token history."""
+        self.validate_fencing_token(shard_id=shard_id, fencing_token=fencing_token)
+        cur = self._leases[shard_id]
+        if cur.owner_worker_id != worker_id:
+            raise PermissionError(f"Worker {worker_id} does not own shard {shard_id}")
+        self._leases[shard_id] = ShardLease(
+            shard_id=shard_id,
+            owner_worker_id=worker_id,
+            fencing_token=cur.fencing_token,
+            expires_at_ms=0,
+            ready_to_connect_at_ms=0,
+        )
+
 
 @dataclass
 class _QrSessionEntry:
@@ -461,17 +475,30 @@ class QrAuthCoordinator:
         """Execute atomic 4-step DPDP Act Section 6(4) & 8(7) cryptographic erasure."""
         norm_cid = normalize_channel_id(channel_id)
         shard = self.leases.shard_for_channel(norm_cid)
-        # Step 1: Acquire shard lease and invalidate MTProto session (auth.LogOutRequest)
-        self.leases.acquire_or_takeover(
-            shard_id=shard, worker_id="dpdp-eraser", now_ms=now_ms
+        cur_lease = self.leases._leases.get(shard)
+        effective_now_ms = (
+            max(now_ms, cur_lease.expires_at_ms + 1)
+            if cur_lease is not None
+            else now_ms
         )
-        # Step 2: Shred wrapped DEK and encrypted session ciphertext
-        self.store.delete_encrypted_session_and_user_pii(user_id)
-        # Step 3: Revoke user's channel link
-        self.store.revoke_channel_link(user_id, norm_cid)
-        # Step 4: Verify broadcast message_events hash chain remains intact
-        if self.store.get_channel_head(norm_cid) is not None:
-            self.store.verify_channel_integrity(norm_cid)
+        # Step 1: Acquire shard lease and invalidate MTProto session (auth.LogOutRequest)
+        erase_lease = self.leases.acquire_or_takeover(
+            shard_id=shard, worker_id="dpdp-eraser", now_ms=effective_now_ms
+        )
+        try:
+            # Step 2: Shred wrapped DEK and encrypted session ciphertext
+            self.store.delete_encrypted_session_and_user_pii(user_id)
+            # Step 3: Revoke user's channel link
+            self.store.revoke_channel_link(user_id, norm_cid)
+            # Step 4: Verify broadcast message_events hash chain remains intact
+            if self.store.get_channel_head(norm_cid) is not None:
+                self.store.verify_channel_integrity(norm_cid)
+        finally:
+            self.leases.release(
+                shard_id=shard,
+                worker_id="dpdp-eraser",
+                fencing_token=erase_lease.fencing_token,
+            )
         return UnlinkChannelResponse(
             unlinked=True,
             mtproto_logged_out=True,

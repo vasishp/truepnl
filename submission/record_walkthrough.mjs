@@ -245,12 +245,17 @@ async function main() {
   await smoothScrollTo(page, 0, 500);
   await moveAndClick(page, page.getByTestId("nav-open-qr-modal-btn"), 350, 900);
   const modal = page.getByTestId("telegram-qr-link-modal");
-  await moveAndClick(modal, modal.getByTestId("dpdp-consent-checkbox"), 300, 500);
-  await moveAndClick(modal, modal.getByTestId("generate-qr-token-btn"), 300, 1400);
-  await moveAndClick(modal, modal.getByTestId("sim-qr-scan-btn"), 300, 1200);
-  await moveAndClick(modal, modal.getByTestId("bind-selected-channel-btn"), 300, 1200);
-  await moveAndClick(modal, modal.getByTestId("unlink-channel-btn"), 300, 1800);
-  await moveAndClick(modal, modal.getByTestId("close-qr-modal-btn"), 250, 500);
+  await moveAndClick(page, modal.getByTestId("dpdp-consent-checkbox"), 300, 500);
+  await moveAndClick(page, modal.getByTestId("generate-qr-token-btn"), 300, 1400);
+  await moveAndClick(page, modal.getByTestId("sim-qr-scan-btn"), 300, 900);
+  await modal.getByTestId("qr-state-pick-channel").waitFor({ state: "visible", timeout: 8000 });
+  const pickOption = modal.locator('[role="radio"]').first();
+  if ((await pickOption.count()) > 0) {
+    await moveAndClick(page, pickOption, 250, 400);
+  }
+  await moveAndClick(page, modal.getByTestId("bind-selected-channel-btn"), 300, 1100);
+  await moveAndClick(page, modal.getByTestId("unlink-channel-btn"), 300, 1800);
+  await moveAndClick(page, modal.getByTestId("close-qr-modal-btn"), 250, 500);
 
   // Live 11:30 AM -> 4:00 PM SEBI Embargo Unlock
   await page.goto(`${BASE_URL}/channels/tg_1770043210`, { waitUntil: "networkidle" });

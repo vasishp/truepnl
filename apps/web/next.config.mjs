@@ -12,6 +12,19 @@ const nextConfig = {
   experimental: {
     externalDir: true,
   },
+  async rewrites() {
+    const upstream = process.env.INTERNAL_API_UPSTREAM?.trim();
+    if (!upstream) {
+      return [];
+    }
+    const base = upstream.replace(/\/+$/, "");
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${base}/api/v1/:path*`,
+      },
+    ];
+  },
   webpack: (config) => {
     config.resolve = config.resolve ?? {};
     config.resolve.alias = {
