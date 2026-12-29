@@ -29,11 +29,24 @@ Retail investors in India face two overlapping harms inside Telegram trading cha
 3. **Three-step scam filter and Gemini 2.5 parser:** Screens forwards, `.apk` files, paywalls, personal UPI IDs, and mismatched `INH` IDs in Python, wraps message text in `<untrusted_telegram_message>` XML tags, extracts structured fields via `gemini-2.5-flash` and `gemini-2.5-pro` in Mumbai, and prices trades in pure Python.
 4. **Indian options danger checks:** Flags final-week stock-option physical delivery margin traps on `HDFCBANK 1700 CE`, skips calls missing explicit expiry dates like `"SENSEX 82800 CE SL - PIAD"`, rejects zero-volume illiquid strikes, and tags overnight gap-downs and Hero-Zero lottery calls.
 5. **Zero-DM QR bridge and one-click key deletion:** Drops personal user and group chat frames at the socket layer before parsing, fences 16 worker shards in Firestore, and shreds the AES-256-GCM session key on disconnect.
-6. **Intraday 3:45 PM strike embargo:** Masks open same-day option strikes and levels before 3:45 PM IST so historical audits never act as live trade tips.
+6. **Intraday 3:45 PM strike embargo:** Masks open same-day option strikes and levels before 3:45 PM IST so historical audits never act as live trade tips, and enforces objective numerical wording compliant with Bharatiya Nyaya Sanhita Section 356.
 
 ---
 
-## 3. Three-minute judge walkthrough
+## 3. Real 12-channel Indian Telegram corpus coverage in `sample_trading_channels.json`
+
+| Real Telegram pattern | Sample post or bio | TrueP&L handling |
+| :--- | :--- | :--- |
+| Paywalled stop-loss and missing expiry on `@TECHNICAL_CALLS_FREE` | `"SENSEX 82800 CE ABOVE - 400 TRG - 420/450/470+++ SL - PIAD"` | Skips trade for missing expiry with ₹0 profit credit, flags missing stop-loss and VIP paywall funnel |
+| Banned WhatsApp account handling on `@aakankshatrading9` | Bio cites `INH000013457` while posting `"FOR BEST ACCOUNT HANDLING SERVICE DM - https://wa.me/..."` | Flags prohibited profit-share account handling and `INH` entity mismatch |
+| Coordinated cash-equity pump in private group `206` | `"Bulk trading close position notification Stock Name: HEROMOTORS Sell time: 9:30-10:00"` | Flags synchronized bulk-sell exit window before any LLM call |
+| Hindsight `#DEMO TRADE` boast on `@aakankshatradingn` | `"180 TO 310 ALL TARGET DONE JACKPOT TRADE #DEMO TRADE"` | Rejects unanchored target boast with zero trade credit |
+| RA impersonation clone on `@Indextradingnitinmurarkas` | Clones verified `@indextradingnitin` `INH100001849` with slot-reservation payment pitches | Surfaces SEBI impersonation mismatch and scam-bait warning |
+| Verified RA delivery calls on `@motilaloswalofficial` | `"Conviction Delivery Idea BUY INDUSINDBK CMP 1015.25 SL 974 TGT 1098.65"` | Credits risk-defined call accurately and skips non-trade market commentary |
+
+---
+
+## 4. Three-minute judge walkthrough
 
 Open https://truepnl-994696280964.asia-south1.run.app or run `make demo` locally at `http://localhost:3000`.
 
