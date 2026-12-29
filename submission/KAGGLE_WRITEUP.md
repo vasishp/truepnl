@@ -63,7 +63,7 @@ Indian Telegram tip channels write unstructured Hinglish, Devanagari, and shorth
 
 ### How judges can test the live deployed app (zero login required)
 - **Live Cloud Run App:** https://truepnl-994696280964.asia-south1.run.app
-- **1080p Demo Video (YouTube):** https://youtu.be/OaUgPKlsJec
+- **1080p Demo Video (YouTube):** https://youtu.be/W_qDiRvghZQ
 - **Public GitHub Repo:** https://github.com/vasishp/truepnl
 
 1. Open the **Live Cloud Run App URL** above (no account or Telegram login needed).

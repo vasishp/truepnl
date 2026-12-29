@@ -2,7 +2,7 @@
 
 **Project:** TrueP&L: Consumer fraud-detection paper-trade reality engine for Indian Telegram tip channels  
 **Live Cloud Run App (`asia-south1`):** https://truepnl-994696280964.asia-south1.run.app  
-**1080p Demo Video (YouTube):** https://youtu.be/OaUgPKlsJec  
+**1080p Demo Video (YouTube):** https://youtu.be/W_qDiRvghZQ  
 **Public GitHub Repository:** https://github.com/vasishp/truepnl  
 **Cloud & AI Region:** Google Cloud `asia-south1` Mumbai (Cloud Run Services, Worker Pool, Jobs, Firestore Native, Cloud KMS, Vertex AI Gemini 2.5 Flash & Pro)  
 **One-Command Demo:** `make demo` (`http://localhost:3000` and `http://localhost:8080/api/v1/health`)  
